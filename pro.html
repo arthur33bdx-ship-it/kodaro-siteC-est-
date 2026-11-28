@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Kodaro — Le logiciel de gestion d'équipe des hôtels</title>
+<meta name="description" content="Planning, absences, remplacements, tâches, incidents, pourboires, primes et récap de paie : Kodaro gère votre équipe depuis le téléphone. Réservé aux hôtels et hébergeurs professionnels. Essai gratuit 14 jours.">
+<meta property="og:title" content="Kodaro — Votre hôtel s'organise tout seul">
+<meta property="og:description" content="Le logiciel de gestion d'équipe des hôtels et hébergeurs professionnels. Démo de 15 minutes, essai gratuit 14 jours.">
+<meta property="og:url" content="https://kodaro.app/pro.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kodaro.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0F12">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://kodaro.app/pro.html">
+
+<style>
+:root{
+  --bg:#0E0F12; --bg2:#15171C; --card:#1B1E24; --line:#2A2E36;
+  --txt:#F4F1E8; --mut:#A9ADB6; --cream:#F3EBD3; --lemon:#E9F24A; --lemon2:#D4DC2E;
+  --ok:#7BE0A1; --no:#F07C7C; --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;color:var(--txt)}
+h1{font-size:clamp(2rem,6vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.6rem,4.5vw,2.5rem);font-weight:800;margin-bottom:14px}
+h3{font-size:1.12rem;font-weight:700;margin-bottom:6px}
+p{color:var(--mut)}
+.hl{color:var(--lemon)}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lemon);margin-bottom:12px}
+.lead{font-size:1.12rem;max-width:640px}
+.center{text-align:center}.center .lead{margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--lemon);color:#111}
+.btn-main:hover{background:var(--lemon2)}
+.btn-ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.note{font-size:.88rem;color:var(--mut);margin-top:14px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(14,15,18,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;text-decoration:none}
+.logo-mark{position:relative;width:28px;height:28px}
+.logo-mark i{position:absolute;width:18px;height:18px;border-radius:5px}
+.logo-mark i:first-child{left:0;top:0;background:var(--cream)}
+.logo-mark i:last-child{right:0;bottom:0;background:var(--lemon);mix-blend-mode:normal}
+.pro-badge{font-size:.72rem;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--lemon);color:var(--lemon);white-space:nowrap}
+.nav .btn{padding:10px 16px;font-size:.9rem}
+@media(max-width:560px){.nav .btn{display:none}}
+
+/* hero */
+.hero{padding:56px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero p.lead{margin-top:18px}
+.checks{list-style:none;margin-top:22px;display:grid;gap:8px}
+.checks li{display:flex;gap:10px;color:var(--txt);font-size:.98rem}
+.checks li::before{content:"✓";color:var(--lemon);font-weight:800}
+
+/* phone mockup */
+.phone{width:100%;max-width:340px;margin:0 auto;background:#000;border-radius:38px;padding:12px;border:1px solid #2c2c2c;box-shadow:0 30px 80px rgba(233,242,74,.08)}
+.screen{background:var(--bg2);border-radius:28px;overflow:hidden;min-height:520px;display:flex;flex-direction:column}
+.screen-top{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--lemon);color:#111;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.screen-top b{font-size:.92rem}.screen-top small{display:block;color:var(--ok);font-size:.74rem}
+.chat{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.msg{max-width:84%;padding:10px 13px;border-radius:16px;font-size:.86rem;line-height:1.4;opacity:0;transform:translateY(8px);animation:pop .4s forwards}
+.msg.g{align-self:flex-end;background:var(--lemon);color:#111;border-bottom-right-radius:4px}
+.msg.b{align-self:flex-start;background:var(--card);color:var(--txt);border-bottom-left-radius:4px}
+.task{align-self:stretch;background:#10241A;border:1px solid #1f5a3a;color:var(--ok);border-radius:12px;padding:10px 12px;font-size:.8rem;opacity:0;animation:pop .4s forwards}
+.task b{color:#fff}
+.m1{animation-delay:.3s}.m2{animation-delay:1.2s}.m3{animation-delay:2.1s}.m4{animation-delay:3s}.m5{animation-delay:3.9s}
+@keyframes pop{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.msg,.task{animation:none;opacity:1;transform:none}}
+
+/* strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);padding:22px 0}
+.strip-in{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px;font-weight:600;color:var(--cream);font-size:.95rem}
+.strip-in span::before{content:"■ ";color:var(--lemon)}
+
+/* grids & cards */
+.grid{display:grid;gap:16px;margin-top:36px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.ico{width:44px;height:44px;border-radius:12px;background:rgba(233,242,74,.12);display:grid;place-items:center;font-size:1.3rem;margin-bottom:14px}
+.card p{font-size:.95rem}
+
+/* audience */
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+@media(max-width:700px){.aud{grid-template-columns:1fr 1fr}}
+.aud div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-weight:600;color:var(--txt)}
+.aud div small{display:block;font-weight:400;color:var(--mut);font-size:.82rem;margin-top:3px}
+.notfor{margin-top:18px;padding:16px 18px;border-radius:14px;border:1px dashed #5a3a3a;background:#1d1515;color:#f2c9c9;font-size:.93rem}
+
+/* pillars */
+.pillar{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:56px}
+.pillar.rev .p-txt{order:2}
+@media(max-width:860px){.pillar{grid-template-columns:1fr;gap:22px}.pillar.rev .p-txt{order:0}}
+.p-list{list-style:none;margin-top:18px;display:grid;gap:12px}
+.p-list li{display:flex;gap:12px;align-items:flex-start}
+.p-list li b{display:block;color:var(--txt)}
+.p-list li span.n{flex:none;width:28px;height:28px;border-radius:8px;background:var(--lemon);color:#111;font-weight:800;display:grid;place-items:center;font-size:.85rem}
+.p-list li p{font-size:.93rem}
+.visual{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:.92rem;gap:12px}
+.row:last-child{border-bottom:0}
+.pill{font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.p-new{background:rgba(233,242,74,.15);color:var(--lemon)}
+.p-as{background:rgba(120,170,255,.15);color:#9cc0ff}
+.p-ok{background:rgba(123,224,161,.15);color:var(--ok)}
+.p-urg{background:rgba(240,124,124,.15);color:var(--no)}
+.vh{font-weight:700;margin-bottom:6px;color:var(--cream);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font-size:2.4rem;font-weight:800;color:var(--lemon);display:block;line-height:1;margin-bottom:10px}
+
+/* compare */
+.cmp{width:100%;border-collapse:collapse;margin-top:32px;font-size:.93rem;background:var(--card);border-radius:var(--r);overflow:hidden}
+.cmp th,.cmp td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--txt)}
+.cmp thead th{background:var(--bg2);font-size:.85rem;color:var(--mut)}
+.cmp thead th.k{color:#111;background:var(--lemon)}
+.cmp td.k{background:rgba(233,242,74,.06)}
+.y{color:var(--ok);font-weight:800}.x{color:#666}
+.cmp-wrap{overflow-x:auto}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+@media(max-width:900px){.prices{grid-template-columns:1fr}}
+.price{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.price.pop{border:2px solid var(--lemon);position:relative}
+.price.pop::after{content:"Le plus choisi";position:absolute;top:-13px;left:24px;background:var(--lemon);color:#111;font-size:.75rem;font-weight:800;padding:4px 12px;border-radius:999px}
+.amt{font-size:2.6rem;font-weight:800;color:var(--txt);margin:10px 0 2px}
+.amt small{font-size:.95rem;color:var(--mut);font-weight:500}
+.price ul{list-style:none;margin:18px 0 24px;display:grid;gap:9px;flex:1}
+.price li{font-size:.93rem;color:var(--txt);display:flex;gap:9px}
+.price li::before{content:"✓";color:var(--lemon);font-weight:800}
+.price .btn{width:100%}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--txt);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--lemon);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;font-size:.95rem}
+
+/* form */
+.form-box{background:linear-gradient(160deg,#1d2016,#15171C 60%);border:1px solid #3a3f1e;border-radius:26px;padding:36px;display:grid;grid-template-columns:.9fr 1.1fr;gap:36px}
+@media(max-width:860px){.form-box{grid-template-columns:1fr;padding:24px}}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){form{grid-template-columns:1fr}}
+.f-full{grid-column:1/-1}
+label{font-size:.82rem;font-weight:600;color:var(--cream);display:block;margin-bottom:5px}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0f1014;color:var(--txt);font-size:16px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--lemon);border-color:transparent}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--mut)}
+.consent input{width:auto;margin-top:3px}
+form .btn{width:100%;font-size:1.05rem}
+
+/* sticky mobile cta */
+.mcta{display:none}
+@media(max-width:700px){
+  .mcta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;transition:opacity .2s}
+  .mcta .btn{width:100%;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .mcta.hide{opacity:0;pointer-events:none}
+  footer{padding-bottom:90px!important}
+}
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:.86rem;color:var(--mut)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.foot a{color:var(--mut);margin-right:16px}
+
+/* cookies */
+.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:80;max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 16px 40px rgba(0,0,0,.5);display:none}
+.ck.show{display:block}
+.ck p{font-size:.88rem;margin-bottom:12px}.ck p a{color:var(--lemon)}
+.ck .b2{display:flex;gap:10px}.ck .btn{padding:11px 18px;font-size:.9rem;flex:1}
+.linkbtn{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="https://kodaro.app" class="logo" aria-label="Kodaro">
+      <span class="logo-mark"><i></i><i></i></span>Kodaro
+    </a>
+    <span class="pro-badge">Réservé aux professionnels</span>
+    <a href="#demo" class="btn btn-main">Demander une démo</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Logiciel de gestion d'équipe pour hôtels</span>
+      <h1>Votre hôtel tourne.<br><span class="hl">Même quand vous n'êtes pas là.</span></h1>
+      <p class="lead">Planning, absences, remplacements, tâches, incidents, pourboires, primes et récap de paie : Kodaro gère toute votre équipe dans une simple conversation, depuis le téléphone de chacun.</p>
+      <ul class="checks">
+        <li>Un remplaçant trouvé en quelques secondes</li>
+        <li>Chaque tâche et chaque incident suivis jusqu'au bout</li>
+        <li>Le récap de paie prêt pour votre comptable</li>
+      </ul>
+      <div class="btns">
+        <a href="#demo" class="btn btn-main">Réserver ma démo de 15 min →</a>
+        <a href="#fonctionnalites" class="btn btn-ghost">Voir les fonctions</a>
+      </div>
+      <p class="note">Essai gratuit 14 jours sur toutes les formules · Réservé aux établissements immatriculés (SIRET)</p>
+    </div>
+
+    <div class="phone" aria-label="Exemple de conversation entre un manager et l'assistant Kodaro">
+      <div class="screen">
+        <div class="screen-top">
+          <div class="av">K</div>
+          <div><b>Kodaro · Assistant d'équipe</b><small>● Disponible 24h/24</small></div>
+        </div>
+        <div class="chat">
+          <div class="msg g m1">Marie est malade demain. Trouve-moi un remplaçant pour la réception.</div>
+          <div class="msg b m2">Paul est libre demain de 8 h à 16 h. Je l'ajoute au planning à la place de Marie ?</div>
+          <div class="msg g m3">Oui 👍</div>
+          <div class="task m4">✓ Absence de Marie <b>validée</b></div>
+          <div class="task m5">✓ Créneau ajouté · <b>Paul, réception 8 h – 16 h</b><br>remplacement de Marie</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <span>Planning &amp; remplacements</span><span>Tâches &amp; incidents</span><span>Pourboires &amp; paie</span><span>Briefing &amp; rapports</span><span>Analyse de marché</span>
+  </div>
+</div>
+
+<!-- POUR QUI -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Pour qui ?</span>
+    <h2>Pour les établissements qui ont <span class="hl">une équipe à faire tourner</span></h2>
+    <p class="lead">Kodaro est un outil interne : il est utilisé par la direction et par le personnel, jamais par vos clients.</p>
+    <div class="aud">
+      <div>Hôtels indépendants<small>de 10 à 200 chambres</small></div>
+      <div>Boutique-hôtels<small>petites équipes polyvalentes</small></div>
+      <div>Résidences &amp; appart-hôtels<small>équipes réparties</small></div>
+      <div>Campings &amp; villages vacances<small>saisonniers à gérer</small></div>
+      <div>Hôtels-restaurants<small>salle, bar, cuisine, étages</small></div>
+      <div>Groupes multi-établissements<small>pilotage centralisé</small></div>
+    </div>
+    <div class="notfor">✕ Kodaro n'est pas proposé aux particuliers. Chaque compte est ouvert pour un établissement professionnel, après vérification de son SIRET.</div>
+  </div>
+</section>
+
+<!-- PROBLEMES -->
+<section style="background:var(--bg2)">
+  <div class="wrap center">
+    <span class="eyebrow">Le constat</span>
+    <h2>Gérer une équipe d'hôtel, c'est un deuxième métier</h2>
+    <div class="grid g3" style="text-align:left">
+      <div class="card"><div class="ico">📱</div><h3>Tout passe par WhatsApp</h3><p>Absences, échanges de créneaux, consignes : les messages s'empilent et plus personne ne sait ce qui a été validé.</p></div>
+      <div class="card"><div class="ico">🔧</div><h3>Des problèmes qui traînent</h3><p>Une panne signalée à l'oral, une plainte client notée sur un post-it… et rien n'est réglé trois jours plus tard.</p></div>
+      <div class="card"><div class="ico">🧮</div><h3>Des fins de mois à la calculette</h3><p>Heures, heures sup, pourboires, avances, primes : des heures de tableur avant d'envoyer quoi que ce soit au comptable.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FONCTIONNALITES -->
+<section id="fonctionnalites">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">La solution</span>
+      <h2>Un assistant pour <span class="hl">toute l'équipe</span></h2>
+      <p class="lead">Chacun écrit à Kodaro comme à un collègue, avec son code personnel. Kodaro enregistre, vérifie, calcule et prévient.</p>
+    </div>
+
+    <div class="pillar">
+      <div class="p-txt">
+        <span class="eyebrow">1 · Planning &amp; équipe</span>
+        <h2 style="font-size:1.8rem">Le planning qui se gère en une phrase</h2>
+        <ul class="p-list">
+          <li><span class="n">1</span><div><b>Planning et chevauchements</b><p>Ajout de créneaux, détection des chevauchements, durée calculée automatiquement.</p></div></li>
+          <li><span class="n">2</span><div><b>Absences, échanges et validations</b><p>L'employé signale, le manager valide ou refuse, tout est tracé.</p></div></li>
+          <li><span class="n">3</span><div><b>Remplacements express</b><p>Kodaro trouve qui est libre et l'ajoute au planning en un « oui ».</p></div></li>
+          <li><span class="n">4</span><div><b>Tableau des heures</b><p>Total par employé et alerte au-delà de 35 heures par semaine.</p></div></li>
+        </ul>
+      </div>
+      <div class="visual">
+        <div class="vh">Planning · mardi</div>
+        <div class="row"><span>Réception · 8 h – 16 h</span><span class="pill p-as">Paul · rempl. Marie</span></div>
+        <div class="row"><span>Bar · 17 h – 1 h</span><span class="pill p-ok">Léa</span></div>
+        <div class="row"><span>Étages · 7 h – 14 h</span><span class="pill p-ok">Karim</span></div>
+        <div class="row"><span>Marie · absence</span><span class="pill p-new">Validée</span></div>
+        <div class="row"><span>Karim · 37 h cette semaine</span><span class="pill p-urg">Heures sup</span></div>
+      </div>
+    </div>
+
+    <div class="pillar rev">
+      <div class="p-txt">
+        <span class="eyebrow">2 · Tâches, incidents &amp; litiges</span>
+        <h2 style="font-size:1.8rem">Plus rien ne tombe entre deux services</h2>
+        <ul class="p-list">
+          <li><span class="n">1</span><div><b>Tâches et consignes</b><p>Le manager confie, l'employé termine, avec la date et ce qui a été fait.</p></div></li>
+          <li><span class="n">2</span><div><b>Incidents matériels</b><p>Panne, casse, ménage : signalés, confiés, réglés, avec un historique clair.</p></div></li>
+          <li><span class="n">3</span><div><b>Litiges clients</b><p>Chaque plainte suivie jusqu'à sa solution, compensations validées par le manager.</p></div></li>
+          <li><span class="n">4</span><div><b>Bilans de fin de service</b><p>L'équipe suivante sait exactement ce qui s'est passé.</p></div></li>
+        </ul>
+      </div>
+      <div class="visual">
+        <div class="vh">Suivi du jour</div>
+        <div class="row"><span>Ch. 112 · Clim bruyante</span><span class="pill p-urg">Incident ouvert</span></div>
+        <div class="row"><span>Ch. 204 · Vérifier minibar</span><span class="pill p-as">Assignée · Marie</span></div>
+        <div class="row"><span>Ch. 12 · Plainte bruit</span><span class="pill p-new">Litige en cours</span></div>
+        <div class="row"><span>Ascenseur 2e étage</span><span class="pill p-ok">Résolu · Paul</span></div>
+        <div class="row"><span>Bilan service du soir</span><span class="pill p-ok">Reçu · Léa</span></div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="p-txt">
+        <span class="eyebrow">3 · Pourboires, primes &amp; paie</span>
+        <h2 style="font-size:1.8rem">Vos fins de mois, déjà calculées</h2>
+        <ul class="p-list">
+          <li><span class="n">1</span><div><b>Pourboires répartis équitablement</b><p>Partage au prorata des heures de chacun, au centime près.</p></div></li>
+          <li><span class="n">2</span><div><b>Primes, avances et notes de frais</b><p>Demandées par l'employé, validées par le manager, sans papier.</p></div></li>
+          <li><span class="n">3</span><div><b>Récap de paie mensuel</b><p>Heures, heures sup, absences, pourboires, primes et avances par employé, prêts pour le comptable.</p></div></li>
+        </ul>
+      </div>
+      <div class="visual">
+        <div class="vh">Récap de novembre · Marie</div>
+        <div class="row"><span>Heures travaillées</span><span class="pill p-ok">151 h</span></div>
+        <div class="row"><span>Heures supplémentaires</span><span class="pill p-new">4 h</span></div>
+        <div class="row"><span>Pourboires</span><span class="pill p-ok">86,40 €</span></div>
+        <div class="row"><span>Prime</span><span class="pill p-ok">50,00 €</span></div>
+        <div class="row"><span>Avance à déduire</span><span class="pill p-urg">150,00 €</span></div>
+      </div>
+    </div>
+
+    <div class="pillar rev">
+      <div class="p-txt">
+        <span class="eyebrow">4 · Pilotage &amp; marché</span>
+        <h2 style="font-size:1.8rem">La vue d'ensemble, chaque matin</h2>
+        <ul class="p-list">
+          <li><span class="n">1</span><div><b>Briefing du matin</b><p>Planning, absences, tâches en retard, incidents, litiges, bilans, anniversaires : en un message.</p></div></li>
+          <li><span class="n">2</span><div><b>Rapport du lundi</b><p>Le bilan complet de la semaine, avec le point fort et le point à surveiller.</p></div></li>
+          <li><span class="n">3</span><div><b>Prix et avis des concurrents</b><p>Comparez vos tarifs au quartier et voyez ce que les clients reprochent aux autres.</p></div></li>
+          <li><span class="n">4</span><div><b>Événements de la ville</b><p>Salons, concerts, festivals, avec une suggestion d'ajustement de prix.</p></div></li>
+        </ul>
+      </div>
+      <div class="visual">
+        <div class="vh">Briefing · 7 h 30</div>
+        <div class="row"><span>👥 Planning</span><span class="pill p-ok">Complet</span></div>
+        <div class="row"><span>✅ Tâches en retard</span><span class="pill p-urg">2</span></div>
+        <div class="row"><span>🔧 Incidents ouverts</span><span class="pill p-new">1</span></div>
+        <div class="row"><span>🎂 Anniversaire</span><span class="pill p-as">Paul</span></div>
+        <div class="row"><span>📈 Salon ce week-end</span><span class="pill p-new">Impact fort</span></div>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card"><div class="ico">👋</div><h3>Accueil des nouveaux</h3><p>Code personnel, premiers créneaux et tâches d'accueil créés en une conversation.</p></div>
+      <div class="card"><div class="ico">🎓</div><h3>Formation guidée</h3><p>Kodaro forme lui-même chaque employé, module par module, selon son rôle.</p></div>
+      <div class="card"><div class="ico">💬</div><h3>Humeur &amp; réussites</h3><p>Humeur de l'équipe anonyme, anniversaires et réussites à célébrer.</p></div>
+      <div class="card"><div class="ico">📋</div><h3>Infos pratiques</h3><p>Wi-Fi, horaires, règlement, numéros utiles : réponse immédiate pour tout le personnel.</p></div>
+      <div class="card"><div class="ico">🔐</div><h3>Accès par rôle</h3><p>Chaque employé a son code et ne voit que ses propres données. Le manager voit tout.</p></div>
+      <div class="card"><div class="ico">🗂️</div><h3>Journal d'activité</h3><p>Chaque action est enregistrée : qui a fait quoi, et quand.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARATIF -->
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Comparatif</span>
+      <h2>Un seul outil au lieu de cinq</h2>
+    </div>
+    <div class="cmp-wrap">
+    <table class="cmp">
+      <thead><tr><th>Besoin</th><th>Aujourd'hui</th><th class="k">Avec Kodaro</th></tr></thead>
+      <tbody>
+        <tr><td>Planning</td><td>Tableur ou papier</td><td class="k y">✓</td></tr>
+        <tr><td>Absences et échanges</td><td>WhatsApp</td><td class="k y">✓</td></tr>
+        <tr><td>Remplacements</td><td>Appels un par un</td><td class="k y">✓</td></tr>
+        <tr><td>Tâches et incidents</td><td>Post-it, oral</td><td class="k y">✓</td></tr>
+        <tr><td>Pourboires</td><td>Calculette</td><td class="k y">✓</td></tr>
+        <tr><td>Récap pour le comptable</td><td>Tableur en fin de mois</td><td class="k y">✓</td></tr>
+        <tr><td>Veille des prix concurrents</td><td>Sites de réservation</td><td class="k y">✓</td></tr>
+        <tr><td>Formation des nouveaux</td><td>Le manager, à chaque fois</td><td class="k y">✓</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPES -->
+<section>
+  <div class="wrap center">
+    <span class="eyebrow">Mise en place</span>
+    <h2>Opérationnel sans y passer vos soirées</h2>
+    <div class="steps" style="text-align:left">
+      <div class="step"><h3>Démo de 15 minutes</h3><p>On regarde ensemble votre équipe, vos postes et votre organisation actuelle.</p></div>
+      <div class="step"><h3>On configure avec vous</h3><p>Employés, codes personnels, postes et premiers plannings : on vous accompagne pour tout paramétrer.</p></div>
+      <div class="step"><h3>L'équipe se forme seule</h3><p>Chaque employé reçoit son code et Kodaro lui explique tout, étape par étape.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section id="tarifs" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Tarifs</span>
+      <h2>Un prix clair, par établissement</h2>
+      <p class="lead">14 jours d'essai gratuit sur toutes les formules. Prix hors taxes, par établissement et par mois.</p>
+    </div>
+    <div class="prices">
+      <div class="price">
+        <h3>Essentiel</h3><p>Pour organiser l'équipe</p>
+        <div class="amt">79 €<small> /mois</small></div>
+        <ul>
+          <li>Planning et chevauchements</li>
+          <li>Absences, échanges et validations</li>
+          <li>Tâches et consignes</li>
+          <li>Incidents matériels</li>
+          <li>Infos pratiques et formation guidée</li>
+        </ul>
+        <a href="#demo" class="btn btn-ghost" data-plan="Essentiel">Essayer 14 jours</a>
+      </div>
+      <div class="price pop">
+        <h3>Pro</h3><p>Pour piloter au quotidien</p>
+        <div class="amt">149 €<small> /mois</small></div>
+        <ul>
+          <li>Tout Essentiel</li>
+          <li>Remplacements express</li>
+          <li>Tableau des heures et alertes</li>
+          <li>Litiges clients et bilans de service</li>
+          <li>Briefing du matin</li>
+          <li>Accueil des nouveaux, humeur et réussites</li>
+        </ul>
+        <a href="#demo" class="btn btn-main" data-plan="Pro">Essayer 14 jours</a>
+      </div>
+      <div class="price">
+        <h3>Complet</h3><p>Pour tout gérer, paie comprise</p>
+        <div class="amt">249 €<small> /mois</small></div>
+        <ul>
+          <li>Tout Pro</li>
+          <li>Pourboires répartis automatiquement</li>
+          <li>Primes, avances et notes de frais</li>
+          <li>Récap de paie mensuel</li>
+          <li>Rapport du lundi</li>
+          <li>Prix, avis des concurrents et événements</li>
+        </ul>
+        <a href="#demo" class="btn btn-ghost" data-plan="Complet">Essayer 14 jours</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap" style="max-width:820px">
+    <div class="center"><span class="eyebrow">Questions fréquentes</span><h2>Vous vous demandez sûrement…</h2></div>
+    <details><summary>Mes clients utilisent-ils Kodaro ?</summary><p>Non. Kodaro est un outil interne, réservé à la direction et au personnel. Vos clients n'y ont jamais accès.</p></details>
+    <details><summary>Pourquoi Kodaro est-il réservé aux professionnels ?</summary><p>Kodaro gère des plannings, des paiements et des données d'employés : il est pensé pour des établissements qui ont du personnel et une activité déclarée.</p></details>
+    <details><summary>Mes employés doivent-ils installer une application ?</summary><p>Non. Ils écrivent à l'assistant depuis leur téléphone, avec leur code personnel, comme dans une messagerie.</p></details>
+    <details><summary>Chaque employé voit-il les données des autres ?</summary><p>Non. Un employé ne voit que son planning, ses tâches, ses pourboires et ses paiements. Seul le manager a la vue d'ensemble.</p></details>
+    <details><summary>Faut-il des compétences techniques ?</summary><p>Aucune. On vous accompagne pour la mise en place, et Kodaro forme lui-même chaque employé.</p></details>
+    <details><summary>Le récap de paie remplace-t-il mon comptable ?</summary><p>Non. Il prépare toutes les informations (heures, heures sup, pourboires, primes, avances) pour que votre comptable gagne du temps. Il doit toujours être vérifié par lui.</p></details>
+    <details><summary>Comment fonctionne l'essai gratuit ?</summary><p>Vous testez la formule de votre choix pendant 14 jours. Nous en parlons pendant la démo pour la configurer sur votre établissement.</p></details>
+  </div>
+</section>
+
+<!-- FORMULAIRE -->
+<section id="demo">
+  <div class="wrap">
+    <div class="form-box">
+      <div>
+        <span class="eyebrow">Démo gratuite · 15 minutes</span>
+        <h2>Voyez Kodaro gérer <span class="hl">votre</span> équipe</h2>
+        <p class="lead">Laissez-nous vos coordonnées professionnelles : nous vous recontactons pour fixer un créneau de démo.</p>
+        <ul class="checks">
+          <li>Démonstration adaptée à votre établissement</li>
+          <li>14 jours d'essai gratuit ensuite</li>
+          <li>Réponse par un humain, pas un robot</li>
+        </ul>
+      </div>
+      <form action="https://formsubmit.co/contact@kodaro.app" method="POST" id="leadForm">
+        <input type="hidden" name="_subject" value="Nouvelle demande de démo PRO — Kodaro">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://kodaro.app/?merci=1">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="source_page" value="pro.html">
+        <input type="hidden" name="formule_cliquee" id="f_plan" value="">
+        <input type="hidden" name="utm_source" id="utm_source">
+        <input type="hidden" name="utm_medium" id="utm_medium">
+        <input type="hidden" name="utm_campaign" id="utm_campaign">
+        <input type="hidden" name="utm_content" id="utm_content">
+        <input type="hidden" name="utm_term" id="utm_term">
+
+        <div><label for="nom">Prénom et nom *</label><input id="nom" name="nom" required autocomplete="name"></div>
+        <div><label for="fonction">Fonction *</label>
+          <select id="fonction" name="fonction" required>
+            <option value="">Choisir…</option><option>Directeur / Directrice</option><option>Propriétaire / Gérant</option><option>Responsable réception</option><option>Responsable hébergement</option><option>Autre fonction</option>
+          </select></div>
+        <div class="f-full"><label for="etab">Nom de l'établissement *</label><input id="etab" name="etablissement" required autocomplete="organization"></div>
+        <div><label for="type">Type d'établissement *</label>
+          <select id="type" name="type_etablissement" required>
+            <option value="">Choisir…</option><option>Hôtel indépendant</option><option>Boutique-hôtel</option><option>Résidence / appart-hôtel</option><option>Camping / village vacances</option><option>Hôtel-restaurant</option><option>Groupe multi-établissements</option>
+          </select></div>
+        <div><label for="eq">Taille de l'équipe *</label>
+          <select id="eq" name="taille_equipe" required>
+            <option value="">Choisir…</option><option>Moins de 5 personnes</option><option>5 à 15 personnes</option><option>16 à 40 personnes</option><option>41 à 100 personnes</option><option>Plus de 100 personnes</option>
+          </select></div>
+        <div><label for="ville">Ville *</label><input id="ville" name="ville" required autocomplete="address-level2"></div>
+        <div><label for="siret">SIRET de l'établissement *</label><input id="siret" name="siret" required inputmode="numeric" pattern="[0-9 ]{14,17}" placeholder="14 chiffres" title="Le SIRET contient 14 chiffres"></div>
+        <div><label for="email">E-mail professionnel *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+        <div><label for="tel">Téléphone *</label><input id="tel" name="telephone" type="tel" required autocomplete="tel"></div>
+        <div class="f-full"><label for="msg">Votre besoin principal (facultatif)</label><textarea id="msg" name="message" rows="3" placeholder="Ex. : plannings, remplacements, pourboires, récap de paie…"></textarea></div>
+        <label class="consent f-full"><input type="checkbox" required name="consentement" value="oui"><span>J'accepte d'être recontacté(e) par Kodaro au sujet de ma demande. Mes données ne sont utilisées que pour y répondre (<a href="/confidentialite.html" style="color:var(--lemon)">confidentialité</a>).</span></label>
+        <div class="f-full"><button type="submit" class="btn btn-main">Recevoir ma démo gratuite →</button></div>
+        <p class="note f-full" style="margin-top:0">Offre réservée aux établissements professionnels immatriculés.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="https://kodaro.app" class="logo" style="margin:0"><span class="logo-mark"><i></i><i></i></span>Kodaro</a>
+    <div><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="/cgv.html">CGV</a><button class="linkbtn" id="ckManage" type="button">Gérer les cookies</button></div>
+    <div>© <span id="y"></span> Kodaro</div>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta"><a href="#demo" class="btn btn-main">Réserver ma démo gratuite →</a></div>
+
+<script>
+(function(){
+  document.getElementById('y').textContent = new Date().getFullYear();
+  // Récupère les paramètres UTM des publicités (Meta, Google…) pour savoir d'où vient chaque demande
+  var p = new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){
+    var v = p.get(k);
+    try{ if(v){ sessionStorage.setItem(k,v); } else { v = sessionStorage.getItem(k); } }catch(e){}
+    var el = document.getElementById(k); if(el && v) el.value = v;
+  });
+  // Mémorise la formule cliquée
+  document.querySelectorAll('[data-plan]').forEach(function(b){
+    b.addEventListener('click',function(){ document.getElementById('f_plan').value = b.getAttribute('data-plan'); });
+  });
+  // Cache le bouton flottant quand le formulaire est visible
+  var m = document.getElementById('mcta'), f = document.getElementById('demo');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){ m.classList.toggle('hide', e[0].isIntersecting); },{threshold:.15}).observe(f);
+  }
+})();
+</script>
+<div class="ck" id="ck" role="dialog" aria-label="Cookies">
+  <p>Avec votre accord, nous utilisons le pixel Meta pour mesurer l'efficacité de nos publicités. Aucun cookie publicitaire n'est déposé sans votre accord. <a href="/confidentialite.html">En savoir plus</a></p>
+  <div class="b2"><button class="btn btn-ghost" id="ckNo" type="button">Refuser</button><button class="btn btn-main" id="ckYes" type="button">Accepter</button></div>
+</div>
+
+<script>
+/* ===== PIXEL META (avec consentement) =====
+   Remplace TON_PIXEL_ID par l'identifiant de ton pixel (Gestionnaire d'événements Meta).
+   Tant que TON_PIXEL_ID n'est pas remplacé, le pixel et le bandeau restent désactivés. */
+(function(){
+  var PIXEL_ID = "TON_PIXEL_ID";
+  var ON = /^[0-9]{6,20}$/.test(PIXEL_ID);
+  var KEY = "kodaro_ck";
+  var ck = document.getElementById('ck');
+  function get(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+  function set(v){ try{ localStorage.setItem(KEY, v); }catch(e){} }
+  function loadPixel(){
+    if(window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID); fbq('track', 'PageView');
+  }
+  document.getElementById('ckManage').addEventListener('click', function(){ if(ON) ck.classList.add('show'); });
+  if(!ON) { document.getElementById('ckManage').style.display='none'; return; }
+  var c = get();
+  if(c === 'yes') loadPixel(); else if(c !== 'no') ck.classList.add('show');
+  document.getElementById('ckYes').addEventListener('click', function(){ set('yes'); ck.classList.remove('show'); loadPixel(); });
+  document.getElementById('ckNo').addEventListener('click', function(){ set('no'); ck.classList.remove('show'); });
+  // Événement Lead à l'envoi du formulaire de démo
+  var form = document.getElementById('leadForm');
+  form.addEventListener('submit', function(){
+    if(window.fbq && get() === 'yes'){ fbq('track', 'Lead', {content_name: 'Demande de démo', content_category: document.getElementById('f_plan').value || 'aucune'}); }
+  });
+})();
+</script>
+</body>
+</html>
