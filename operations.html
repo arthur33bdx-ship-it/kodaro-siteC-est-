@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 
 </head>
 <body class="no-js">
@@ -48,7 +48,8 @@
   </div>
 </header>
 <main id="contenu">
-<section class="phero" aria-labelledby="h-p">
+<section class="phero" data-c="2" aria-labelledby="h-p">
+  <div class="aurora" aria-hidden="true" style="opacity:.4"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="rv">
       <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>Tâches, incidents &amp; litiges</span></nav>
@@ -57,7 +58,7 @@
       <p class="lead">Une consigne oubliée, une panne signalée à l'oral, une plainte notée sur un post-it… Avec Kodaro, chaque tâche, incident et litige est suivi jusqu'à sa résolution, avec un historique clair.</p>
       <div class="ctas">
         <a class="btn main" href="demo.html">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
-        <button class="vbtn" type="button" data-video="clip-operations.mp4" data-poster="poster-operations.webp" data-title="Heures, tâches et litiges"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir la vidéo<small>10 s</small></button>
+        <button class="vbtn" type="button" data-video="video-operations.mp4" data-poster="poster-operations.webp" data-title="Heures, tâches et litiges"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir la vidéo<small>20 s</small></button>
       </div>
       <ul class="jump" aria-label="Fonctions de cet espace"><li><a href="#taches">Tâches et consignes</a></li><li><a href="#incidents">Incidents internes</a></li><li><a href="#litiges">Litiges clients</a></li><li><a href="#bilans">Bilans de fin de service</a></li></ul>
     </div>
@@ -78,12 +79,12 @@
     <div class="rv">
       <div class="frame  " data-player>
         <video playsinline preload="none" poster="poster-operations.webp" aria-label="Heures, tâches et litiges">
-          <source src="clip-operations.mp4" type="video/mp4">
-          Votre navigateur ne lit pas la vidéo. <a href="clip-operations.mp4">Téléchargez-la ici</a>.
+          <source src="video-operations.mp4" type="video/mp4">
+          Votre navigateur ne lit pas la vidéo. <a href="video-operations.mp4">Téléchargez-la ici</a>.
         </video>
         <button class="play" type="button" aria-label="Lire la vidéo : Heures, tâches et litiges"><span><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
       </div>
-      <p class="vnote">Extrait de la présentation de Kodaro, données de démonstration.</p>
+      <p class="vnote">Démonstration animée, avec des données de démonstration.</p>
     </div>
   </div>
 </section>
@@ -95,14 +96,14 @@
       <h2>Plus rien ne tombe entre deux services.</h2>
     </div>
     <div class="feats">
-      <article class="fx rv anim" id="taches">
+      <article class="fx rv anim" data-c="2" id="taches">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/></svg></div>
           <span class="fbadge ">Dès Essentiel</span>
           <h2>Tâches et consignes</h2>
           <p>Le manager confie une tâche, l'employé la consulte et indique quand c'est fait, avec ce qui a été réalisé. Les tâches en retard remontent d'elles-mêmes.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Tâches confiées à une personne ou un poste</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Date limite et statut à jour</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Retards signalés dans le briefing</li></ul>
-          <button class="vbtn" type="button" data-video="clip-operations.mp4" data-poster="poster-operations.webp" data-title="Tâches et consignes"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-operations.mp4" data-poster="poster-operations.webp" data-title="Tâches et consignes"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -111,14 +112,14 @@
           <p class="demo-tag">Données de démonstration</p>
         </div>
       </article>
-      <article class="fx rv anim" id="incidents">
+      <article class="fx rv anim" data-c="2" id="incidents">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3 20h18zM12 10v4M12 17h.01"/></svg></div>
           <span class="fbadge ">Dès Essentiel</span>
           <h2>Incidents internes</h2>
           <p>Pannes, casses, ménage : l'équipe signale en direct, le manager confie à la bonne personne, et l'incident est suivi jusqu'à sa résolution.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Signalement en une phrase, avec le lieu</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Responsable désigné par le manager</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Historique complet des incidents</li></ul>
-          <button class="vbtn" type="button" data-video="clip-operations.mp4" data-poster="poster-operations.webp" data-title="Incidents internes"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-operations.mp4" data-poster="poster-operations.webp" data-title="Incidents internes"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -127,14 +128,14 @@
           <p class="demo-tag">Données de démonstration</p>
         </div>
       </article>
-      <article class="fx rv anim" id="litiges">
+      <article class="fx rv anim" data-c="2" id="litiges">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 8h14M5 8l-3 6c1 1.5 5 1.5 6 0zM19 8l-3 6c1 1.5 5 1.5 6 0zM8 20h8"/></svg></div>
           <span class="fbadge pro">Dès la formule Pro</span>
           <h2>Litiges clients</h2>
           <p>Chaque réclamation est enregistrée, suivie et réglée. Les compensations sont toujours validées par le manager, et rien n'est oublié d'une équipe à l'autre.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Motif, chambre et client enregistrés</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Compensation validée par le manager</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Suivi jusqu'à la résolution</li></ul>
-          <button class="vbtn" type="button" data-video="clip-operations.mp4" data-poster="poster-operations.webp" data-title="Litiges clients"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-operations.mp4" data-poster="poster-operations.webp" data-title="Litiges clients"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -143,14 +144,14 @@
           <p class="demo-tag">Données de démonstration</p>
         </div>
       </article>
-      <article class="fx rv anim" id="bilans">
+      <article class="fx rv anim" data-c="2" id="bilans">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div>
           <span class="fbadge pro">Dès la formule Pro</span>
           <h2>Bilans de fin de service</h2>
           <p>En fin de service, chacun laisse son bilan en quelques mots. L'équipe suivante sait exactement ce qui s'est passé, et le manager le retrouve dans son briefing.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Bilan dicté ou écrit en fin de service</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Repris automatiquement dans le briefing</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Plus de transmissions perdues</li></ul>
-          <button class="vbtn" type="button" data-video="clip-operations.mp4" data-poster="poster-operations.webp" data-title="Bilans de fin de service"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-operations.mp4" data-poster="poster-operations.webp" data-title="Bilans de fin de service"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -170,7 +171,7 @@
       <span class="kicker"><i></i>Continuer la visite</span>
       <h2 id="h-o">Découvrez les autres espaces.</h2>
     </div>
-    <div class="others"><a class="other rv" href="planning.html"><small>Espace 01</small><b>Planning &amp; équipe</b><span>Le planning qui se gère en une phrase</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" href="paie.html"><small>Espace 03</small><b>Pourboires, primes &amp; paie</b><span>Vos fins de mois, déjà calculées</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" href="pilotage.html"><small>Espace 04</small><b>Pilotage &amp; marché</b><span>La vue d'ensemble, chaque matin</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a></div>
+    <div class="others"><a class="other rv" data-c="1" href="planning.html"><small>Espace 01</small><b>Planning &amp; équipe</b><span>Le planning qui se gère en une phrase</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" data-c="3" href="paie.html"><small>Espace 03</small><b>Pourboires, primes &amp; paie</b><span>Vos fins de mois, déjà calculées</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" data-c="4" href="pilotage.html"><small>Espace 04</small><b>Pilotage &amp; marché</b><span>La vue d'ensemble, chaque matin</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a></div>
   </div>
 </section>
 
@@ -201,6 +202,6 @@
   </div>
 </footer>
 <div class="mcta" id="mcta"><a class="btn main" href="demo.html">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a></div>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>

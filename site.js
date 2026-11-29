@@ -47,6 +47,73 @@ if (loops.length) {
   }
 }
 
+
+/* lecteur vidéo plein écran : tout élément avec data-video ouvre la vidéo en grand */
+var lb = null, lbv = null, lbt = null, lastFocus = null;
+function buildLb(){
+  lb = document.createElement('div');
+  lb.className = 'lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label','Vidéo Kodaro');
+  lb.innerHTML = '<div class="lb-box"><div class="lb-head"><b id="lb-t">Kodaro en vidéo</b><button class="lb-x" type="button" aria-label="Fermer la vidéo">×</button></div><video controls playsinline preload="auto"></video><div class="lb-foot"><span>Données de démonstration</span><a class="btn main" href="demo.html">Réserver ma démo gratuite</a></div></div>';
+  document.body.appendChild(lb);
+  lbv = $('video', lb); lbt = $('#lb-t', lb);
+  $('.lb-x', lb).addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+}
+function openLb(src, poster, title){
+  if (!lb) buildLb();
+  lastFocus = document.activeElement;
+  lbt.textContent = title || 'Kodaro en vidéo';
+  if (poster) lbv.setAttribute('poster', poster); else lbv.removeAttribute('poster');
+  lbv.src = src; lbv.muted = false; lbv.currentTime = 0;
+  lb.classList.add('open'); document.body.classList.add('lb-on');
+  var p = lbv.play(); if (p && p.catch) p.catch(function(){});
+  $('.lb-x', lb).focus();
+}
+function closeLb(){
+  lb.classList.remove('open'); document.body.classList.remove('lb-on');
+  lbv.pause();
+  setTimeout(function(){ if (!lb.classList.contains('open')) { lbv.removeAttribute('src'); lbv.load(); } }, 350);
+  if (lastFocus) lastFocus.focus();
+}
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-video]');
+  if (!t) return;
+  e.preventDefault();
+  openLb(t.getAttribute('data-video'), t.getAttribute('data-poster'), t.getAttribute('data-title'));
+});
+
+/* notifications animées */
+$$('[data-toasts]').forEach(function(zone){
+  var items = $$('.toast', zone), k = 0;
+  if (!items.length) return;
+  if (reduce) { items[0].classList.add('on'); return; }
+  function next(){
+    var cur = items[k % items.length], prev = items[(k - 1 + items.length) % items.length];
+    if (k > 0) { prev.classList.remove('on'); prev.classList.add('off'); setTimeout(function(){ prev.classList.remove('off'); }, 500); }
+    cur.classList.add('on'); k++;
+  }
+  setTimeout(next, 900); setInterval(next, 3200);
+});
+
+/* chiffres qui défilent */
+var fmt = function(n, dec){ return n.toLocaleString('fr-FR', {minimumFractionDigits:dec, maximumFractionDigits:dec}); };
+function countUp(el){
+  var to = parseFloat(el.getAttribute('data-count')), dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+  var dur = 1400, t0 = null;
+  if (reduce) { el.textContent = fmt(to, dec); return; }
+  function step(ts){ if (!t0) t0 = ts; var p = Math.min((ts - t0) / dur, 1); var e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(to * e, dec); if (p < 1) requestAnimationFrame(step); }
+  requestAnimationFrame(step);
+}
+window.KCount = countUp;
+var counts = $$('[data-count]').filter(function(el){ return !el.closest('.xp-panel'); });
+if (counts.length) {
+  if ('IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } }); }, {threshold:.6});
+    counts.forEach(function(el){ cio.observe(el); });
+  } else counts.forEach(countUp);
+}
+
 /* FAQ : une seule question ouverte à la fois, ouverture douce */
 $$('.faq details').forEach(function(d){
   var sum = $('summary', d), ans = $('.ans', d);
@@ -97,4 +164,61 @@ if ('IntersectionObserver' in window && !reduce) {
     io.observe(el);
   });
 } else $$('.rv').forEach(function(el){ el.classList.add('in'); });
+})();
+
+/* ===== Avant / Après ===== */
+(function(){
+  var w = document.querySelector('.ba-w'); if (!w) return;
+  var sw = w.querySelector('.sw'), bs = sw.querySelectorAll('button'), sc = w.querySelector('[data-score]');
+  function set(s){ w.dataset.s = s; sw.dataset.s = s; bs.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.s === s); }); if (sc) sc.innerHTML = s === 'avec' ? sc.dataset.avec : sc.dataset.sans; }
+  bs.forEach(function(b){ b.addEventListener('click', function(){ auto = false; set(b.dataset.s); }); });
+  var auto = true;
+  if ('IntersectionObserver' in window) {
+    var o = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting && auto) { setTimeout(function(){ if (auto) set('avec'); }, 2200); o.disconnect(); } }); }, {threshold:.4});
+    o.observe(w);
+  }
+  set('sans');
+})();
+
+/* ===== Explorateur de fonctions ===== */
+(function(){
+  var list = document.querySelector('.xp-list'); if (!list) return;
+  var tabs = list.querySelectorAll('[role=tab]');
+  function show(id, focus){
+    tabs.forEach(function(t){ var on = t.getAttribute('aria-controls') === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'}); });
+    document.querySelectorAll('.xp-panel').forEach(function(p){ var on = p.id === id; p.classList.toggle('on', on); p.hidden = !on;
+      if (on) { var a = p.querySelector('.anim'); if (a) { a.classList.remove('in'); void a.offsetWidth; a.classList.add('in'); }
+        p.querySelectorAll('[data-count]').forEach(function(el){ if (window.KCount) window.KCount(el); }); } });
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ show(t.getAttribute('aria-controls'), true); });
+    t.addEventListener('keydown', function(e){
+      var k = e.key, n = null;
+      if (k === 'ArrowRight' || k === 'ArrowDown') n = tabs[(i + 1) % tabs.length];
+      if (k === 'ArrowLeft' || k === 'ArrowUp') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (n) { e.preventDefault(); n.focus(); show(n.getAttribute('aria-controls'), true); }
+    });
+  });
+  show(tabs[0].getAttribute('aria-controls'));
+})();
+
+/* ===== Une journée avec Kodaro ===== */
+(function(){
+  var jr = document.querySelector('.jr'); if (!jr) return;
+  var bs = jr.querySelectorAll('.jr-times button'), ss = jr.querySelectorAll('.jr-s'), cur = 0, auto = true, timer = null, DUR = 6000;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(i, user){
+    cur = i;
+    bs.forEach(function(b, k){ b.setAttribute('aria-selected', k === i); var bar = b.querySelector('i'); bar.style.transition = 'none'; bar.style.width = '0';
+      if (k === i && auto && !reduce) { void bar.offsetWidth; bar.style.transition = 'width ' + DUR + 'ms linear'; bar.style.width = '100%'; } });
+    ss.forEach(function(s, k){ s.classList.toggle('on', k === i); });
+    if (user) bs[i].scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+  }
+  function loop(){ clearTimeout(timer); if (!auto || reduce) return; timer = setTimeout(function(){ show((cur + 1) % bs.length); loop(); }, DUR); }
+  bs.forEach(function(b, i){ b.addEventListener('click', function(){ auto = false; clearTimeout(timer); show(i, true); }); });
+  var started = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting && !started) { started = true; show(0); loop(); } }); }, {threshold:.3}).observe(jr);
+  } else show(0);
+  show(0);
 })();

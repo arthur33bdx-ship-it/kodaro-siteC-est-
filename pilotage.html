@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 
 </head>
 <body class="no-js">
@@ -48,7 +48,8 @@
   </div>
 </header>
 <main id="contenu">
-<section class="phero" aria-labelledby="h-p">
+<section class="phero" data-c="4" aria-labelledby="h-p">
+  <div class="aurora" aria-hidden="true" style="opacity:.4"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="rv">
       <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>Pilotage &amp; marché</span></nav>
@@ -57,7 +58,7 @@
       <p class="lead">Kodaro rassemble tout ce qui compte pour piloter votre établissement : l'état de l'équipe chaque matin, le bilan de la semaine chaque lundi, et ce que font vos concurrents.</p>
       <div class="ctas">
         <a class="btn main" href="demo.html">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
-        <button class="vbtn" type="button" data-video="clip-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Briefing, prix du quartier et avis"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir la vidéo<small>10 s</small></button>
+        <button class="vbtn" type="button" data-video="video-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Briefing, prix du quartier et avis"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir la vidéo<small>20 s</small></button>
       </div>
       <ul class="jump" aria-label="Fonctions de cet espace"><li><a href="#briefing">Briefing du matin</a></li><li><a href="#rapport">Rapport hebdomadaire</a></li><li><a href="#prix">Prix des concurrents</a></li><li><a href="#avis">Avis des concurrents</a></li><li><a href="#evenements">Événements de la ville</a></li></ul>
     </div>
@@ -78,12 +79,12 @@
     <div class="rv">
       <div class="frame  " data-player>
         <video playsinline preload="none" poster="poster-pilotage.webp" aria-label="Briefing, prix du quartier et avis">
-          <source src="clip-pilotage.mp4" type="video/mp4">
-          Votre navigateur ne lit pas la vidéo. <a href="clip-pilotage.mp4">Téléchargez-la ici</a>.
+          <source src="video-pilotage.mp4" type="video/mp4">
+          Votre navigateur ne lit pas la vidéo. <a href="video-pilotage.mp4">Téléchargez-la ici</a>.
         </video>
         <button class="play" type="button" aria-label="Lire la vidéo : Briefing, prix du quartier et avis"><span><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
       </div>
-      <p class="vnote">Extrait de la présentation de Kodaro, données de démonstration.</p>
+      <p class="vnote">Démonstration animée, avec des données de démonstration.</p>
     </div>
   </div>
 </section>
@@ -95,14 +96,14 @@
       <h2>La vue d'ensemble, chaque matin.</h2>
     </div>
     <div class="feats">
-      <article class="fx rv anim" id="briefing">
+      <article class="fx rv anim" data-c="4" id="briefing">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg></div>
           <span class="fbadge ">Dès Essentiel</span>
           <h2>Briefing du matin</h2>
           <p>Chaque matin, l'essentiel en un message : planning, absences et remplacements, tâches en retard, incidents, litiges, bilans de la veille, anniversaires et réussites.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Toute la journée résumée en un message</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Les urgences en premier</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Prêt avant l'arrivée de l'équipe</li></ul>
-          <button class="vbtn" type="button" data-video="clip-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Briefing du matin"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Briefing du matin"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -111,14 +112,14 @@
           <p class="demo-tag">Données de démonstration</p>
         </div>
       </article>
-      <article class="fx rv anim" id="rapport">
+      <article class="fx rv anim" data-c="4" id="rapport">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
           <span class="fbadge full">Formule Complet</span>
           <h2>Rapport hebdomadaire</h2>
           <p>Chaque lundi, le bilan de la semaine écoulée : heures, tâches, incidents, litiges, pourboires et humeur de l'équipe, avec le point fort et le point à surveiller.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Le bilan complet de la semaine</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Point fort et point à surveiller</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Idéal pour la réunion du lundi</li></ul>
-          <button class="vbtn" type="button" data-video="clip-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Rapport hebdomadaire"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Rapport hebdomadaire"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -127,14 +128,14 @@
           <p class="demo-tag">Données de démonstration</p>
         </div>
       </article>
-      <article class="fx rv anim" id="prix">
+      <article class="fx rv anim" data-c="4" id="prix">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div>
           <span class="fbadge full">Formule Complet</span>
           <h2>Prix des concurrents</h2>
           <p>Comparez vos tarifs à ceux des hôtels de votre quartier pour les mêmes dates, et ajustez au bon moment plutôt qu'au hasard.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Prix du quartier pour vos dates</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Votre position par rapport à la moyenne</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Comparaison en une question</li></ul>
-          <button class="vbtn" type="button" data-video="clip-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Prix des concurrents"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Prix des concurrents"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -143,14 +144,14 @@
           <p class="demo-tag">Données de démonstration</p>
         </div>
       </article>
-      <article class="fx rv anim" id="avis">
+      <article class="fx rv anim" data-c="4" id="avis">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
           <span class="fbadge full">Formule Complet</span>
           <h2>Avis des concurrents</h2>
           <p>Ce que les clients apprécient et reprochent aux hôtels voisins, résumé en points forts et points faibles, pour savoir où vous démarquer.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Points forts et faibles des voisins</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Tirés de leurs avis clients</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Des idées concrètes pour vous démarquer</li></ul>
-          <button class="vbtn" type="button" data-video="clip-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Avis des concurrents"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Avis des concurrents"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -159,14 +160,14 @@
           <p class="demo-tag">Données de démonstration</p>
         </div>
       </article>
-      <article class="fx rv anim" id="evenements">
+      <article class="fx rv anim" data-c="4" id="evenements">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
           <span class="fbadge full">Formule Complet</span>
           <h2>Événements de la ville</h2>
           <p>Salons, concerts, festivals : les grands événements de la ville sont signalés à temps, avec une suggestion d'ajustement de vos prix.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Événements à venir près de chez vous</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Impact estimé sur la demande</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Suggestion d'ajustement de prix</li></ul>
-          <button class="vbtn" type="button" data-video="clip-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Événements de la ville"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Événements de la ville"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -186,7 +187,7 @@
       <span class="kicker"><i></i>Continuer la visite</span>
       <h2 id="h-o">Découvrez les autres espaces.</h2>
     </div>
-    <div class="others"><a class="other rv" href="planning.html"><small>Espace 01</small><b>Planning &amp; équipe</b><span>Le planning qui se gère en une phrase</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" href="operations.html"><small>Espace 02</small><b>Tâches, incidents &amp; litiges</b><span>Plus rien ne tombe entre deux services</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" href="paie.html"><small>Espace 03</small><b>Pourboires, primes &amp; paie</b><span>Vos fins de mois, déjà calculées</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a></div>
+    <div class="others"><a class="other rv" data-c="1" href="planning.html"><small>Espace 01</small><b>Planning &amp; équipe</b><span>Le planning qui se gère en une phrase</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" data-c="2" href="operations.html"><small>Espace 02</small><b>Tâches, incidents &amp; litiges</b><span>Plus rien ne tombe entre deux services</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" data-c="3" href="paie.html"><small>Espace 03</small><b>Pourboires, primes &amp; paie</b><span>Vos fins de mois, déjà calculées</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a></div>
   </div>
 </section>
 
@@ -217,6 +218,6 @@
   </div>
 </footer>
 <div class="mcta" id="mcta"><a class="btn main" href="demo.html">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a></div>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>

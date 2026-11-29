@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 
 </head>
 <body class="no-js">
@@ -48,7 +48,8 @@
   </div>
 </header>
 <main id="contenu">
-<section class="phero" aria-labelledby="h-p">
+<section class="phero" data-c="3" aria-labelledby="h-p">
+  <div class="aurora" aria-hidden="true" style="opacity:.4"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="rv">
       <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>Pourboires, primes &amp; paie</span></nav>
@@ -57,7 +58,7 @@
       <p class="lead">Fini les heures de tableur et la calculette. Kodaro répartit les pourboires au centime, suit les primes, avances et notes de frais, et prépare un récapitulatif clair pour votre comptable.</p>
       <div class="ctas">
         <a class="btn main" href="demo.html">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
-        <button class="vbtn" type="button" data-video="clip-paie.mp4" data-poster="poster-paie.webp" data-title="Pourboires et paie, sans calculatrice"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir la vidéo<small>10 s</small></button>
+        <button class="vbtn" type="button" data-video="video-paie.mp4" data-poster="poster-paie.webp" data-title="Pourboires et paie, sans calculatrice"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir la vidéo<small>20 s</small></button>
       </div>
       <ul class="jump" aria-label="Fonctions de cet espace"><li><a href="#pourboires">Pourboires répartis équitablement</a></li><li><a href="#primes">Primes, avances et notes de frais</a></li><li><a href="#recap">Récapitulatif de paie mensuel</a></li></ul>
     </div>
@@ -78,12 +79,12 @@
     <div class="rv">
       <div class="frame  " data-player>
         <video playsinline preload="none" poster="poster-paie.webp" aria-label="Pourboires et paie, sans calculatrice">
-          <source src="clip-paie.mp4" type="video/mp4">
-          Votre navigateur ne lit pas la vidéo. <a href="clip-paie.mp4">Téléchargez-la ici</a>.
+          <source src="video-paie.mp4" type="video/mp4">
+          Votre navigateur ne lit pas la vidéo. <a href="video-paie.mp4">Téléchargez-la ici</a>.
         </video>
         <button class="play" type="button" aria-label="Lire la vidéo : Pourboires et paie, sans calculatrice"><span><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
       </div>
-      <p class="vnote">Extrait de la présentation de Kodaro, données de démonstration.</p>
+      <p class="vnote">Démonstration animée, avec des données de démonstration.</p>
     </div>
   </div>
 </section>
@@ -95,14 +96,14 @@
       <h2>Vos fins de mois, déjà calculées.</h2>
     </div>
     <div class="feats">
-      <article class="fx rv anim" id="pourboires">
+      <article class="fx rv anim" data-c="3" id="pourboires">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v1.5M12 16v1.5"/></svg></div>
           <span class="fbadge pro">Dès la formule Pro</span>
           <h2>Pourboires répartis équitablement</h2>
           <p>Indiquez le montant du service : Kodaro le répartit au prorata des heures de chacun, au centime près. Transparent pour toute l'équipe, sans calcul à la main.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Répartition au prorata des heures</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Montants par service et par employé</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Chaque employé consulte ses pourboires</li></ul>
-          <button class="vbtn" type="button" data-video="clip-paie.mp4" data-poster="poster-paie.webp" data-title="Pourboires répartis équitablement"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-paie.mp4" data-poster="poster-paie.webp" data-title="Pourboires répartis équitablement"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -111,14 +112,14 @@
           <p class="demo-tag">Données de démonstration</p>
         </div>
       </article>
-      <article class="fx rv anim" id="primes">
+      <article class="fx rv anim" data-c="3" id="primes">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-4-1-4-2.5S10 3 12 7c2-4 4-3.5 4-2.5S14 7 12 7z"/></svg></div>
           <span class="fbadge pro">Dès la formule Pro</span>
           <h2>Primes, avances et notes de frais</h2>
           <p>L'employé fait sa demande en une phrase, le manager valide ou refuse en un mot. Tout est enregistré, sans papier ni oubli.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Demandes faites par message</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Validation du manager tracée</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Historique par employé</li></ul>
-          <button class="vbtn" type="button" data-video="clip-paie.mp4" data-poster="poster-paie.webp" data-title="Primes, avances et notes de frais"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-paie.mp4" data-poster="poster-paie.webp" data-title="Primes, avances et notes de frais"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -127,14 +128,14 @@
           <p class="demo-tag">Données de démonstration</p>
         </div>
       </article>
-      <article class="fx rv anim" id="recap">
+      <article class="fx rv anim" data-c="3" id="recap">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></div>
           <span class="fbadge pro">Dès la formule Pro</span>
           <h2>Récapitulatif de paie mensuel</h2>
           <p>Heures, heures supplémentaires, absences, pourboires, primes, avances et notes de frais : un récapitulatif par employé, prêt à transmettre à votre comptable.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Un récap par employé, chaque mois</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Éléments variables déjà calculés</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>À vérifier puis transmettre au comptable</li></ul>
-          <button class="vbtn" type="button" data-video="clip-paie.mp4" data-poster="poster-paie.webp" data-title="Récapitulatif de paie mensuel"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-paie.mp4" data-poster="poster-paie.webp" data-title="Récapitulatif de paie mensuel"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -154,7 +155,7 @@
       <span class="kicker"><i></i>Continuer la visite</span>
       <h2 id="h-o">Découvrez les autres espaces.</h2>
     </div>
-    <div class="others"><a class="other rv" href="planning.html"><small>Espace 01</small><b>Planning &amp; équipe</b><span>Le planning qui se gère en une phrase</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" href="operations.html"><small>Espace 02</small><b>Tâches, incidents &amp; litiges</b><span>Plus rien ne tombe entre deux services</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" href="pilotage.html"><small>Espace 04</small><b>Pilotage &amp; marché</b><span>La vue d'ensemble, chaque matin</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a></div>
+    <div class="others"><a class="other rv" data-c="1" href="planning.html"><small>Espace 01</small><b>Planning &amp; équipe</b><span>Le planning qui se gère en une phrase</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" data-c="2" href="operations.html"><small>Espace 02</small><b>Tâches, incidents &amp; litiges</b><span>Plus rien ne tombe entre deux services</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" data-c="4" href="pilotage.html"><small>Espace 04</small><b>Pilotage &amp; marché</b><span>La vue d'ensemble, chaque matin</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a></div>
   </div>
 </section>
 
@@ -185,6 +186,6 @@
   </div>
 </footer>
 <div class="mcta" id="mcta"><a class="btn main" href="demo.html">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a></div>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>

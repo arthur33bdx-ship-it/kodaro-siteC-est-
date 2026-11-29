@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 
 </head>
 <body class="no-js">
@@ -48,7 +48,8 @@
   </div>
 </header>
 <main id="contenu">
-<section class="phero" aria-labelledby="h-p">
+<section class="phero" data-c="1" aria-labelledby="h-p">
+  <div class="aurora" aria-hidden="true" style="opacity:.4"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="rv">
       <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>Planning &amp; équipe</span></nav>
@@ -57,7 +58,7 @@
       <p class="lead">Plus de tableau partagé, plus de captures d'écran envoyées à toute l'équipe. Chacun consulte son planning avec son code, signale une absence en une phrase, et vous validez en un mot.</p>
       <div class="ctas">
         <a class="btn main" href="demo.html">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
-        <button class="vbtn" type="button" data-video="clip-planning.mp4" data-poster="poster-planning.webp" data-title="Chacun gère son planning"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir la vidéo<small>10 s</small></button>
+        <button class="vbtn" type="button" data-video="video-planning.mp4" data-poster="poster-planning.webp" data-title="Chacun gère son planning"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir la vidéo<small>20 s</small></button>
       </div>
       <ul class="jump" aria-label="Fonctions de cet espace"><li><a href="#plannings">Des plannings sans casse-tête</a></li><li><a href="#absences">Absences et remplacements express</a></li><li><a href="#heures">Heures travaillées et alertes</a></li><li><a href="#equipe">Une équipe soudée et bien accueillie</a></li><li><a href="#acces">Rôles, accès et formation</a></li></ul>
     </div>
@@ -78,12 +79,12 @@
     <div class="rv">
       <div class="frame  " data-player>
         <video playsinline preload="none" poster="poster-planning.webp" aria-label="Chacun gère son planning">
-          <source src="clip-planning.mp4" type="video/mp4">
-          Votre navigateur ne lit pas la vidéo. <a href="clip-planning.mp4">Téléchargez-la ici</a>.
+          <source src="video-planning.mp4" type="video/mp4">
+          Votre navigateur ne lit pas la vidéo. <a href="video-planning.mp4">Téléchargez-la ici</a>.
         </video>
         <button class="play" type="button" aria-label="Lire la vidéo : Chacun gère son planning"><span><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
       </div>
-      <p class="vnote">Extrait de la présentation de Kodaro, données de démonstration.</p>
+      <p class="vnote">Démonstration animée, avec des données de démonstration.</p>
     </div>
   </div>
 </section>
@@ -95,14 +96,14 @@
       <h2>Le planning qui se gère en une phrase.</h2>
     </div>
     <div class="feats">
-      <article class="fx rv anim" id="plannings">
+      <article class="fx rv anim" data-c="1" id="plannings">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></div>
           <span class="fbadge ">Dès Essentiel</span>
           <h2>Des plannings sans casse-tête</h2>
           <p>Créez les créneaux en une phrase. Kodaro vérifie les chevauchements, calcule la durée et chaque employé consulte ses horaires avec son code personnel.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Ajout et modification de créneaux par message</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Détection automatique des chevauchements</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Planning personnel consultable à tout moment</li></ul>
-          <button class="vbtn" type="button" data-video="clip-planning.mp4" data-poster="poster-planning.webp" data-title="Des plannings sans casse-tête"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-planning.mp4" data-poster="poster-planning.webp" data-title="Des plannings sans casse-tête"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -111,14 +112,14 @@
           <p class="demo-tag">Données de démonstration</p>
         </div>
       </article>
-      <article class="fx rv anim" id="absences">
+      <article class="fx rv anim" data-c="1" id="absences">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></div>
           <span class="fbadge pro">Dès la formule Pro</span>
           <h2>Absences et remplacements express</h2>
           <p>Une absence signalée en une phrase, validée par le manager, et un remplaçant libre proposé aussitôt. Le service reste assuré, sans passer dix appels.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Absences et échanges de créneaux tracés</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Validation ou refus du manager en un mot</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Remplaçant disponible proposé automatiquement</li></ul>
-          <button class="vbtn" type="button" data-video="clip-planning.mp4" data-poster="poster-planning.webp" data-title="Absences et remplacements express"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-planning.mp4" data-poster="poster-planning.webp" data-title="Absences et remplacements express"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -127,14 +128,14 @@
           <p class="demo-tag">Données de démonstration</p>
         </div>
       </article>
-      <article class="fx rv anim" id="heures">
+      <article class="fx rv anim" data-c="1" id="heures">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
           <span class="fbadge pro">Dès la formule Pro</span>
           <h2>Heures travaillées et alertes</h2>
           <p>Le total des heures de chaque employé, semaine après semaine, avec une alerte automatique au-delà de 35 heures. Vous anticipez au lieu de découvrir.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Total par employé et par semaine</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Absences validées exclues du calcul</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Alerte heures supplémentaires</li></ul>
-          <button class="vbtn" type="button" data-video="clip-planning.mp4" data-poster="poster-planning.webp" data-title="Heures travaillées et alertes"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-planning.mp4" data-poster="poster-planning.webp" data-title="Heures travaillées et alertes"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -143,14 +144,14 @@
           <p class="demo-tag">Données de démonstration</p>
         </div>
       </article>
-      <article class="fx rv anim" id="equipe">
+      <article class="fx rv anim" data-c="1" id="equipe">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></div>
           <span class="fbadge pro">Dès la formule Pro</span>
           <h2>Une équipe soudée et bien accueillie</h2>
           <p>Les nouveaux arrivants reçoivent leur code et leurs premières tâches en une conversation. L'humeur de la semaine est recueillie de façon anonyme, et les anniversaires et réussites ne sont plus oubliés.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Accueil des nouveaux employés</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Humeur d'équipe anonyme chaque semaine</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Anniversaires et réussites à célébrer</li></ul>
-          <button class="vbtn" type="button" data-video="clip-planning.mp4" data-poster="poster-planning.webp" data-title="Une équipe soudée et bien accueillie"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-planning.mp4" data-poster="poster-planning.webp" data-title="Une équipe soudée et bien accueillie"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -159,14 +160,14 @@
           <p class="demo-tag">Données de démonstration</p>
         </div>
       </article>
-      <article class="fx rv anim" id="acces">
+      <article class="fx rv anim" data-c="1" id="acces">
         <div class="fx-t">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg></div>
           <span class="fbadge ">Dès Essentiel</span>
           <h2>Rôles, accès et formation</h2>
           <p>Chaque personne s'identifie avec son code et ne voit que ce qui la concerne. Le manager a la vue d'ensemble, chaque action est inscrite au journal, et Kodaro forme lui-même chaque employé.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Code personnel et rôles employé ou manager</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Journal d'activité et interrupteur d'urgence</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Formation guidée intégrée, selon le rôle</li></ul>
-          <button class="vbtn" type="button" data-video="clip-planning.mp4" data-poster="poster-planning.webp" data-title="Rôles, accès et formation"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>10 s</small></button>
+          <button class="vbtn" type="button" data-video="video-planning.mp4" data-poster="poster-planning.webp" data-title="Rôles, accès et formation"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -186,7 +187,7 @@
       <span class="kicker"><i></i>Continuer la visite</span>
       <h2 id="h-o">Découvrez les autres espaces.</h2>
     </div>
-    <div class="others"><a class="other rv" href="operations.html"><small>Espace 02</small><b>Tâches, incidents &amp; litiges</b><span>Plus rien ne tombe entre deux services</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" href="paie.html"><small>Espace 03</small><b>Pourboires, primes &amp; paie</b><span>Vos fins de mois, déjà calculées</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" href="pilotage.html"><small>Espace 04</small><b>Pilotage &amp; marché</b><span>La vue d'ensemble, chaque matin</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a></div>
+    <div class="others"><a class="other rv" data-c="2" href="operations.html"><small>Espace 02</small><b>Tâches, incidents &amp; litiges</b><span>Plus rien ne tombe entre deux services</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" data-c="3" href="paie.html"><small>Espace 03</small><b>Pourboires, primes &amp; paie</b><span>Vos fins de mois, déjà calculées</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a><a class="other rv" data-c="4" href="pilotage.html"><small>Espace 04</small><b>Pilotage &amp; marché</b><span>La vue d'ensemble, chaque matin</span><em>Découvrir <svg class="i" aria-hidden="true"><use href="#arr"/></svg></em></a></div>
   </div>
 </section>
 
@@ -217,6 +218,6 @@
   </div>
 </footer>
 <div class="mcta" id="mcta"><a class="btn main" href="demo.html">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a></div>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>
