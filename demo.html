@@ -71,7 +71,7 @@
       <span class="kicker"><i></i>Démonstration · 1 min 10</span>
       <h1 id="h-d" style="margin-top:18px">Voyez Kodaro <span class="hl">en action.</span></h1>
       <p class="lead">Une minute pour comprendre comment Kodaro accompagne un hôtel, du planning du matin jusqu'au récapitulatif de paie.</p>
-      <div class="ctas"><a class="btn main" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver une démo en direct<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a></div>
+      <div class="ctas"><a class="btn main" href="#essayer">Essayer Kodaro moi-même<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a><a class="btn ghost" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver une démo en direct</a></div>
     </div>
     <div class="rv">
       <div class="frame dk" data-player>
@@ -85,6 +85,157 @@
       <p class="vnote" style="color:var(--t3)">Reconstitution animée, avec des données de démonstration.</p>
     </div>
   </div>
+</section>
+
+<section class="band lt2 try" id="essayer" aria-labelledby="h-try">
+<style>
+.try .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.try .steps2{list-style:none;display:grid;gap:12px;margin-top:26px}
+.try .steps2 li{display:flex;gap:12px;align-items:flex-start;font-weight:700;color:var(--ink2)}
+.try .steps2 b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--lemon);font-size:13px}
+.try .note{margin-top:22px;font-size:14px;color:var(--ink3)}
+.try .console{max-width:560px;width:100%;justify-self:center}
+.try .chat{height:400px;overflow-y:auto;justify-content:flex-start;overscroll-behavior:contain;scroll-behavior:smooth}
+.try .chat>:first-child{margin-top:auto}
+.try .sugg{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 4px;background:var(--white);border-top:1px solid var(--ll);scrollbar-width:none}
+.try .sugg::-webkit-scrollbar{display:none}
+.try .sugg button{flex:none;min-height:40px;padding:8px 14px;border-radius:var(--pill);border:1.5px solid var(--ll);background:var(--ivory);color:var(--ink);font:700 13.5px/1.2 var(--font);cursor:pointer;transition:border-color .2s,background .2s}
+.try .sugg button:hover{border-color:var(--ink)}
+.try .sugg button[disabled]{opacity:.45;cursor:default}
+.try form.compose{margin:0}
+.try .compose input{flex:1;min-height:44px;padding:10px 16px;border:1.5px solid transparent;border-radius:var(--pill);background:var(--ivory);color:var(--ink);font-size:16px}
+.try .compose input:focus{border-color:var(--ink);box-shadow:none}
+.try .compose input::placeholder{color:var(--ink3)}
+.try .compose button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--lemon);display:grid;place-items:center;flex:none;cursor:pointer}
+.try .tabs button{cursor:pointer}
+@media(max-width:900px){.try .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.try .chat{height:360px}}
+</style>
+  <div class="wrap">
+    <div class="rv">
+      <span class="kicker"><i></i>Essayez vous-même</span>
+      <h2 id="h-try" style="margin-top:16px">Écrivez à Kodaro, <span class="hl">comme le ferait votre équipe.</span></h2>
+      <p class="lead" style="margin-top:18px">Choisissez un rôle, touchez une question ou tapez la vôtre, et voyez comment Kodaro répond.</p>
+      <ol class="steps2">
+        <li><b>1</b><span>Choisissez « Employé » ou « Manager ».</span></li>
+        <li><b>2</b><span>Touchez une suggestion sous la conversation.</span></li>
+        <li><b>3</b><span>Ou écrivez librement : planning, absence, pourboires, panne, prix…</span></li>
+      </ol>
+      <p class="note">Simulation avec un hôtel et des données fictives. Rien n'est enregistré. En démo en direct, Kodaro travaille avec les vraies données de votre établissement.</p>
+    </div>
+    <div class="console rv" role="region" aria-label="Simulation interactive de Kodaro">
+      <div class="cbar" aria-hidden="true"><div class="lights"><i></i><i></i><i></i></div><span class="url">Kodaro · Hôtel de démonstration</span><span class="live"><i></i>Simulation</span></div>
+      <div class="tabs" role="tablist" aria-label="Choisir un rôle" data-cur="res">
+        <span class="pill-bg" aria-hidden="true"></span>
+        <button type="button" role="tab" id="ty-res" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#team"/></svg>Employé</button>
+        <button type="button" role="tab" id="ty-eq" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#mgr"/></svg>Manager</button>
+      </div>
+      <div class="screen" data-a="res" id="ty-screen" role="tabpanel">
+        <div class="shead"><div class="av" aria-hidden="true">K</div><div><b id="ty-name">Assistant équipe</b><small><i></i><span>Connecté · Marie, réception</span></small></div><span class="role" id="ty-role">Employé</span></div>
+        <div class="chat" id="ty-chat" aria-live="polite"></div>
+        <div class="sugg" id="ty-sugg" aria-label="Suggestions"></div>
+        <form class="compose" id="ty-form" autocomplete="off">
+          <label class="sr" for="ty-in">Votre message</label>
+          <input id="ty-in" type="text" maxlength="160" placeholder="Écrire un message…" enterkeyhint="send">
+          <button type="submit" aria-label="Envoyer"><svg class="i" style="width:16px;height:16px" aria-hidden="true"><use href="#send"/></svg></button>
+        </form>
+      </div>
+      <p class="cnote">Données de démonstration · aucune information n'est envoyée</p>
+    </div>
+  </div>
+<script>
+(function(){
+  var g = function(id){ return document.getElementById(id); };
+  var chat = g('ty-chat'), sugg = g('ty-sugg'), form = g('ty-form'), input = g('ty-in');
+  if (!chat) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var card = function(title, rows){
+    return '<div class="card">' + (title ? '<div class="ch"><span>' + title + '</span><small>Démo</small></div>' : '') +
+      '<div class="rows">' + rows.map(function(r){ return '<div class="row' + (r[2] ? ' total' : '') + '"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>'; }).join('') + '</div></div>';
+  };
+  var DATA = {
+    res: {
+      name: 'Assistant équipe', role: 'Employé', hello: 'Bonjour Marie 👋 Je suis votre assistant Kodaro. Que puis-je faire pour vous&nbsp;?',
+      items: [
+        {q:'Mon planning de la semaine', k:['planning','horaire','créneau','semaine','travaille'],
+         a:'Voici vos créneaux&nbsp;:' + card('Planning · Marie', [['Lun. 1er déc.','Réception · 8 h – 16 h'],['Mer. 3 déc.','Réception · 8 h – 16 h'],['Ven. 5 déc.','Bar · 14 h – 22 h']])},
+        {q:'Je serai absente mercredi', k:['absent','absence','malade','pas venir','congé','imprévu'],
+         a:'<strong>Absence signalée.</strong>' + card('', [['Date','Mer. 3 déc.'],['Statut','<span class="pill y">En attente du manager</span>'],['Remplaçant proposé','Paul']]) + 'Votre manager est prévenu. Je vous confirme dès sa réponse.'},
+        {q:'Mes pourboires du mois', k:['pourboire','tips','argent'],
+         a:'Vos pourboires de novembre&nbsp;:' + card('Pourboires · novembre', [['Service midi','52,30 €'],['Service soir','34,10 €'],['Total','86,40 €',1]])},
+        {q:'La clim de la 112 fait du bruit', k:['panne','clim','fuite','cassé','bruit','incident','marche pas'],
+         a:'<strong>Incident enregistré.</strong>' + card('', [['Lieu','Chambre 112'],['Problème','Climatisation bruyante'],['Statut','<span class="pill r">Ouvert</span>']]) + 'Le manager est prévenu et pourra le confier à la bonne personne.'},
+        {q:'Chambre 204 terminée', k:['terminé','fini','faite','fait','chambre'],
+         a:'Merci&nbsp;! Tâche <strong>« Chambre 204 · vérifier minibar »</strong> terminée et enregistrée à 10 h 42.'}
+      ]
+    },
+    eq: {
+      name: 'Espace manager', role: 'Manager', hello: 'Bonjour Arthur 👋 Votre espace manager est prêt. Que voulez-vous savoir&nbsp;?',
+      items: [
+        {q:'Le briefing du jour', k:['briefing','aujourd','point','résumé','journée'],
+         a:'Voici le point du jour&nbsp;:' + card('Briefing · 7 h 30', [['Absence','Marie · Paul remplace'],['Tâche en retard','Inventaire du bar'],['Incident','<span class="pill y">Ascenseur 2e</span>'],['Anniversaire','Paul 🎂']])},
+        {q:'Pourboires du midi : 120 €', k:['pourboire','répartir','tips'],
+         a:'Répartition au prorata des heures&nbsp;:' + card('', [['Paul · 8 h','60,00 €'],['Léa · 5 h','37,50 €'],['Hugo · 3 h','22,50 €'],['Total','120,00 €',1]]) + 'Je l\'enregistre dès votre validation.'},
+        {q:'Qui est libre demain matin ?', k:['libre','dispo','remplac','remplaçant','qui peut'],
+         a:'Disponibles demain entre 7 h et 14 h&nbsp;:' + card('', [['Paul','Libre · 32 h cette semaine'],['Karim','Libre · 28 h cette semaine'],['Léa','<span class="pill y">Déjà 36 h</span>']]) + 'Je vous conseille Karim, le moins chargé.'},
+        {q:'Nos prix samedi face au quartier', k:['prix','tarif','concurren','quartier','marché'],
+         a:card('Prix · samedi', [['Moyenne du quartier','109,60 €'],['Votre prix','104,00 €'],['Événement','Salon professionnel']]) + 'Un salon a lieu ce week-end&nbsp;: une hausse de 15 à 30&nbsp;% serait cohérente.'},
+        {q:'Le récap de paie de Marie', k:['paie','récap','salaire','heures','mois'],
+         a:'Récapitulatif de novembre&nbsp;:' + card('Récap · Marie', [['Heures travaillées','151 h'],['Heures sup.','4 h'],['Pourboires','86,40 €'],['Prime','50,00 €'],['Avance à déduire','− 150,00 €',1]]) + 'Prêt à transmettre à votre comptable après vérification.'}
+      ]
+    }
+  };
+  var cur = 'res', busy = false, used = {};
+  var FALLBACK = 'Dans cette simulation, je réponds aux exemples proposés. Lors de la démo en direct, je réponds à toutes les demandes de votre équipe, avec vos vraies données.<div style="margin-top:10px"><a class="tlink" style="color:var(--ink);text-decoration:underline" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver une démo en direct →</a></div>';
+  function add(cls, html){
+    var el = document.createElement('div'); el.className = 'msg ' + cls; el.innerHTML = html; chat.appendChild(el);
+    requestAnimationFrame(function(){ el.classList.add('show'); chat.scrollTop = chat.scrollHeight; });
+  }
+  function reply(html){
+    if (reduce) { add('bot', html); busy = false; renderSugg(); return; }
+    var d = document.createElement('div'); d.className = 'dots'; d.setAttribute('aria-hidden','true'); d.innerHTML = '<i></i><i></i><i></i>';
+    chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+    setTimeout(function(){ d.remove(); add('bot', html); busy = false; renderSugg(); }, 900);
+  }
+  function ask(text, item){
+    if (busy) return; busy = true; renderSugg();
+    add('me', text.replace(/[<>&]/g, function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]; }));
+    if (!item) {
+      var t = text.toLowerCase();
+      item = DATA[cur].items.filter(function(it){ return it.k.some(function(w){ return t.indexOf(w) > -1; }); })[0];
+    }
+    if (item) used[cur + item.q] = 1;
+    reply(item ? item.a : FALLBACK);
+  }
+  function renderSugg(){
+    sugg.innerHTML = '';
+    DATA[cur].items.forEach(function(it){
+      if (used[cur + it.q]) return;
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = it.q; b.disabled = busy;
+      b.addEventListener('click', function(){ ask(it.q, it); });
+      sugg.appendChild(b);
+    });
+    if (!sugg.children.length) {
+      var r = document.createElement('button'); r.type = 'button'; r.textContent = '↺ Recommencer'; r.disabled = busy;
+      r.addEventListener('click', function(){ DATA[cur].items.forEach(function(it){ delete used[cur + it.q]; }); start(cur); });
+      sugg.appendChild(r);
+    }
+  }
+  function start(key){
+    cur = key; busy = false; chat.innerHTML = '';
+    var tabs = document.querySelector('.try .tabs'); tabs.dataset.cur = key;
+    g('ty-screen').dataset.a = key;
+    g('ty-res').setAttribute('aria-selected', key === 'res'); g('ty-eq').setAttribute('aria-selected', key === 'eq');
+    g('ty-name').textContent = DATA[key].name; g('ty-role').textContent = DATA[key].role;
+    document.querySelector('#ty-screen .shead small span').textContent = key === 'res' ? 'Connecté · Marie, réception' : 'Connecté · Arthur, direction';
+    add('bot', DATA[key].hello); renderSugg();
+  }
+  g('ty-res').addEventListener('click', function(){ if (cur !== 'res') start('res'); });
+  g('ty-eq').addEventListener('click', function(){ if (cur !== 'eq') start('eq'); });
+  form.addEventListener('submit', function(e){ e.preventDefault(); var v = input.value.trim(); if (!v || busy) return; input.value = ''; ask(v); });
+  start('res');
+})();
+</script>
 </section>
 
 <section class="band" id="journee" aria-labelledby="h-jr">
