@@ -252,6 +252,102 @@
   </div>
 </section>
 
+<section class="band calc-b" id="calcul" aria-labelledby="h-calc">
+<style>
+.calc-b{background:radial-gradient(820px 420px at 12% 0%,rgba(243,230,0,.09),transparent 60%),radial-gradient(700px 420px at 92% 100%,rgba(157,116,255,.12),transparent 60%),var(--bg);border-top:1px solid var(--ld)}
+.calc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;margin-top:48px;align-items:stretch}
+.calc-in{display:grid;gap:30px;align-content:start;padding:clamp(22px,3vw,36px);border-radius:var(--r1);background:var(--s1);border:1px solid var(--ld)}
+.calc-in .lb{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:15px;line-height:1.4;color:#d6d8e0}
+.calc-in output{flex:none;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--lemon);font-variant-numeric:tabular-nums}
+.calc-in .rg{gap:16px}
+.calc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;min-height:0;padding:0;margin:8px 0;border:0;border-radius:99px;background:linear-gradient(90deg,var(--lemon) var(--p,30%),var(--s3) var(--p,30%));box-shadow:none;cursor:pointer}
+.calc input[type=range]:focus{box-shadow:none}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--lemon);border:5px solid var(--bg);box-shadow:0 0 0 2px var(--lemon),0 8px 20px -6px rgba(243,230,0,.6)}
+.calc input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--lemon);border:5px solid var(--bg);box-shadow:0 0 0 2px var(--lemon)}
+.calc-in .hint2{font-size:13px;color:var(--t3);font-weight:600;margin-top:-6px}
+.calc-out{display:grid;gap:20px;align-content:start;padding:clamp(22px,3vw,36px);border-radius:var(--r1);border:1.5px solid var(--lemon);background:linear-gradient(180deg,#1f1d14,var(--s1) 60%);box-shadow:0 40px 80px -40px rgba(243,230,0,.25)}
+.calc-out .big small{display:block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.calc-out .big b{display:block;font-size:clamp(54px,6vw,76px);line-height:1;letter-spacing:-.04em;margin:8px 0 6px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.calc-out .big span{color:var(--t2);font-weight:700}
+.calc-out .rows{display:grid;gap:12px;padding-top:20px;border-top:1px solid var(--ld)}
+.calc-out .row{font-size:16px}
+.calc-out .row span:first-child{color:var(--t2)}
+.calc-out .row.total{border-top:1px dashed var(--ld2);padding-top:14px;font-size:18px}
+.calc-out .row.total span:last-child{color:var(--lemon)}
+.calc-out .ratio{display:inline-flex;align-items:center;gap:8px;justify-self:start;padding:9px 14px;border-radius:var(--pill);background:rgba(31,191,124,.14);border:1px solid rgba(31,191,124,.4);color:#9fe3bf;font-weight:800;font-size:14px}
+.calc-out .ratio[hidden]{display:none}
+.calc-out .btn{width:100%}
+.calc-out .fine2{font-size:13px;color:var(--t3);line-height:1.5}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kicker"><i></i>Calculateur</span>
+      <h2 id="h-calc">Combien de temps <span class="hl">Kodaro vous rend-il&nbsp;?</span></h2>
+      <p class="lead">Réglez les curseurs selon votre établissement&nbsp;: l'estimation se met à jour instantanément.</p>
+    </div>
+    <div class="calc rv">
+      <form class="calc-in" id="calc-form" onsubmit="return false" aria-label="Paramètres de votre établissement">
+        <label class="rg"><span class="lb">Heures passées chaque semaine sur les plannings, absences, tâches, pourboires et paie<output id="o-h" for="c-h">6 h</output></span>
+          <input type="range" id="c-h" min="1" max="25" step="1" value="6"></label>
+        <label class="rg"><span class="lb">Personnes qui s'en occupent (direction, managers, chefs de service)<output id="o-p" for="c-p">1</output></span>
+          <input type="range" id="c-p" min="1" max="6" step="1" value="1"></label>
+        <label class="rg"><span class="lb">Coût horaire chargé de ces personnes<output id="o-c" for="c-c">25 €</output></span>
+          <input type="range" id="c-c" min="15" max="60" step="1" value="25"></label>
+        <p class="hint2">Le coût chargé comprend le salaire brut et les charges patronales.</p>
+        <fieldset>
+          <legend>Formule envisagée</legend>
+          <div class="chips">
+            <label><input type="radio" name="c-f" value="59"><span>Essentiel · 59 €</span></label>
+            <label><input type="radio" name="c-f" value="99" checked><span>Pro · 99 €</span></label>
+            <label><input type="radio" name="c-f" value="179"><span>Complet · 179 €</span></label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="calc-out" aria-live="polite">
+        <div class="big"><small>Temps rendu chaque mois</small><b><span id="r-h">13</span> h</b><span>soit environ <span id="r-d">1,9</span> journée(s) de travail</span></div>
+        <div class="rows">
+          <div class="row"><span>Valeur de ce temps</span><span id="r-v">325 €</span></div>
+          <div class="row"><span>Abonnement Kodaro</span><span id="r-a">− 99 €</span></div>
+          <div class="row total"><span>Gain net estimé par mois</span><span id="r-n">226 €</span></div>
+        </div>
+        <span class="ratio" id="r-x">✓ Kodaro vous rapporte 3,3 fois son prix</span>
+        <a class="btn main" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Vérifier avec une démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+        <p class="fine2">Estimation indicative, sans valeur contractuelle. Hypothèse retenue&nbsp;: Kodaro prend en charge la moitié du temps indiqué. Le gain réel dépend de votre organisation.</p>
+      </div>
+    </div>
+  </div>
+<script>
+(function(){
+  var g = function(id){ return document.getElementById(id); };
+  var H = g('c-h'), P = g('c-p'), C = g('c-c'), form = g('calc-form');
+  if (!H) return;
+  var SHARE = 0.5, WEEKS = 52 / 12, DAY = 7;
+  var n0 = function(n){ return Math.round(n).toLocaleString('fr-FR'); };
+  var n1 = function(n){ return n.toLocaleString('fr-FR', {minimumFractionDigits:1, maximumFractionDigits:1}); };
+  function fill(r){ r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); }
+  function run(){
+    [H, P, C].forEach(fill);
+    var h = +H.value, p = +P.value, c = +C.value;
+    var f = +(form.querySelector('input[name="c-f"]:checked') || {value:99}).value;
+    g('o-h').textContent = h + ' h'; g('o-p').textContent = p; g('o-c').textContent = c + ' €';
+    var hours = h * p * WEEKS * SHARE, value = hours * c, net = value - f;
+    g('r-h').textContent = n0(hours);
+    g('r-d').textContent = n1(hours / DAY);
+    g('r-v').textContent = n0(value) + ' €';
+    g('r-a').textContent = '− ' + f + ' €';
+    g('r-n').textContent = (net < 0 ? '− ' : '') + n0(Math.abs(net)) + ' €';
+    var x = g('r-x'), ratio = value / f;
+    x.hidden = ratio < 1.1;
+    x.textContent = '✓ Kodaro vous rapporte ' + n1(ratio) + ' fois son prix';
+  }
+  form.addEventListener('input', run);
+  form.addEventListener('change', run);
+  run();
+})();
+</script>
+</section>
+
 <section class="band" aria-labelledby="h-price">
   <div class="wrap">
     <div class="head center rv">
