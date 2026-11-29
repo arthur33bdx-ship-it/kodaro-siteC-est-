@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 
 </head>
 <body class="no-js">
@@ -58,7 +58,7 @@
       <p class="lead">Fini les heures de tableur et la calculette. Kodaro répartit les pourboires au centime, suit les primes, avances et notes de frais, et prépare un récapitulatif clair pour votre comptable.</p>
       <div class="ctas">
         <a class="btn main" href="demo.html">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
-        <button class="vbtn" type="button" data-video="video-paie.mp4" data-poster="poster-paie.webp" data-title="Pourboires et paie, sans calculatrice"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir la vidéo<small>20 s</small></button>
+        <a class="vbtn" href="#video"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir la vidéo<small>20 s</small></a>
       </div>
       <ul class="jump" aria-label="Fonctions de cet espace"><li><a href="#pourboires">Pourboires répartis équitablement</a></li><li><a href="#primes">Primes, avances et notes de frais</a></li><li><a href="#recap">Récapitulatif de paie mensuel</a></li></ul>
     </div>
@@ -78,7 +78,7 @@
     </div>
     <div class="rv">
       <div class="frame  " data-player>
-        <video playsinline preload="none" poster="poster-paie.webp" aria-label="Pourboires et paie, sans calculatrice">
+        <video playsinline preload="none" poster="poster-paie.webp" aria-label="Pourboires et paie, sans calculatrice" data-vsrc="video-paie-v.mp4" data-vposter="poster-paie-v.webp">
           <source src="video-paie.mp4" type="video/mp4">
           Votre navigateur ne lit pas la vidéo. <a href="video-paie.mp4">Téléchargez-la ici</a>.
         </video>
@@ -103,7 +103,6 @@
           <h2>Pourboires répartis équitablement</h2>
           <p>Indiquez le montant du service : Kodaro le répartit au prorata des heures de chacun, au centime près. Transparent pour toute l'équipe, sans calcul à la main.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Répartition au prorata des heures</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Montants par service et par employé</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Chaque employé consulte ses pourboires</li></ul>
-          <button class="vbtn" type="button" data-video="video-paie.mp4" data-poster="poster-paie.webp" data-title="Pourboires répartis équitablement"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -119,7 +118,6 @@
           <h2>Primes, avances et notes de frais</h2>
           <p>L'employé fait sa demande en une phrase, le manager valide ou refuse en un mot. Tout est enregistré, sans papier ni oubli.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Demandes faites par message</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Validation du manager tracée</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Historique par employé</li></ul>
-          <button class="vbtn" type="button" data-video="video-paie.mp4" data-poster="poster-paie.webp" data-title="Primes, avances et notes de frais"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -135,7 +133,6 @@
           <h2>Récapitulatif de paie mensuel</h2>
           <p>Heures, heures supplémentaires, absences, pourboires, primes, avances et notes de frais : un récapitulatif par employé, prêt à transmettre à votre comptable.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Un récap par employé, chaque mois</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Éléments variables déjà calculés</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>À vérifier puis transmettre au comptable</li></ul>
-          <button class="vbtn" type="button" data-video="video-paie.mp4" data-poster="poster-paie.webp" data-title="Récapitulatif de paie mensuel"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -186,6 +183,6 @@
   </div>
 </footer>
 <div class="mcta" id="mcta"><a class="btn main" href="demo.html">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a></div>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>

@@ -22,6 +22,15 @@ if (burger && menu) {
 /* année */
 $$('[data-year]').forEach(function(el){ el.textContent = new Date().getFullYear(); });
 
+
+/* format téléphone : versions verticales des vidéos sur petit écran */
+var isPhone = window.matchMedia('(max-width: 700px)').matches;
+if (isPhone) $$('video[data-vsrc]').forEach(function(v){
+  var so = v.querySelector('source'); if (so) so.src = v.getAttribute('data-vsrc'); else v.src = v.getAttribute('data-vsrc');
+  v.poster = v.getAttribute('data-vposter'); v.load();
+  var f = v.closest('.frame'); if (f) f.classList.add('v916');
+});
+
 /* vidéos avec bouton de lecture : l'aperçu reste visible tant qu'on n'a pas lancé la vidéo */
 $$('[data-player]').forEach(function(box){
   var v = $('video', box), b = $('.play', box);
@@ -80,7 +89,10 @@ document.addEventListener('click', function(e){
   var t = e.target.closest('[data-video]');
   if (!t) return;
   e.preventDefault();
-  openLb(t.getAttribute('data-video'), t.getAttribute('data-poster'), t.getAttribute('data-title'));
+  var vert = window.matchMedia('(max-width: 700px)').matches && t.getAttribute('data-vvideo');
+  if (!lb) buildLb();
+  lb.classList.toggle('vert', !!vert);
+  openLb(vert ? t.getAttribute('data-vvideo') : t.getAttribute('data-video'), vert ? t.getAttribute('data-vposter') : t.getAttribute('data-poster'), t.getAttribute('data-title'));
 });
 
 /* notifications animées */

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 
 </head>
 <body class="no-js">
@@ -53,7 +53,7 @@
     <div class="head center rv">
       <span class="kicker"><i></i>Vidéos</span>
       <h1 id="h-vid" style="font-size:clamp(38px,5.4vw,70px)">Kodaro <span class="hl">en action.</span></h1>
-      <p class="lead">La présentation complète, puis un extrait pour chaque espace. Quelques secondes suffisent pour comprendre.</p>
+      <p class="lead">La présentation complète, puis une vidéo pour chaque espace. Quelques secondes suffisent pour comprendre.</p>
     </div>
     <div class="vfeature rv">
       <div class="frame dk " data-player>
@@ -69,11 +69,11 @@
 </section>
 <section class="band day2" style="padding-top:clamp(56px,6vw,90px)" aria-labelledby="h-ext">
   <div class="wrap">
-    <div class="head rv"><span class="kicker"><i></i>Par espace</span><h2 id="h-ext">Un extrait pour chaque espace.</h2></div>
+    <div class="head rv"><span class="kicker"><i></i>Par espace</span><h2 id="h-ext">Une vidéo pour chaque espace.</h2></div>
     <div class="vgrid two-v">
       <article class="vcard h rv">
         <div class="vw"><div class="frame dk" style="padding:0;border:0;border-radius:0;box-shadow:none" data-player>
-        <video playsinline preload="none" poster="poster-planning.webp" aria-label="Chacun gère son planning">
+        <video playsinline preload="none" poster="poster-planning.webp" aria-label="Chacun gère son planning" data-vsrc="video-planning-v.mp4" data-vposter="poster-planning-v.webp">
           <source src="video-planning.mp4" type="video/mp4">
           Votre navigateur ne lit pas la vidéo. <a href="video-planning.mp4">Téléchargez-la ici</a>.
         </video>
@@ -83,7 +83,7 @@
       </article>
       <article class="vcard h rv">
         <div class="vw"><div class="frame dk" style="padding:0;border:0;border-radius:0;box-shadow:none" data-player>
-        <video playsinline preload="none" poster="poster-operations.webp" aria-label="Heures, tâches et litiges">
+        <video playsinline preload="none" poster="poster-operations.webp" aria-label="Heures, tâches et litiges" data-vsrc="video-operations-v.mp4" data-vposter="poster-operations-v.webp">
           <source src="video-operations.mp4" type="video/mp4">
           Votre navigateur ne lit pas la vidéo. <a href="video-operations.mp4">Téléchargez-la ici</a>.
         </video>
@@ -93,7 +93,7 @@
       </article>
       <article class="vcard h rv">
         <div class="vw"><div class="frame dk" style="padding:0;border:0;border-radius:0;box-shadow:none" data-player>
-        <video playsinline preload="none" poster="poster-paie.webp" aria-label="Pourboires et paie, sans calculatrice">
+        <video playsinline preload="none" poster="poster-paie.webp" aria-label="Pourboires et paie, sans calculatrice" data-vsrc="video-paie-v.mp4" data-vposter="poster-paie-v.webp">
           <source src="video-paie.mp4" type="video/mp4">
           Votre navigateur ne lit pas la vidéo. <a href="video-paie.mp4">Téléchargez-la ici</a>.
         </video>
@@ -103,7 +103,7 @@
       </article>
       <article class="vcard h rv">
         <div class="vw"><div class="frame dk" style="padding:0;border:0;border-radius:0;box-shadow:none" data-player>
-        <video playsinline preload="none" poster="poster-pilotage.webp" aria-label="Briefing, prix du quartier et avis">
+        <video playsinline preload="none" poster="poster-pilotage.webp" aria-label="Briefing, prix du quartier et avis" data-vsrc="video-pilotage-v.mp4" data-vposter="poster-pilotage-v.webp">
           <source src="video-pilotage.mp4" type="video/mp4">
           Votre navigateur ne lit pas la vidéo. <a href="video-pilotage.mp4">Téléchargez-la ici</a>.
         </video>
@@ -114,34 +114,7 @@
     </div>
   </div>
 </section>
-<section class="band" aria-labelledby="h-ip">
-  <div class="wrap">
-    <div class="head rv"><span class="kicker"><i></i>Sur le terrain</span><h2 id="h-ip">Kodaro, directement sur téléphone.</h2></div>
-    <div class="vgrid">
-      <article class="vcard rv">
-        <div class="vw" data-player style="position:relative">
-          <video playsinline preload="metadata" aria-label="Kodaro sur iPhone · 1"><source src="video-1.mov.mov#t=0.5">Votre navigateur ne lit pas la vidéo.</video>
-          <button class="play" type="button" style="inset:0;border-radius:0" aria-label="Lire la vidéo : Kodaro sur iPhone · 1"><span><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Lancer</span></button>
-        </div>
-        <div class="txt"><span class="num">01</span><h2>Kodaro sur iPhone · 1</h2><p>Kodaro utilisé en conditions réelles, depuis un téléphone.</p></div>
-      </article>
-      <article class="vcard rv">
-        <div class="vw" data-player style="position:relative">
-          <video playsinline preload="metadata" aria-label="Kodaro sur iPhone · 2"><source src="video-2.mov.mov#t=0.5">Votre navigateur ne lit pas la vidéo.</video>
-          <button class="play" type="button" style="inset:0;border-radius:0" aria-label="Lire la vidéo : Kodaro sur iPhone · 2"><span><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Lancer</span></button>
-        </div>
-        <div class="txt"><span class="num">02</span><h2>Kodaro sur iPhone · 2</h2><p>Une conversation avec l'assistant, filmée sur iPhone.</p></div>
-      </article>
-      <article class="vcard rv">
-        <div class="vw" data-player style="position:relative">
-          <video playsinline preload="metadata" aria-label="Kodaro sur iPhone · 3"><source src="video-3.mov.mov#t=0.5">Votre navigateur ne lit pas la vidéo.</video>
-          <button class="play" type="button" style="inset:0;border-radius:0" aria-label="Lire la vidéo : Kodaro sur iPhone · 3"><span><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Lancer</span></button>
-        </div>
-        <div class="txt"><span class="num">03</span><h2>Kodaro sur iPhone · 3</h2><p>L'assistant répond en direct, sans application à installer.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
+
 <section class="band cta" aria-labelledby="h-cta">
   <div class="wrap">
     <div class="rv">
@@ -169,6 +142,6 @@
   </div>
 </footer>
 <div class="mcta" id="mcta"><a class="btn main" href="demo.html">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a></div>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 
 </head>
 <body class="no-js">
@@ -58,7 +58,7 @@
       <p class="lead">Une consigne oubliée, une panne signalée à l'oral, une plainte notée sur un post-it… Avec Kodaro, chaque tâche, incident et litige est suivi jusqu'à sa résolution, avec un historique clair.</p>
       <div class="ctas">
         <a class="btn main" href="demo.html">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
-        <button class="vbtn" type="button" data-video="video-operations.mp4" data-poster="poster-operations.webp" data-title="Heures, tâches et litiges"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir la vidéo<small>20 s</small></button>
+        <a class="vbtn" href="#video"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir la vidéo<small>20 s</small></a>
       </div>
       <ul class="jump" aria-label="Fonctions de cet espace"><li><a href="#taches">Tâches et consignes</a></li><li><a href="#incidents">Incidents internes</a></li><li><a href="#litiges">Litiges clients</a></li><li><a href="#bilans">Bilans de fin de service</a></li></ul>
     </div>
@@ -78,7 +78,7 @@
     </div>
     <div class="rv">
       <div class="frame  " data-player>
-        <video playsinline preload="none" poster="poster-operations.webp" aria-label="Heures, tâches et litiges">
+        <video playsinline preload="none" poster="poster-operations.webp" aria-label="Heures, tâches et litiges" data-vsrc="video-operations-v.mp4" data-vposter="poster-operations-v.webp">
           <source src="video-operations.mp4" type="video/mp4">
           Votre navigateur ne lit pas la vidéo. <a href="video-operations.mp4">Téléchargez-la ici</a>.
         </video>
@@ -103,7 +103,6 @@
           <h2>Tâches et consignes</h2>
           <p>Le manager confie une tâche, l'employé la consulte et indique quand c'est fait, avec ce qui a été réalisé. Les tâches en retard remontent d'elles-mêmes.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Tâches confiées à une personne ou un poste</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Date limite et statut à jour</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Retards signalés dans le briefing</li></ul>
-          <button class="vbtn" type="button" data-video="video-operations.mp4" data-poster="poster-operations.webp" data-title="Tâches et consignes"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -119,7 +118,6 @@
           <h2>Incidents internes</h2>
           <p>Pannes, casses, ménage : l'équipe signale en direct, le manager confie à la bonne personne, et l'incident est suivi jusqu'à sa résolution.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Signalement en une phrase, avec le lieu</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Responsable désigné par le manager</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Historique complet des incidents</li></ul>
-          <button class="vbtn" type="button" data-video="video-operations.mp4" data-poster="poster-operations.webp" data-title="Incidents internes"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -135,7 +133,6 @@
           <h2>Litiges clients</h2>
           <p>Chaque réclamation est enregistrée, suivie et réglée. Les compensations sont toujours validées par le manager, et rien n'est oublié d'une équipe à l'autre.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Motif, chambre et client enregistrés</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Compensation validée par le manager</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Suivi jusqu'à la résolution</li></ul>
-          <button class="vbtn" type="button" data-video="video-operations.mp4" data-poster="poster-operations.webp" data-title="Litiges clients"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -151,7 +148,6 @@
           <h2>Bilans de fin de service</h2>
           <p>En fin de service, chacun laisse son bilan en quelques mots. L'équipe suivante sait exactement ce qui s'est passé, et le manager le retrouve dans son briefing.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Bilan dicté ou écrit en fin de service</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Repris automatiquement dans le briefing</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Plus de transmissions perdues</li></ul>
-          <button class="vbtn" type="button" data-video="video-operations.mp4" data-poster="poster-operations.webp" data-title="Bilans de fin de service"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -202,6 +198,6 @@
   </div>
 </footer>
 <div class="mcta" id="mcta"><a class="btn main" href="demo.html">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a></div>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 
 </head>
 <body class="no-js">
@@ -58,7 +58,7 @@
       <p class="lead">Kodaro rassemble tout ce qui compte pour piloter votre établissement : l'état de l'équipe chaque matin, le bilan de la semaine chaque lundi, et ce que font vos concurrents.</p>
       <div class="ctas">
         <a class="btn main" href="demo.html">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
-        <button class="vbtn" type="button" data-video="video-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Briefing, prix du quartier et avis"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir la vidéo<small>20 s</small></button>
+        <a class="vbtn" href="#video"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir la vidéo<small>20 s</small></a>
       </div>
       <ul class="jump" aria-label="Fonctions de cet espace"><li><a href="#briefing">Briefing du matin</a></li><li><a href="#rapport">Rapport hebdomadaire</a></li><li><a href="#prix">Prix des concurrents</a></li><li><a href="#avis">Avis des concurrents</a></li><li><a href="#evenements">Événements de la ville</a></li></ul>
     </div>
@@ -78,7 +78,7 @@
     </div>
     <div class="rv">
       <div class="frame  " data-player>
-        <video playsinline preload="none" poster="poster-pilotage.webp" aria-label="Briefing, prix du quartier et avis">
+        <video playsinline preload="none" poster="poster-pilotage.webp" aria-label="Briefing, prix du quartier et avis" data-vsrc="video-pilotage-v.mp4" data-vposter="poster-pilotage-v.webp">
           <source src="video-pilotage.mp4" type="video/mp4">
           Votre navigateur ne lit pas la vidéo. <a href="video-pilotage.mp4">Téléchargez-la ici</a>.
         </video>
@@ -103,7 +103,6 @@
           <h2>Briefing du matin</h2>
           <p>Chaque matin, l'essentiel en un message : planning, absences et remplacements, tâches en retard, incidents, litiges, bilans de la veille, anniversaires et réussites.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Toute la journée résumée en un message</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Les urgences en premier</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Prêt avant l'arrivée de l'équipe</li></ul>
-          <button class="vbtn" type="button" data-video="video-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Briefing du matin"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -119,7 +118,6 @@
           <h2>Rapport hebdomadaire</h2>
           <p>Chaque lundi, le bilan de la semaine écoulée : heures, tâches, incidents, litiges, pourboires et humeur de l'équipe, avec le point fort et le point à surveiller.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Le bilan complet de la semaine</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Point fort et point à surveiller</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Idéal pour la réunion du lundi</li></ul>
-          <button class="vbtn" type="button" data-video="video-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Rapport hebdomadaire"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -135,7 +133,6 @@
           <h2>Prix des concurrents</h2>
           <p>Comparez vos tarifs à ceux des hôtels de votre quartier pour les mêmes dates, et ajustez au bon moment plutôt qu'au hasard.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Prix du quartier pour vos dates</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Votre position par rapport à la moyenne</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Comparaison en une question</li></ul>
-          <button class="vbtn" type="button" data-video="video-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Prix des concurrents"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -151,7 +148,6 @@
           <h2>Avis des concurrents</h2>
           <p>Ce que les clients apprécient et reprochent aux hôtels voisins, résumé en points forts et points faibles, pour savoir où vous démarquer.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Points forts et faibles des voisins</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Tirés de leurs avis clients</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Des idées concrètes pour vous démarquer</li></ul>
-          <button class="vbtn" type="button" data-video="video-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Avis des concurrents"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -167,7 +163,6 @@
           <h2>Événements de la ville</h2>
           <p>Salons, concerts, festivals : les grands événements de la ville sont signalés à temps, avec une suggestion d'ajustement de vos prix.</p>
           <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Événements à venir près de chez vous</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Impact estimé sur la demande</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Suggestion d'ajustement de prix</li></ul>
-          <button class="vbtn" type="button" data-video="video-pilotage.mp4" data-poster="poster-pilotage.webp" data-title="Événements de la ville"><b><svg class="i" style="width:14px;height:14px"><use href="#playi"/></svg></b>Voir en vidéo<small>20 s</small></button>
         </div>
         <div class="fx-v">
           <span class="live"><i></i>Aperçu</span>
@@ -218,6 +213,6 @@
   </div>
 </footer>
 <div class="mcta" id="mcta"><a class="btn main" href="demo.html">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a></div>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>

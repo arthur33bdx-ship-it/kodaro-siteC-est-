@@ -776,3 +776,10 @@ footer{background:linear-gradient(180deg,transparent,rgba(91,140,255,.05))}
 .xp-panel .fx-t ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .xp-panel .fx-t li{display:flex;gap:11px;font-size:16px;font-weight:600}
 .xp-panel .fx-t li .i{width:18px;height:18px;margin-top:4px;color:var(--c)}
+
+/* vidéos au format téléphone */
+.lb.vert .lb-box{width:min(420px,100%)}
+.lb.vert video{aspect-ratio:9/16;max-height:74vh;width:auto;max-width:100%;margin:0 auto;display:block}
+.vcard .frame.v916{max-width:none}
+.vcard .frame.v916 video,.frame.v916 video{aspect-ratio:9/16}
+.space .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
