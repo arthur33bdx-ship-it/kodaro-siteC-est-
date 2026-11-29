@@ -198,3 +198,40 @@ if ('IntersectionObserver' in window && !reduce) {
   var o = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { var a = e.target.querySelector('.xp-panel:not([hidden]) .anim'); if (a) a.classList.add('in'); o.unobserve(e.target); } }); }, {threshold:.25});
   document.querySelectorAll('.xp').forEach(function(x){ o.observe(x); });
 })();
+
+/* =====================================================================
+   OFFRE FONDATEURS : nombre de places restantes
+   >>> Pour mettre à jour le compteur, change seulement ce chiffre : <<<
+   ===================================================================== */
+var KODARO_PLACES_RESTANTES = 10;
+var KODARO_PLACES_TOTAL = 10;
+
+(function(){
+  var left = Math.max(0, Math.min(KODARO_PLACES_TOTAL, KODARO_PLACES_RESTANTES)), total = KODARO_PLACES_TOTAL;
+  var zones = document.querySelectorAll('.founders > div:first-child, .promo');
+  if (!zones.length) return;
+  var css = document.createElement('style');
+  css.textContent =
+    '.seats{margin-top:14px;display:grid;gap:8px}' +
+    '.seats .lbl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800}' +
+    '.seats .lbl i{width:8px;height:8px;border-radius:50%;background:#1fbf7c;animation:pulse 2s infinite}' +
+    '.seats .bars{display:grid;grid-template-columns:repeat(' + total + ',1fr);gap:4px;max-width:320px}' +
+    '.seats .bars span{height:8px;border-radius:99px;background:var(--lemon);transition:background .3s}' +
+    '.seats .bars span.off{background:rgba(255,255,255,.14)}' +
+    '.promo .seats .bars span{background:var(--ink)}.promo .seats .bars span.off{background:rgba(16,18,26,.18)}' +
+    '.promo .seats .lbl i{background:#17784b}' +
+    '.founders .seats .lbl{color:var(--t1)}';
+  document.head.appendChild(css);
+  var txt = left === 0 ? 'Offre complète, merci à nos fondateurs !'
+          : left === 1 ? 'Plus qu’une seule place disponible'
+          : left <= 3 ? 'Plus que ' + left + ' places disponibles'
+          : left + ' places disponibles sur ' + total;
+  var bars = '';
+  for (var k = 0; k < total; k++) bars += '<span' + (k < total - left ? ' class="off"' : '') + '></span>';
+  zones.forEach(function(z){
+    var d = document.createElement('div');
+    d.className = 'seats';
+    d.innerHTML = '<span class="lbl"><i aria-hidden="true"></i>' + txt + '</span><div class="bars" aria-hidden="true">' + bars + '</div>';
+    z.appendChild(d);
+  });
+})();
