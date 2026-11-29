@@ -2,6 +2,7 @@
 (function(){
 'use strict';
 document.body.classList.remove('no-js');
+var EN = (document.documentElement.lang || '').slice(0,2) === 'en';
 var $ = function(s,c){return (c||document).querySelector(s)};
 var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,7 +15,7 @@ if (top) { var onS = function(){ top.classList.toggle('scrolled', window.scrollY
 /* Menu */
 var burger = $('#burger'), menu = $('#menu');
 if (burger && menu) {
-  var setMenu = function(o){ menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu'); };
+  var setMenu = function(o){ menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? (EN ? 'Close menu' : 'Fermer le menu') : (EN ? 'Open menu' : 'Ouvrir le menu')); };
   burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
   menu.addEventListener('click', function(e){ if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
@@ -172,13 +173,13 @@ $$('form[data-send]').forEach(function(form){
   var btn = $('button[type=submit]', form), html = btn ? btn.innerHTML : '';
   form.addEventListener('submit', function(e){
     if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
-    if (btn) { btn.disabled = true; btn.textContent = 'Envoi en cours…'; }
+    if (btn) { btn.disabled = true; btn.textContent = EN ? 'Sending…' : 'Envoi en cours…'; }
   });
   window.addEventListener('pageshow', function(){ if (btn) { btn.disabled = false; btn.innerHTML = html; } });
 });
 var sujet = $('select[name=sujet]'), dateBox = $('#demo-fields');
 if (sujet && dateBox) {
-  var sync = function(){ var on = sujet.value === 'Réserver une démo'; dateBox.hidden = !on; $$('input,select', dateBox).forEach(function(i){ if (i.dataset.req) i.required = on; }); };
+  var sync = function(){ var on = sujet.value === 'Réserver une démo' || sujet.value === 'Book a demo'; dateBox.hidden = !on; $$('input,select', dateBox).forEach(function(i){ if (i.dataset.req) i.required = on; }); };
   sujet.addEventListener('change', sync); sync();
 }
 
@@ -222,7 +223,12 @@ var KODARO_PLACES_TOTAL = 10;
     '.promo .seats .lbl i{background:#17784b}' +
     '.founders .seats .lbl{color:var(--t1)}';
   document.head.appendChild(css);
-  var txt = left === 0 ? 'Offre complète, merci à nos fondateurs !'
+  var EN = (document.documentElement.lang || '').slice(0,2) === 'en';
+  var txt = EN ? (left === 0 ? 'Offer full, thank you to our founders!'
+          : left === 1 ? 'Only one spot left'
+          : left <= 3 ? 'Only ' + left + ' spots left'
+          : left + ' of ' + total + ' spots available')
+          : left === 0 ? 'Offre complète, merci à nos fondateurs !'
           : left === 1 ? 'Plus qu’une seule place disponible'
           : left <= 3 ? 'Plus que ' + left + ' places disponibles'
           : left + ' places disponibles sur ' + total;
@@ -234,4 +240,55 @@ var KODARO_PLACES_TOTAL = 10;
     d.innerHTML = '<span class="lbl"><i aria-hidden="true"></i>' + txt + '</span><div class="bars" aria-hidden="true">' + bars + '</div>';
     z.appendChild(d);
   });
+})();
+
+/* =====================================================================
+   AGENDA DE DÉMO : tous les boutons « Réserver une démo » ouvrent Cal.com
+   ===================================================================== */
+var KODARO_AGENDA = 'https://cal.com/kodaro/demo';
+(function(){
+  var EN = (document.documentElement.lang || '').slice(0,2) === 'en';
+  document.querySelectorAll('a[href*="sujet=R%C3%A9server+une+d%C3%A9mo"], a[href*="sujet=Book+a+demo"]').forEach(function(a){
+    a.href = KODARO_AGENDA; a.target = '_blank'; a.rel = 'noopener';
+  });
+  var side = document.querySelector('.formpage .side'), next = side && side.querySelector('.next');
+  if (next) {
+    var d = document.createElement('div');
+    d.style.cssText = 'display:grid;gap:8px';
+    d.innerHTML = '<a class="btn main" href="' + KODARO_AGENDA + '" target="_blank" rel="noopener">' + (EN ? 'Pick a time now' : 'Choisir mon créneau maintenant') + '<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a><small class="hint">' + (EN ? 'Instant booking in our calendar, or use the form below.' : 'Réservation immédiate dans notre agenda, ou utilisez le formulaire.') + '</small>';
+    side.insertBefore(d, next);
+  }
+})();
+
+/* =====================================================================
+   BOUTON WHATSAPP (en bas à droite de toutes les pages)
+   ===================================================================== */
+var KODARO_WHATSAPP = '33666150363';
+var KODARO_WHATSAPP_MSG = 'Bonjour, l’offre fondateurs m’intéresse. Reste-t-il des places pour mon établissement ?';
+(function(){
+  var EN = (document.documentElement.lang || '').slice(0,2) === 'en';
+  var msg = EN ? 'Hello, I’m interested in the founders’ offer. Are there still spots available for my property?' : KODARO_WHATSAPP_MSG;
+  var css = document.createElement('style');
+  css.textContent =
+    '.wa{position:fixed;right:18px;bottom:22px;z-index:44;display:flex;align-items:center;gap:10px;height:56px;padding:0 18px 0 14px;border-radius:999px;background:#25d366;color:#fff;text-decoration:none;font:800 15px/1 var(--font,system-ui);box-shadow:0 14px 34px -10px rgba(37,211,102,.6);transition:transform .25s}' +
+    '.wa:hover{transform:translateY(-3px)}.wa svg{width:28px;height:28px;flex:none}' +
+    '@media(max-width:700px){.wa{bottom:calc(86px + env(safe-area-inset-bottom));right:14px;width:54px;height:54px;padding:0;justify-content:center}.wa span{display:none}}';
+  document.head.appendChild(css);
+  var a = document.createElement('a');
+  a.className = 'wa'; a.target = '_blank'; a.rel = 'noopener';
+  a.href = 'https://wa.me/' + KODARO_WHATSAPP + '?text=' + encodeURIComponent(msg);
+  a.setAttribute('aria-label', EN ? 'Chat on WhatsApp' : 'Nous écrire sur WhatsApp');
+  a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span>';
+  document.body.appendChild(a);
+})();
+
+/* =====================================================================
+   STATISTIQUES DE VISITE (GoatCounter, sans cookies)
+   ===================================================================== */
+(function(){
+  if (location.protocol === 'file:') return;
+  var s = document.createElement('script');
+  s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://kodaro.goatcounter.com/count');
+  document.body.appendChild(s);
 })();
