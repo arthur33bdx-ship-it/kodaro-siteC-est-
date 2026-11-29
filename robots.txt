@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /merci.html
 Sitemap: https://kodaro.app/sitemap.xml
