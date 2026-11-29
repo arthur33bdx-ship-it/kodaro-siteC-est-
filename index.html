@@ -23,7 +23,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","name":"Kodaro","url":"https://kodaro.app/","email":"contact@kodaro.app"},
-{"@type":"SoftwareApplication","name":"Kodaro","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://kodaro.app/","inLanguage":"fr","description":"Plateforme de gestion hôtelière assistée par intelligence artificielle : assistant équipe pour les employés et espace manager pour la direction.","offers":[{"@type":"Offer","name":"Essentiel","price":"79","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro","price":"149","priceCurrency":"EUR"},{"@type":"Offer","name":"Complet","price":"249","priceCurrency":"EUR"}]}
+{"@type":"SoftwareApplication","name":"Kodaro","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://kodaro.app/","inLanguage":"fr","description":"Plateforme de gestion hôtelière assistée par intelligence artificielle : assistant équipe pour les employés et espace manager pour la direction.","offers":[{"@type":"Offer","name":"Essentiel","price":"59","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro","price":"99","priceCurrency":"EUR"},{"@type":"Offer","name":"Complet","price":"179","priceCurrency":"EUR"}]}
 ]}
 </script>
 <style>
@@ -239,6 +239,12 @@ p{margin:0;text-wrap:pretty}
 .aud svg{width:24px;height:24px}
 .trial{display:inline-flex;align-items:center;gap:10px;background:var(--lemon);color:var(--ink);font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;justify-self:start}
 .trial .i{width:16px;height:16px}
+.founders{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin:0 0 34px;padding:22px 26px;border:1.5px dashed var(--lemon);border-radius:var(--r-md);background:rgba(243,230,0,.06)}
+.founders b{display:block;font-size:19px;color:var(--lemon);margin-bottom:4px}
+.founders p{margin:0;color:var(--paper);font-size:15.5px;max-width:34em}
+.founders .btn{min-height:48px;padding:0 22px;font-size:15px}
+.alt-demo{margin:22px 0 0;font-size:15px;color:var(--mineral)}
+.alt-demo a{color:var(--lemon);font-weight:700}
 .prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px;align-items:stretch}
 .plan{position:relative;border:1px solid var(--line-d);border-radius:var(--r-lg);padding:34px 30px;display:flex;flex-direction:column;gap:22px;background:var(--night2);transition:transform .4s var(--ease),border-color .3s}
 .plan:hover{transform:translateY(-5px);border-color:var(--line-d2)}
@@ -385,7 +391,7 @@ html{scroll-behavior:auto}
       <a href="#tarifs">Tarifs</a>
       <a href="#faq">Questions</a>
       <a href="videos.html">Vidéos</a>
-      <a class="btn main" href="#contact">Demander une démonstration</a>
+      <a class="btn main" href="demo.html">Réserver une démo</a>
     </nav>
   </div>
 </header>
@@ -401,7 +407,7 @@ html{scroll-behavior:auto}
       <p class="lead">Kodaro est la plateforme de gestion interne de votre hôtel, réservée aux professionnels. Vos employés y consultent leur planning et signalent une absence ou un incident. Vos managers pilotent l'équipe, de la tâche du jour à la préparation de la paie.</p>
       <p class="pitch">Vos collaborateurs gardent leur énergie pour l'accueil. Kodaro prend en charge tout ce qui l'entoure : plannings, absences, pourboires, incidents, paie et suivi opérationnel.</p>
       <div class="ctas">
-        <a class="btn main" href="#contact">Demander une démonstration<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+        <a class="btn main" href="demo.html">Réserver une démo<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
         <a class="btn ghost" href="#assistants">Découvrir les assistants</a>
       </div>
       <ul class="proof">
@@ -606,10 +612,14 @@ html{scroll-behavior:auto}
       <p class="lead">Prix par établissement et par mois. Une seule plateforme à la place de plusieurs outils séparés pour le planning, la paie et la veille tarifaire.</p>
       <span class="trial"><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Essai gratuit de 14 jours sur toutes les formules</span>
     </div>
+    <div class="founders rv">
+      <div><b>Offre fondateurs · 10 places</b><p>Les 10 premiers établissements ont <strong>1 mois offert</strong> et gardent leur tarif à vie, en échange d'un avis sur leur expérience.</p></div>
+      <a class="btn main" href="demo.html">Réserver ma démo</a>
+    </div>
     <div class="prices">
       <article class="plan rv" aria-labelledby="p1">
         <div><h3 id="p1">Essentiel</h3><p class="for">Pour organiser votre équipe.</p></div>
-        <div><div class="amt">79 €<small> / mois</small></div><p class="sub">Par établissement</p></div>
+        <div><div class="amt">59 €<small> / mois</small></div><p class="sub">Par établissement</p></div>
         <ul>
           <li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Assistant équipe</li>
           <li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Planning</li>
@@ -622,7 +632,7 @@ html{scroll-behavior:auto}
       <article class="plan hi rv" aria-labelledby="p2">
         <span class="badge">Recommandé</span>
         <div><h3 id="p2">Pro</h3><p class="for">Pour votre équipe et votre paie.</p></div>
-        <div><div class="amt">149 €<small> / mois</small></div><p class="sub">Par établissement</p></div>
+        <div><div class="amt">99 €<small> / mois</small></div><p class="sub">Par établissement</p></div>
         <ul>
           <li class="inc"><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Tout Essentiel</li>
           <li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Heures et remplacements</li>
@@ -635,7 +645,7 @@ html{scroll-behavior:auto}
       </article>
       <article class="plan rv" aria-labelledby="p3">
         <div><h3 id="p3">Complet</h3><p class="for">Pour piloter et vous positionner.</p></div>
-        <div><div class="amt">249 €<small> / mois</small></div><p class="sub">Par établissement</p></div>
+        <div><div class="amt">179 €<small> / mois</small></div><p class="sub">Par établissement</p></div>
         <ul>
           <li class="inc"><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Tout Pro</li>
           <li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Analyse concurrentielle</li>
@@ -647,7 +657,7 @@ html{scroll-behavior:auto}
         <a class="btn ghost" href="#contact" data-plan="Complet">Choisir Complet</a>
       </article>
     </div>
-    <p class="fine">L'essai gratuit de 14 jours est soumis aux conditions présentées lors de la démonstration.</p>
+    <p class="fine">Prix nets par établissement et par mois, sans engagement. TVA non applicable, article 293 B du CGI. L'essai gratuit de 14 jours (1 mois pour l'offre fondateurs) est soumis aux conditions présentées lors de la démonstration.</p>
   </div>
 </section>
 
@@ -659,7 +669,7 @@ html{scroll-behavior:auto}
       <p>Kodaro accompagne cette exigence en mettant l'intelligence artificielle au service de votre quotidien.</p>
     </div>
     <div class="acts rv">
-      <a class="btn dark" href="#contact">Découvrir ce que Kodaro peut changer pour votre hôtel<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+      <a class="btn dark" href="demo.html">Découvrir ce que Kodaro peut changer pour votre hôtel<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
       <small>Démonstration personnalisée · Essai gratuit de 14 jours</small>
     </div>
   </div>
@@ -679,6 +689,12 @@ html{scroll-behavior:auto}
       <details><summary>L'IA peut-elle se tromper&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Comme tout outil, oui. C'est pourquoi les assistants lisent vos données avant de répondre, ne confirment jamais une action qui n'a pas été enregistrée, et laissent toujours les décisions importantes, comme une compensation ou un prix, à votre manager.</p></div></details>
       <details><summary>Kodaro remplace-t-il un logiciel de paie&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Non. Kodaro prépare un récapitulatif clair des heures, heures supplémentaires, pourboires, primes, avances et notes de frais, que votre comptable vérifie et utilise dans son logiciel de paie.</p></div></details>
       <details><summary>Vos clients utilisent-ils Kodaro&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Non. Kodaro est un outil interne, réservé aux établissements professionnels immatriculés (SIRET). Vos clients continuent de réserver comme d'habitude, sur votre site, par téléphone ou sur les plateformes comme Booking. Kodaro sert uniquement à votre équipe et à votre direction.</p></div></details>
+      <details><summary>Combien coûte Kodaro&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>De 59 € à 179 € par mois et par établissement, selon la formule, quel que soit le nombre d'employés. TVA non applicable (article 293 B du CGI).</p></div></details>
+      <details><summary>Y a-t-il un engagement&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Non. L'abonnement est mensuel et sans engagement de durée. Vous pouvez le résilier à tout moment par e-mail&nbsp;; la résiliation prend effet à la fin du mois en cours.</p></div></details>
+      <details><summary>Comment fonctionne l'essai gratuit&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Après la démonstration, vous testez la formule de votre choix gratuitement pendant 14 jours, sans carte bancaire et sans obligation d'achat. L'abonnement ne commence qu'avec votre accord.</p></div></details>
+      <details><summary>Qu'est-ce que l'offre fondateurs&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Les 10 premiers établissements qui rejoignent Kodaro bénéficient d'un mois complet offert (au lieu de 14 jours) et conservent leur tarif tant que leur abonnement reste actif. En échange, nous leur demandons simplement un avis sincère sur leur expérience.</p></div></details>
+      <details><summary>Combien de temps faut-il pour démarrer&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Quelques jours seulement. Vous nous transmettez la liste de vos employés, leurs postes et vos règles de fonctionnement&nbsp;; nous configurons tout pour vous. Votre équipe peut commencer dès la remise des codes personnels.</p></div></details>
+      <details><summary>Je gère plusieurs établissements, est-ce possible&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Oui. Chaque établissement dispose de sa propre base de données et de ses propres accès. Contactez-nous pour un tarif adapté à partir de trois établissements.</p></div></details>
       <details><summary>Comment se déroule la configuration&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Après une démonstration, nous configurons Kodaro : employés, rôles, codes personnels, postes et règles de votre établissement. Votre équipe suit ensuite une formation guidée intégrée, puis Kodaro s'améliore au fil de vos retours.</p></div></details>
     </div>
   </div>
@@ -695,6 +711,7 @@ html{scroll-behavior:auto}
         <li>Nous vous présentons Kodaro, adapté à votre établissement.</li>
         <li>Nous préparons votre essai gratuit de 14 jours.</li>
       </ol>
+      <p class="alt-demo">Vous préférez choisir directement votre date et votre créneau&nbsp;? <a href="demo.html">Réservez votre démo ici</a>.</p>
       <a class="mail" href="mailto:contact@kodaro.app"><svg class="i" aria-hidden="true"><use href="#mail"/></svg>contact@kodaro.app</a>
     </div>
     <form class="rv" id="form" action="https://formsubmit.co/contact@kodaro.app" method="POST" aria-label="Demande de démonstration">
@@ -711,7 +728,7 @@ html{scroll-behavior:auto}
         <label for="f-mail">Adresse e-mail <em aria-hidden="true">*</em><input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" required></label>
         <label for="f-tel">Téléphone<input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel"></label>
       </div>
-      <label for="f-plan">Formule souhaitée<select id="f-plan" name="formule"><option>Je ne sais pas encore</option><option>Essentiel</option><option>Pro</option><option>Complet</option></select></label>
+      <label for="f-plan">Formule souhaitée<select id="f-plan" name="formule"><option>Je ne sais pas encore</option><option value="Essentiel">Essentiel – 59 €</option><option value="Pro">Pro – 99 €</option><option value="Complet">Complet – 179 €</option></select></label>
       <label for="f-msg">Message<textarea id="f-msg" name="message" placeholder="Nombre de chambres, taille de l'équipe, vos besoins…"></textarea></label>
       <button class="btn main" type="submit" id="f-btn">Demander ma démo et mon essai gratuit</button>
       <p class="privacy">Vos informations servent uniquement à vous recontacter au sujet de Kodaro. Les champs marqués d'un astérisque sont obligatoires.</p>
@@ -727,7 +744,7 @@ html{scroll-behavior:auto}
       <a class="logo" href="#accueil" style="font-size:19px"><span class="mark" aria-hidden="true"></span>Kodaro</a>
       <span>Plateforme de gestion hôtelière assistée par IA.</span>
     </div>
-    <nav aria-label="Pied de page"><a href="#assistants">Assistants</a><a href="#fonctions">Fonctionnalités</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a><a href="#contact">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgv.html">CGV</a></nav>
+    <nav aria-label="Pied de page"><a href="#assistants">Assistants</a><a href="#fonctions">Fonctionnalités</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a><a href="#contact">Contact</a><a href="demo.html">Réserver une démo</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgv.html">CGV</a></nav>
     <div class="sig"><b>L'intelligence qui simplifie la gestion. L'humain qui sublime l'hospitalité.</b><span>© 2026 Kodaro</span></div>
   </div>
 </footer>
