@@ -561,6 +561,7 @@ form.f .btn{width:100%;min-height:58px}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}.step::after{display:none}
   .facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+.menu .m-only{display:none}
 @media(max-width:1020px){
   .burger{display:grid}
   .acts-top{display:none}
@@ -571,7 +572,6 @@ form.f .btn{width:100%;min-height:58px}
   .menu a[aria-current=page]{color:var(--lemon)}
   .menu .m-only{display:flex}
 }
-.menu .m-only{display:none}
 @media(max-width:900px){
   .hero .wrap,.phero.split .wrap,.cta .wrap,.formpage,.split,.esp-head,.jr-stage,.xp,.xp-panel{grid-template-columns:minmax(0,1fr)}
   .split.rev>:first-child{order:0}
