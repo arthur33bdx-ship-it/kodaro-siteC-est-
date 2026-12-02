@@ -25,7 +25,7 @@ var css = '' +
 '.kd-mk em{position:absolute;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--ink3);transform:translateX(-50%)}' +
 '.kd-mk em.me{width:14px;border-radius:7px;background:var(--lemon);box-shadow:0 0 0 2px var(--ink);transition:left .3s var(--ease)}' +
 '.kd-say{display:grid;gap:8px;font-size:14px;min-height:120px;align-content:end}' +
-'.kd-say .m{padding:10px 14px;border-radius:16px;max-width:90%;line-height:1.45;animation:kdIn .4s var(--ease)}' +
+'.kd-say .m{white-space:pre-line;padding:10px 14px;border-radius:16px;max-width:90%;line-height:1.45;animation:kdIn .4s var(--ease)}' +
 '.kd-say .u{justify-self:end;background:var(--ink);color:#fff;border-bottom-right-radius:5px}' +
 '.kd-say .b{background:var(--white);border:1px solid var(--ll);border-bottom-left-radius:5px}' +
 '.kd-step{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink3);transition:color .3s}.kd-step i{width:22px;height:22px;border-radius:50%;border:2px solid var(--ll);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;flex:none;transition:all .3s}' +
@@ -70,12 +70,14 @@ var D = {};
 /* 1 · Assistant */
 D.assistant = function(box){
   var Q = [
+    ['Mets Léa au bar samedi soir', 'Voici ce que je vais enregistrer :\n• Créneau : Léa · bar · samedi 18 h – 23 h\nDans l’app, vous touchez « Confirmer » et c’est enregistré. Vous pouvez annuler à tout moment.'],
+    ['La clim de la 112 est en panne', 'Je prépare 2 actions :\n• Incident : clim en panne · chambre 112\n• Tâche urgente pour la maintenance : réparer la clim\nUn toucher sur « Confirmer » et l’équipe est prévenue.'],
     ['Fais-moi le briefing du matin', 'Bonjour ! Aujourd’hui : 4 personnes au planning, 1 tâche urgente (ch. 204), 1 incident ouvert (ch. 220, eau chaude). Hier : 4 520 € de CA. Priorité : faire réparer la 220 avant 14 h.'],
     ['Qui dépasse 35 h cette semaine ?', 'Paul est à 38 h prévues (3 h sup à +10 % en convention HCR). Léa est pile à 35 h. Je vous conseille de raccourcir le créneau de Paul samedi.'],
     ['Quel prix pour ce week-end ?', 'Samedi 116 € (+5 %, week-end), dimanche 105 € (jour creux). Le salon du 10 au 12 décembre justifie 132 €.'],
     ['Rédige une consigne pour le ménage', 'Voici, prête à copier : « À partir de lundi, les chambres en départ passent en priorité avant 11 h. Merci de cocher chaque chambre faite dans Kodaro. »']
   ];
-  box.innerHTML = '<div class="kd-h">Essayez l’assistant <i>Démo</i></div>' + chips(Q.map(function(q){ return q[0]; }), -1) + '<div class="kd-say" aria-live="polite"><div class="m b">Touchez une question : je réponds avec les données de l’hôtel.</div></div><p class="kd-note">Réponses de démonstration. Dans l’app, l’assistant lit vos vraies données.</p>';
+  box.innerHTML = '<div class="kd-h">Essayez l’assistant <i>Démo</i></div>' + chips(Q.map(function(q){ return q[0]; }), -1) + '<div class="kd-say" aria-live="polite"><div class="m b">Touchez une demande : je réponds, ou je remplis l’application pour vous.</div></div><p class="kd-note">Réponses de démonstration. Dans l’app, l’assistant lit vos vraies données.</p>';
   var say = $('.kd-say', box), occ = false;
   surChip(box, function(i){
     if (occ) return; occ = true;
