@@ -292,3 +292,147 @@ var KODARO_WHATSAPP_MSG = 'Bonjour, l’offre fondateurs m’intéresse. Reste-t
   s.setAttribute('data-goatcounter', 'https://kodaro.goatcounter.com/count');
   document.body.appendChild(s);
 })();
+
+/* =====================================================================
+   ASSISTANT KODARO (bulle au-dessus de WhatsApp, sur toutes les pages)
+   ===================================================================== */
+(function(){
+  if ((document.documentElement.lang || 'fr').slice(0,2) === 'en') return;
+  var AGENDA = (typeof KODARO_AGENDA !== 'undefined') ? KODARO_AGENDA : 'https://cal.com/kodaro/demo';
+  var WA = 'https://wa.me/' + ((typeof KODARO_WHATSAPP !== 'undefined') ? KODARO_WHATSAPP : '33666150363');
+  var css = document.createElement('style');
+  css.textContent =
+    '.kb-b{position:fixed;right:18px;bottom:92px;z-index:45;display:flex;align-items:center;gap:10px;height:56px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#f3e600;color:#10121a;font:800 15px/1 var(--font,system-ui);cursor:pointer;box-shadow:0 14px 34px -10px rgba(243,230,0,.75);transition:transform .25s}' +
+    '.kb-b:hover{transform:translateY(-3px)}.kb-b svg{width:28px;height:28px;flex:none}' +
+    '.kb-b i{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:#25d366;border:2px solid #fff}' +
+    '.kb-p{position:fixed;right:18px;bottom:22px;z-index:60;width:390px;height:min(620px,calc(100vh - 44px));display:flex;flex-direction:column;background:#f8f6f0;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(16,18,26,.55);font-family:var(--font,system-ui);color:#10121a;animation:kbIn .3s cubic-bezier(.2,.7,.2,1)}' +
+    '.kb-h{display:flex;align-items:center;gap:12px;padding:16px;background:#10121a;color:#fff}' +
+    '.kb-h .av{width:42px;height:42px;border-radius:14px;background:#f3e600;color:#10121a;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}' +
+    '.kb-h b{display:block;font-size:16px}.kb-h small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#b9bcc8}.kb-h small:before{content:"";width:7px;height:7px;border-radius:50%;background:#25d366}' +
+    '.kb-h button{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer}' +
+    '.kb-f{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}' +
+    '.kb-m{max-width:88%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;animation:kbIn .3s ease;white-space:pre-line}' +
+    '.kb-m.b{align-self:flex-start;background:#fff;border:1px solid #e5e1d6;border-bottom-left-radius:6px}' +
+    '.kb-m.u{align-self:flex-end;background:#10121a;color:#fff;border-bottom-right-radius:6px}' +
+    '.kb-m a{color:inherit;font-weight:800}' +
+    '.kb-q{display:flex;flex-wrap:wrap;gap:7px}' +
+    '.kb-q button,.kb-q a{font:700 13.5px/1.2 var(--font,system-ui);padding:9px 13px;border-radius:999px;border:1.5px solid #10121a;background:#fff;color:#10121a;cursor:pointer;text-decoration:none}' +
+    '.kb-q .y{background:#f3e600;border-color:#f3e600}.kb-q .g{background:#25d366;border-color:#25d366;color:#fff}' +
+    '.kb-t{display:flex;gap:8px;padding:12px;border-top:1px solid #e5e1d6;background:#fff}' +
+    '.kb-t input{flex:1;min-width:0;height:46px;border-radius:999px;border:1.5px solid #e5e1d6;padding:0 16px;font:500 16px var(--font,system-ui);background:#f8f6f0;color:#10121a}' +
+    '.kb-t button{width:46px;height:46px;border-radius:50%;border:0;background:#f3e600;color:#10121a;font-size:20px;font-weight:800;cursor:pointer;flex:none}' +
+    '.kb-l{display:grid;gap:8px;background:#fff;border:1px solid #e5e1d6;border-radius:18px;padding:12px}' +
+    '.kb-l input{height:44px;border-radius:12px;border:1.5px solid #e5e1d6;padding:0 12px;font:500 16px var(--font,system-ui)}' +
+    '.kb-l button{height:46px;border-radius:999px;border:0;background:#10121a;color:#fff;font:800 15px var(--font,system-ui);cursor:pointer}' +
+    '.kb-d{display:inline-flex;gap:4px}.kb-d span{width:7px;height:7px;border-radius:50%;background:#7a7f8e;animation:kbDot 1s infinite}.kb-d span:nth-child(2){animation-delay:.15s}.kb-d span:nth-child(3){animation-delay:.3s}' +
+    '@keyframes kbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes kbDot{0%,100%{opacity:.3}50%{opacity:1}}' +
+    '@media(max-width:700px){.kb-b{bottom:calc(150px + env(safe-area-inset-bottom));right:14px;width:54px;height:54px;padding:0;justify-content:center}.kb-b span{display:none}' +
+    '.kb-p{inset:0;width:auto;height:auto;border-radius:0;padding-top:env(safe-area-inset-top)}.kb-t{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}';
+  document.head.appendChild(css);
+
+  var R = {
+    accueil: ['Bonjour 👋 Je suis l’assistant Kodaro.\nKodaro gère tout ce qui fait tourner votre hôtel en coulisses : planning, heures, tâches, paie, chiffre d’affaires et prix, avec une IA intégrée.\nQue voulez-vous savoir ?', ['fonctions','tarifs','essai','rapporte','demo','humain']],
+    fonctions: ['Kodaro réunit tout dans une seule application :\n• Planning, absences et remplacements express\n• Pointage et heures sup (HCR ou Code du travail)\n• Tâches, incidents et litiges clients\n• Documents RH, attestations et bulletins\n• Primes, avances, notes de frais et récap de paie\n• Chiffre d’affaires, objectifs, RevPAR\n• Prix des concurrents en direct et prix conseillés par l’IA\n• Un assistant IA et une formation intégrés', ['video','tarifs','demo']],
+    tarifs: ['Trois formules, par établissement et par mois, sans engagement :\n• Essentiel : 59 € (planning, tâches, incidents, assistant)\n• Pro : 99 € (+ heures sup, paie, remplacements, litiges)\n• Complet : 179 € (+ chiffre d’affaires, marché en direct, prix conseillés IA)\nTVA non applicable.', ['essai','rapporte','demo']],
+    essai: ['Vous pouvez essayer Kodaro gratuitement pendant 14 jours, sur toutes les formules.\n⭐ Offre fondateurs : les 10 premiers hôtels ont 1 mois offert et gardent leur prix à vie, en échange d’un avis. Il reste encore des places.', ['demo','lead','humain']],
+    rapporte: ['D’après notre calculateur, un hôtel de 30 chambres avec 12 employés récupère environ 24 heures par mois : plannings, remplacements, paie, rapports.\nÀ 28 € de l’heure, c’est environ 670 € de valeur par mois, près de 7 fois le prix de la formule Pro. Faites votre propre calcul en un instant :', ['calcul','demo','tarifs']],
+    demo: ['Une démo de 30 minutes suffit pour voir Kodaro avec votre équipe, vos postes et vos règles. Choisissez votre créneau, c’est immédiat :', ['agenda','lead']],
+    securite: ['Chaque hôtel a ses données séparées et protégées. Chaque personne se connecte avec son propre compte, et voit seulement ce que son rôle permet : le directeur tout l’hôtel, l’employé ses propres données. Détails dans notre politique de confidentialité.', ['demo','humain']],
+    installation: ['Rien à installer : Kodaro s’ouvre dans le navigateur et s’ajoute à l’écran d’accueil du téléphone comme une vraie application, sur iPhone et Android. Votre équipe est formée directement dans l’application, avec un parcours guidé.', ['demo','essai']],
+    pms: ['Kodaro fonctionne seul, sans rien changer à vos outils actuels. Pour un lien avec votre logiciel de réservation (PMS), le mieux est d’en parler pendant la démo : on regarde votre cas précis.', ['agenda','humain']],
+    ia: ['L’assistant Kodaro répond à vos questions en français avec les vraies données de l’hôtel : « Qui travaille demain ? », « Quel prix pour ce week-end ? », « Fais-moi le briefing du matin ». Il s’adapte à votre formule.', ['video','demo']],
+    humain: ['Arthur, le fondateur, vous répond directement sur WhatsApp. Vous pouvez aussi me laisser vos coordonnées et il vous rappelle.', ['wa','lead']],
+    merci: ['Avec plaisir ! Autre chose ?', ['fonctions','tarifs','demo']],
+    inconnu: ['Bonne question ! Je préfère qu’Arthur vous réponde précisément. Écrivez-lui sur WhatsApp ou laissez vos coordonnées :', ['wa','lead','fonctions']]
+  };
+  var Q = {
+    fonctions: 'Que fait Kodaro ?', tarifs: 'Les tarifs', essai: 'Essai gratuit et offre fondateurs', rapporte: 'Combien ça rapporte ?',
+    demo: 'Réserver une démo', humain: 'Parler à un humain', video: '▶ Voir la présentation', calcul: 'Faire mon calcul',
+    agenda: '📅 Choisir mon créneau', lead: 'Être rappelé', wa: 'WhatsApp'
+  };
+  var MOTS = [
+    ['tarifs', /(prix|tarif|co[uû]t|combien co|abonnement|formule|essentiel|complet|€|euro)/],
+    ['essai', /(essai|gratuit|tester|fondateur|offert|engagement|r[ée]sili)/],
+    ['rapporte', /(rapporte|rentab|gagn|roi|[ée]conomi|temps)/],
+    ['demo', /(d[ée]mo|rendez|rdv|appel|pr[ée]sentation en direct|cr[ée]neau)/],
+    ['securite', /(s[ée]curit|donn[ée]es|rgpd|confidential|h[ée]berg)/],
+    ['installation', /(install|t[ée]l[ée]phone|iphone|android|mobile|appli|application|formation|former)/],
+    ['pms', /(pms|mews|booking|r[ée]servation|channel|logiciel actuel|int[ée]gr|connect)/],
+    ['ia', /(\bia\b|intelligence|assistant|chat|bot)/],
+    ['humain', /(humain|arthur|contact|parler|whats|t[ée]l[ée]phon|appeler)/],
+    ['fonctions', /(fonction|planning|paie|heure|t[âa]che|incident|litige|pointage|march[ée]|concurren|faire|quoi)/],
+    ['merci', /(merci|super|top|parfait|ok\b|d.accord)/]
+  ];
+
+  var bulle = document.createElement('button');
+  bulle.type = 'button'; bulle.className = 'kb-b'; bulle.setAttribute('aria-label', 'Discuter avec l’assistant Kodaro');
+  bulle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span>Assistant</span><i></i>';
+  document.body.appendChild(bulle);
+
+  var panneau = null, fil = null, debut = false;
+  function el(t, c, h){ var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
+  function bas(){ fil.scrollTop = fil.scrollHeight; }
+  function boutons(cles){
+    var z = el('div', 'kb-q');
+    cles.forEach(function(k){
+      var b;
+      if (k === 'agenda') { b = el('a', 'y', Q[k]); b.href = AGENDA; b.target = '_blank'; b.rel = 'noopener'; }
+      else if (k === 'wa') { b = el('a', 'g', Q[k]); b.href = WA + '?text=' + encodeURIComponent('Bonjour Arthur, je viens du site Kodaro et j’ai une question.'); b.target = '_blank'; b.rel = 'noopener'; }
+      else if (k === 'video') { b = el('a', '', Q[k]); b.href = 'videos.html'; }
+      else if (k === 'calcul') { b = el('a', '', Q[k]); b.href = 'fonctionnalites.html#application'; }
+      else { b = el('button', k === 'demo' ? 'y' : '', Q[k]); b.type = 'button'; b.addEventListener('click', function(){ dire(Q[k]); repondre(k); }); }
+      z.appendChild(b);
+    });
+    fil.appendChild(z); bas();
+  }
+  function dire(t){ var m = el('div', 'kb-m u'); m.textContent = t; fil.appendChild(m); bas(); }
+  function repondre(cle){
+    if (cle === 'lead') return formulaire();
+    var r = R[cle] || R.inconnu;
+    var att = el('div', 'kb-m b', '<span class="kb-d"><span></span><span></span><span></span></span>');
+    fil.appendChild(att); bas();
+    setTimeout(function(){ att.remove(); var m = el('div', 'kb-m b'); m.textContent = r[0]; fil.appendChild(m); boutons(r[1]); }, 650);
+  }
+  function formulaire(){
+    var m = el('div', 'kb-m b'); m.textContent = 'Parfait ! Laissez vos coordonnées, Arthur vous recontacte dans la journée.'; fil.appendChild(m);
+    var f = el('form', 'kb-l', '<input name="nom" placeholder="Votre nom" required autocomplete="name"><input name="hotel" placeholder="Votre établissement" required><input name="contact" placeholder="E-mail ou téléphone" required autocomplete="email"><button type="submit">Être rappelé</button>');
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var d = new FormData(f), btn = f.querySelector('button');
+      btn.disabled = true; btn.textContent = 'Envoi…';
+      fetch('https://formsubmit.co/ajax/contact@kodaro.app', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ _subject: 'Nouveau contact via l’assistant du site', Nom: d.get('nom'), Etablissement: d.get('hotel'), Contact: d.get('contact'), Page: location.pathname, _template: 'table' })
+      }).then(function(r){ if (!r.ok) throw 0;
+        f.remove(); var ok = el('div', 'kb-m b'); ok.textContent = 'Merci ' + d.get('nom') + ' ! C’est envoyé. Arthur vous recontacte très vite. Vous pouvez aussi réserver votre démo tout de suite :'; fil.appendChild(ok); boutons(['agenda']);
+      }).catch(function(){ btn.disabled = false; btn.textContent = 'Réessayer'; var er = el('div', 'kb-m b'); er.textContent = 'L’envoi n’a pas marché. Écrivez-nous plutôt sur WhatsApp :'; fil.appendChild(er); boutons(['wa']); });
+    });
+    fil.appendChild(f); bas(); f.querySelector('input').focus();
+  }
+  function comprendre(t){
+    var s = t.toLowerCase();
+    for (var i = 0; i < MOTS.length; i++) if (MOTS[i][1].test(s)) return MOTS[i][0];
+    return 'inconnu';
+  }
+  function ouvrir(){
+    if (!panneau) {
+      panneau = el('div', 'kb-p'); panneau.setAttribute('role', 'dialog'); panneau.setAttribute('aria-label', 'Assistant Kodaro');
+      panneau.innerHTML = '<div class="kb-h"><div class="av">K</div><div><b>Assistant Kodaro</b><small>En ligne · répond tout de suite</small></div><button type="button" aria-label="Fermer">×</button></div><div class="kb-f" aria-live="polite"></div><form class="kb-t"><input placeholder="Posez votre question…" aria-label="Votre question" autocomplete="off"><button type="submit" aria-label="Envoyer">↑</button></form>';
+      document.body.appendChild(panneau);
+      fil = panneau.querySelector('.kb-f');
+      panneau.querySelector('.kb-h button').addEventListener('click', fermer);
+      panneau.querySelector('.kb-t').addEventListener('submit', function(e){
+        e.preventDefault(); var i = this.querySelector('input'), t = i.value.trim(); if (!t) return;
+        i.value = ''; dire(t); repondre(comprendre(t));
+      });
+    }
+    panneau.style.display = ''; bulle.style.display = 'none';
+    var wa = document.querySelector('.wa'); if (wa) wa.style.display = 'none';
+    if (!debut) { debut = true; repondre('accueil'); }
+  }
+  function fermer(){
+    panneau.style.display = 'none'; bulle.style.display = '';
+    var wa = document.querySelector('.wa'); if (wa) wa.style.display = '';
+  }
+  bulle.addEventListener('click', ouvrir);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && panneau && panneau.style.display !== 'none') fermer(); });
+})();

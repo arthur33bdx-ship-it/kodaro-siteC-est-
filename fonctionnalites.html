@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fonctionnalités – Kodaro</title>
-<meta name="description" content="Planning, absences, remplacements, tâches, incidents, litiges, pourboires, primes, récap de paie, briefing, chiffre d&#x27;affaires, veille concurrentielle, pointage, documents RH, comptes rendus PDF et assistant intégré : les 27 fonctions de Kodaro pour gérer l&#x27;équipe de votre hôtel.">
+<meta name="description" content="Kodaro fonction par fonction : assistant IA, planning et heures sup, documents RH et paie, infos équipe, marché en direct, prix conseillés, comptes rendus, gains et application mobile. Une vidéo et une démo pour chacune.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://kodaro.app/fonctionnalites.html">
 <meta name="theme-color" content="#0a0c14">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://kodaro.app/fonctionnalites.html">
 <meta property="og:title" content="Fonctionnalités – Kodaro">
-<meta property="og:description" content="Planning, absences, remplacements, tâches, incidents, litiges, pourboires, primes, récap de paie, briefing, chiffre d&#x27;affaires, veille concurrentielle, pointage, documents RH, comptes rendus PDF et assistant intégré : les 27 fonctions de Kodaro pour gérer l&#x27;équipe de votre hôtel.">
+<meta property="og:description" content="Kodaro fonction par fonction : assistant IA, planning et heures sup, documents RH et paie, infos équipe, marché en direct, prix conseillés, comptes rendus, gains et application mobile. Une vidéo et une démo pour chacune.">
 <meta property="og:image" content="https://kodaro.app/og-kodaro.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,6 +28,35 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="style.css?v=7">
 
+<style>
+.fn-som{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:28px}
+.fn-som a{font-weight:800;font-size:14px;padding:10px 16px;border-radius:var(--pill);background:var(--white);border:1.5px solid var(--ll);color:var(--ink);text-decoration:none;transition:all .2s var(--ease)}
+.fn-som a:hover{border-color:var(--ink)}
+.fn{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--ll);background:var(--ivory);color:var(--ink)}
+.fn h2,.fn .fn-ex li{color:var(--ink)}
+.fn:nth-of-type(even){background:var(--white)}
+.fn-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'a v' 'b v' 'b d' 'c d' 'c .';column-gap:clamp(28px,4vw,64px);row-gap:22px;align-items:start}
+.fn-a{grid-area:a;display:grid;gap:16px}.fn-vid{grid-area:v}.fn-d{grid-area:d}.fn-b{grid-area:b;display:grid;gap:12px}.fn-cc{grid-area:c}
+
+.fn-n{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.fn-n b{background:var(--ink);color:var(--lemon);padding:5px 11px;border-radius:var(--pill);letter-spacing:.04em}
+.fn h2{font-size:clamp(32px,4vw,50px);letter-spacing:-.03em;line-height:1.04}
+.fn h2 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lemon) 62%)}
+.fn .pres{font-size:var(--fs-l,19px);color:var(--ink2);line-height:1.55}
+.fn h3{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin:6px 0 2px}
+.fn-ex{display:grid;gap:10px;list-style:none;padding:0;margin:0}
+.fn-ex li{display:flex;gap:12px;font-size:16px;line-height:1.5}
+.fn-ex li span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--lemon);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+
+.fn-c{border-radius:var(--r2);background:var(--ink);color:#fff;padding:22px 24px;display:grid;gap:8px}
+.fn-c small{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--lemon)}
+.fn-c p{font-size:19px;font-weight:700;line-height:1.4;margin:0}
+.fn-c .fn-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.fn-c .fn-cta a{font-weight:800;font-size:14.5px;padding:11px 16px;border-radius:var(--pill);text-decoration:none}
+.fn-c .fn-cta a.y{background:var(--lemon);color:var(--ink)}.fn-c .fn-cta a.o{border:1.5px solid rgba(255,255,255,.3);color:#fff}
+.fn-pres .frame{max-width:980px;margin:32px auto 0}
+@media(max-width:900px){.fn-g{grid-template-columns:minmax(0,1fr);grid-template-areas:'a' 'v' 'd' 'b' 'c'}}
+</style>
 </head>
 <body class="no-js">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -62,520 +91,285 @@
   </div>
 </header>
 <main id="contenu">
-
-<section class="phero" aria-labelledby="h-f">
+<section class="phero fn-pres" aria-labelledby="h-f">
   <div class="aurora" aria-hidden="true" style="opacity:.35"><i></i><i></i><i></i></div>
   <div class="wrap">
     <ol class="crumbs rv"><li><a href="index.html">Accueil</a></li><li aria-current="page">Fonctionnalités</li></ol>
-    <div class="head rv">
+    <div class="head center rv">
       <span class="kicker"><i></i>Fonctionnalités</span>
-      <h1 id="h-f">Vingt-sept fonctions. <span class="hl">Une seule conversation.</span></h1>
-      <p class="lead">Kodaro réunit en cinq espaces tout ce qui fait tourner un hôtel en coulisses, jusqu'à l'application et son assistant intégré. Chaque espace a sa vidéo de démonstration, et chaque fonction s'explore d'un toucher.</p>
+      <h1 id="h-f">Tout votre hôtel, <span class="hl">dans une seule appli.</span></h1>
+      <p class="lead">Commencez par la présentation, puis découvrez chaque fonction : sa vidéo, une démo à essayer, comment elle marche et ce qu’elle vous rapporte.</p>
     </div>
+    <div class="frame dk rv" data-player>
+      <video playsinline preload="none" poster="kodaro-demo-poster.webp" aria-label="Présentation complète de Kodaro">
+        <source src="kodaro-demo.mp4#t=0.1" type="video/mp4">
+        <p>Votre navigateur ne lit pas cette vidéo. <a href="kodaro-demo.mp4">Téléchargez-la</a>.</p>
+      </video>
+      <img class="pv" src="kodaro-demo-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <button class="play" type="button" aria-label="Lire la présentation de Kodaro"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Voir la présentation</span></button>
+    </div>
+    <nav class="fn-som rv" aria-label="Les fonctions"><a href="#assistant">L’assistant Kodaro</a><a href="#pointage">Planning, pointage &amp; heures sup</a><a href="#documents">Documents RH &amp; paie</a><a href="#infos">Infos équipe &amp; tâches</a><a href="#marche">Marché en direct</a><a href="#prixia">Kodaro IA</a><a href="#comptes">Comptes rendus</a><a href="#gains">Ce que Kodaro rapporte</a><a href="#appli">L’application Kodaro</a></nav>
   </div>
 </section>
-<nav class="subnav" aria-label="Espaces"><div class="wrap"><ul><li><a href="#planning" data-c="1"><i></i>Planning &amp; équipe</a></li><li><a href="#operations" data-c="2"><i></i>Tâches, incidents &amp; litiges</a></li><li><a href="#paie" data-c="3"><i></i>Pourboires, primes &amp; paie</a></li><li><a href="#pilotage" data-c="4"><i></i>Pilotage &amp; marché</a></li><li><a href="#application" data-c="4" style="--c:#0a0c14"><i></i>L'application</a></li></ul></div></nav>
-<div class="band lt" style="padding-top:clamp(48px,6vw,88px)">
-  <div class="wrap">
-  <section class="esp" id="planning" data-c="1" aria-labelledby="h-planning">
-    <div class="esp-head">
-      <div class="t rv">
-        <span class="num">Espace 01</span>
-        <h2 id="h-planning">Planning &amp; équipe</h2>
-        <p>Plus de tableau partagé, plus de captures d'écran envoyées à toute l'équipe. Chacun consulte son planning avec son code, signale une absence en une phrase, et vous validez en un mot.</p>
-        <p style="color:var(--ink3);font-size:15px">5 fonctions · touchez-en une ci-dessous pour la découvrir.</p>
-      </div>
-      <div class="rv">
-        <div class="frame" data-player>
-        <video playsinline preload="none" poster="poster-planning.webp" aria-label="Chacun gère son planning" data-vsrc="video-planning-v.mp4" data-vposter="poster-planning-v.webp">
-          <source src="video-planning.mp4#t=0.1" type="video/mp4">
-          <p>Votre navigateur ne lit pas cette vidéo. <a href="video-planning.mp4">Téléchargez-la</a>.</p>
-        </video>
-        <img class="pv" src="poster-planning.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
-        <button class="play" type="button" aria-label="Lire la vidéo : Chacun gère son planning"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
-      </div>
-        <p class="vnote">Marie consulte ses créneaux, signale une absence et une panne : son manager est prévenu et un remplaçant est proposé.</p>
-      </div>
+
+<section class="fn" id="assistant" aria-labelledby="h-assistant">
+  <div class="wrap fn-g">
+    <div class="fn-a rv">
+      <div class="fn-n"><b>01</b>L’assistant Kodaro · Essentiel</div>
+      <h2 id="h-assistant">Une question, <em>une réponse chiffrée.</em></h2>
+      <p class="pres">Un assistant intelligent présent sur chaque écran de Kodaro. Vous lui parlez comme à un collègue, il vous répond avec les vraies données de votre hôtel.</p>
     </div>
-    <div class="xp rv">
-      <div class="xp-list" role="tablist" aria-label="Fonctions de l'espace Planning & équipe" aria-orientation="vertical"><button role="tab" id="tab-plannings" aria-controls="xp-plannings" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Des plannings sans casse-tête</button><button role="tab" id="tab-absences" aria-controls="xp-absences" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Absences et remplacements express</button><button role="tab" id="tab-heures" aria-controls="xp-heures" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Heures travaillées et alertes</button><button role="tab" id="tab-equipe" aria-controls="xp-equipe" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>Une équipe soudée et bien accueillie</button><button role="tab" id="tab-acces" aria-controls="xp-acces" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg>Rôles, accès et formation</button></div>
-      <div>
-        <div class="xp-panel on" id="xp-plannings" role="tabpanel" aria-labelledby="tab-plannings" tabindex="0">
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></div>
-            <span class="fbadge ">Dès Essentiel</span>
-            <h3>Des plannings sans casse-tête</h3>
-            <p>Créez les créneaux en une phrase. Kodaro vérifie les chevauchements, calcule la durée et chaque employé consulte ses horaires avec son code personnel.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Ajout et modification de créneaux par message</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Détection automatique des chevauchements</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Planning personnel consultable à tout moment</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Fini le tableau photographié et envoyé sur WhatsApp : le planning est à jour pour tout le monde.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Planning · mardi"><div class="uh"><span>Planning · mardi</span><i></i></div><div class="ub"><div class="r"><span>Réception · 8 h – 16 h</span><span class="pill">Marie</span></div><div class="r"><span>Bar · 14 h – 22 h</span><span class="pill">Paul</span></div><div class="r"><span>Étages · 7 h – 14 h</span><span class="pill">Karim</span></div><div class="r"><span>Petit-déjeuner · 6 h – 11 h</span><span class="pill y">À pourvoir</span></div></div></div>
-            <div class="say"><div class="m u">Ajoute Léa au bar samedi de 18 h à 2 h.</div><div class="m b">C&#x27;est fait : Léa est au bar samedi de 18 h à 2 h. Aucun chevauchement.</div></div><p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-absences" role="tabpanel" aria-labelledby="tab-absences" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></div>
-            <span class="fbadge pro">Dès la formule Pro</span>
-            <h3>Absences et remplacements express</h3>
-            <p>Une absence signalée en une phrase, validée par le manager, et un remplaçant libre proposé aussitôt. Le service reste assuré, sans passer dix appels.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Absences et échanges de créneaux tracés</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Validation ou refus du manager en un mot</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Remplaçant disponible proposé automatiquement</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Le service reste assuré, sans passer dix appels au petit matin.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Absences"><div class="uh"><span>Absences</span><i></i></div><div class="ub"><div class="r"><span>Marie · mercredi</span><span class="pill">Absence validée</span></div><div class="r"><span>Remplaçant</span><b>Paul · 8 h – 16 h</b></div><div class="r"><span>Échange Léa ↔ Hugo</span><span class="pill y">En attente</span></div></div></div>
-            <div class="say"><div class="m u">Marie est malade demain. Trouve-moi un remplaçant pour la réception.</div><div class="m b">Paul est libre demain de 8 h à 16 h. Je l&#x27;ajoute à la place de Marie ?</div><div class="m u">Oui.</div></div><p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-heures" role="tabpanel" aria-labelledby="tab-heures" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
-            <span class="fbadge pro">Dès la formule Pro</span>
-            <h3>Heures travaillées et alertes</h3>
-            <p>Le total des heures de chaque employé, semaine après semaine, avec une alerte automatique au-delà de 35 heures. Vous anticipez au lieu de découvrir.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Total par employé et par semaine</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Absences validées exclues du calcul</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Alerte heures supplémentaires</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Vous anticipez les heures supplémentaires au lieu de les découvrir en fin de mois.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Heures · cette semaine"><div class="uh"><span>Heures · cette semaine</span><i></i></div><div class="ub"><div class="r"><span>Paul</span><b><span data-count="38">38</span> h</b></div><div class="bar"><i class="l" style="width:95%"></i></div><div class="r"><span>Marie</span><b>32 h</b></div><div class="bar"><i style="width:80%"></i></div><div class="r t"><span>Seuil hebdomadaire</span><span class="pill y">Paul au-delà de 35 h</span></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-equipe" role="tabpanel" aria-labelledby="tab-equipe" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></div>
-            <span class="fbadge pro">Dès la formule Pro</span>
-            <h3>Une équipe soudée et bien accueillie</h3>
-            <p>Les nouveaux arrivants reçoivent leur code et leurs premières tâches en une conversation. L'humeur de la semaine est recueillie de façon anonyme, et les anniversaires et réussites ne sont plus oubliés.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Accueil des nouveaux employés</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Humeur d'équipe anonyme chaque semaine</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Anniversaires et réussites à célébrer</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Une équipe écoutée et bien accueillie est une équipe qui reste.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Équipe"><div class="uh"><span>Équipe</span><i></i></div><div class="ub"><div class="r"><span>Humeur de l'équipe</span><b><span data-count="4.2" data-dec="1">4,2</span> / 5</b></div><div class="bar"><i style="width:84%"></i></div><div class="r"><span>Anniversaire jeudi</span><b>Paul</b></div><div class="r"><span>Nouvelle arrivée</span><span class="pill">Léa · code remis</span></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-acces" role="tabpanel" aria-labelledby="tab-acces" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg></div>
-            <span class="fbadge ">Dès Essentiel</span>
-            <h3>Rôles, accès et formation</h3>
-            <p>Chaque personne s'identifie avec son code et ne voit que ce qui la concerne. Le manager a la vue d'ensemble, chaque action est inscrite au journal, et Kodaro forme lui-même chaque employé.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Code personnel et rôles employé ou manager</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Journal d'activité et interrupteur d'urgence</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Formation guidée intégrée, selon le rôle</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Chacun voit uniquement ce qui le concerne : vos données restent maîtrisées.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Accès"><div class="uh"><span>Accès</span><i></i></div><div class="ub"><div class="r"><span>Employé</span><b>Ses propres données</b></div><div class="r"><span>Manager</span><b>Toute l'équipe</b></div><div class="r"><span>Journal d'activité</span><span class="pill">Activé</span></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="esp" id="operations" data-c="2" aria-labelledby="h-operations">
-    <div class="esp-head">
-      <div class="t rv">
-        <span class="num">Espace 02</span>
-        <h2 id="h-operations">Tâches, incidents &amp; litiges</h2>
-        <p>Une consigne oubliée, une panne signalée à l'oral, une plainte notée sur un post-it… Avec Kodaro, chaque tâche, incident et litige est suivi jusqu'à sa résolution, avec un historique clair.</p>
-        <p style="color:var(--ink3);font-size:15px">4 fonctions · touchez-en une ci-dessous pour la découvrir.</p>
-      </div>
-      <div class="rv">
-        <div class="frame" data-player>
-        <video playsinline preload="none" poster="poster-operations.webp" aria-label="Heures, tâches et litiges" data-vsrc="video-operations-v.mp4" data-vposter="poster-operations-v.webp">
-          <source src="video-operations.mp4#t=0.1" type="video/mp4">
-          <p>Votre navigateur ne lit pas cette vidéo. <a href="video-operations.mp4">Téléchargez-la</a>.</p>
-        </video>
-        <img class="pv" src="poster-operations.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
-        <button class="play" type="button" aria-label="Lire la vidéo : Heures, tâches et litiges"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
-      </div>
-        <p class="vnote">Les tâches en retard remontent, les heures sont suivies et chaque réclamation est réglée, puis analysée dans le rapport du lundi.</p>
-      </div>
-    </div>
-    <div class="xp rv">
-      <div class="xp-list" role="tablist" aria-label="Fonctions de l'espace Tâches, incidents & litiges" aria-orientation="vertical"><button role="tab" id="tab-taches" aria-controls="xp-taches" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/></svg>Tâches et consignes</button><button role="tab" id="tab-incidents" aria-controls="xp-incidents" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3 20h18zM12 10v4M12 17h.01"/></svg>Incidents internes</button><button role="tab" id="tab-litiges" aria-controls="xp-litiges" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 8h14M5 8l-3 6c1 1.5 5 1.5 6 0zM19 8l-3 6c1 1.5 5 1.5 6 0zM8 20h8"/></svg>Litiges clients</button><button role="tab" id="tab-bilans" aria-controls="xp-bilans" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Bilans de fin de service</button></div>
-      <div>
-        <div class="xp-panel on" id="xp-taches" role="tabpanel" aria-labelledby="tab-taches" tabindex="0">
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/></svg></div>
-            <span class="fbadge ">Dès Essentiel</span>
-            <h3>Tâches et consignes</h3>
-            <p>Le manager confie une tâche, l'employé la consulte et indique quand c'est fait, avec ce qui a été réalisé. Les tâches en retard remontent d'elles-mêmes.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Tâches confiées à une personne ou un poste</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Date limite et statut à jour</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Retards signalés dans le briefing</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Plus aucune consigne oubliée entre deux services.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Tâches du jour"><div class="uh"><span>Tâches du jour</span><i></i></div><div class="ub"><div class="r"><span>Inventaire du bar</span><span class="pill r">En retard</span></div><div class="r"><span>Ch. 204 · vérifier minibar</span><span class="pill y">Assignée · Marie</span></div><div class="r"><span>Linge étage 3</span><span class="pill">Faite · Karim</span></div></div></div>
-            <div class="say"><div class="m u">La chambre 204 est faite, minibar vérifié.</div><div class="m b">Merci Marie, tâche terminée et enregistrée à 10 h 42.</div></div><p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-incidents" role="tabpanel" aria-labelledby="tab-incidents" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3 20h18zM12 10v4M12 17h.01"/></svg></div>
-            <span class="fbadge ">Dès Essentiel</span>
-            <h3>Incidents internes</h3>
-            <p>Pannes, casses, ménage : l'équipe signale en direct, le manager confie à la bonne personne, et l'incident est suivi jusqu'à sa résolution.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Signalement en une phrase, avec le lieu</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Responsable désigné par le manager</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Historique complet des incidents</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Une panne réglée vite, c'est un client qui ne s'en plaint pas.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Incidents"><div class="uh"><span>Incidents</span><i></i></div><div class="ub"><div class="r"><span>Ascenseur 2e étage</span><span class="pill y">En cours · Paul</span></div><div class="r"><span>Ch. 112 · clim bruyante</span><span class="pill r">Ouvert</span></div><div class="r"><span>Fuite salle de bain 08</span><span class="pill">Résolu</span></div></div></div>
-            <div class="say"><div class="m u">L&#x27;ascenseur du 2e est en panne.</div><div class="m b">Incident enregistré. Votre manager est prévenu.</div></div><p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-litiges" role="tabpanel" aria-labelledby="tab-litiges" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 8h14M5 8l-3 6c1 1.5 5 1.5 6 0zM19 8l-3 6c1 1.5 5 1.5 6 0zM8 20h8"/></svg></div>
-            <span class="fbadge pro">Dès la formule Pro</span>
-            <h3>Litiges clients</h3>
-            <p>Chaque réclamation est enregistrée, suivie et réglée. Les compensations sont toujours validées par le manager, et rien n'est oublié d'une équipe à l'autre.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Motif, chambre et client enregistrés</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Compensation validée par le manager</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Suivi jusqu'à la résolution</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Chaque réclamation est traitée, et la compensation reste toujours votre décision.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Litige · chambre 12"><div class="uh"><span>Litige · chambre 12</span><i></i></div><div class="ub"><div class="r"><span>Motif</span><b>Bruit la nuit</b></div><div class="r"><span>Compensation</span><b>15,00 €</b></div><div class="r"><span>Validation manager</span><span class="pill">Résolu</span></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-bilans" role="tabpanel" aria-labelledby="tab-bilans" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div>
-            <span class="fbadge pro">Dès la formule Pro</span>
-            <h3>Bilans de fin de service</h3>
-            <p>En fin de service, chacun laisse son bilan en quelques mots. L'équipe suivante sait exactement ce qui s'est passé, et le manager le retrouve dans son briefing.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Bilan dicté ou écrit en fin de service</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Repris automatiquement dans le briefing</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Plus de transmissions perdues</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>L'équipe suivante sait tout : plus de transmission perdue.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Bilans d&#x27;hier"><div class="uh"><span>Bilans d'hier</span><i></i></div><div class="ub"><div class="r"><span>Service du soir · Léa</span><span class="pill">Reçu</span></div><div class="r"><span>Nuit · Hugo</span><span class="pill">Reçu</span></div><div class="r"><span>Point à suivre</span><b>Client ch. 12</b></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="esp" id="paie" data-c="3" aria-labelledby="h-paie">
-    <div class="esp-head">
-      <div class="t rv">
-        <span class="num">Espace 03</span>
-        <h2 id="h-paie">Pourboires, primes &amp; paie</h2>
-        <p>Fini les heures de tableur et la calculette. Kodaro répartit les pourboires au centime, suit les primes, avances et notes de frais, et prépare un récapitulatif clair pour votre comptable.</p>
-        <p style="color:var(--ink3);font-size:15px">3 fonctions · touchez-en une ci-dessous pour la découvrir.</p>
-      </div>
-      <div class="rv">
-        <div class="frame" data-player>
-        <video playsinline preload="none" poster="poster-paie.webp" aria-label="Pourboires et paie, sans calculatrice" data-vsrc="video-paie-v.mp4" data-vposter="poster-paie-v.webp">
-          <source src="video-paie.mp4#t=0.1" type="video/mp4">
-          <p>Votre navigateur ne lit pas cette vidéo. <a href="video-paie.mp4">Téléchargez-la</a>.</p>
-        </video>
-        <img class="pv" src="poster-paie.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
-        <button class="play" type="button" aria-label="Lire la vidéo : Pourboires et paie, sans calculatrice"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
-      </div>
-        <p class="vnote">Les pourboires sont répartis selon les heures de chacun, et le récap de paie est prêt pour le comptable.</p>
-      </div>
-    </div>
-    <div class="xp rv">
-      <div class="xp-list" role="tablist" aria-label="Fonctions de l'espace Pourboires, primes & paie" aria-orientation="vertical"><button role="tab" id="tab-pourboires" aria-controls="xp-pourboires" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v1.5M12 16v1.5"/></svg>Pourboires répartis équitablement</button><button role="tab" id="tab-primes" aria-controls="xp-primes" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-4-1-4-2.5S10 3 12 7c2-4 4-3.5 4-2.5S14 7 12 7z"/></svg>Primes, avances et notes de frais</button><button role="tab" id="tab-recap" aria-controls="xp-recap" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>Récapitulatif de paie mensuel</button></div>
-      <div>
-        <div class="xp-panel on" id="xp-pourboires" role="tabpanel" aria-labelledby="tab-pourboires" tabindex="0">
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v1.5M12 16v1.5"/></svg></div>
-            <span class="fbadge pro">Dès la formule Pro</span>
-            <h3>Pourboires répartis équitablement</h3>
-            <p>Indiquez le montant du service : Kodaro le répartit au prorata des heures de chacun, au centime près. Transparent pour toute l'équipe, sans calcul à la main.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Répartition au prorata des heures</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Montants par service et par employé</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Chaque employé consulte ses pourboires</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Une répartition juste et transparente, sans calcul ni discussion.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Pourboires · service midi"><div class="uh"><span>Pourboires · service midi</span><i></i></div><div class="ub"><div class="r"><span>Paul · 8 h</span><b>60,00 €</b></div><div class="bar"><i class="l" style="width:100%"></i></div><div class="r"><span>Léa · 5 h</span><b>37,50 €</b></div><div class="bar"><i class="l" style="width:62%"></i></div><div class="r"><span>Hugo · 3 h</span><b>22,50 €</b></div><div class="bar"><i class="l" style="width:37%"></i></div><div class="r t"><span>Total</span><b><span data-count="120" data-dec="2">120,00</span> €</b></div></div></div>
-            <div class="say"><div class="m u">Pourboires du service midi : 120 €.</div><div class="m b">Répartis au prorata des heures : Paul 60 €, Léa 37,50 €, Hugo 22,50 €. Je valide ?</div></div><p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-primes" role="tabpanel" aria-labelledby="tab-primes" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2 0-4-1-4-2.5S10 3 12 7c2-4 4-3.5 4-2.5S14 7 12 7z"/></svg></div>
-            <span class="fbadge pro">Dès la formule Pro</span>
-            <h3>Primes, avances et notes de frais</h3>
-            <p>L'employé fait sa demande en une phrase, le manager valide ou refuse en un mot. Tout est enregistré, sans papier ni oubli.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Demandes faites par message</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Validation du manager tracée</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Historique par employé</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Des demandes tracées et validées en un mot, sans papier.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Demandes"><div class="uh"><span>Demandes</span><i></i></div><div class="ub"><div class="r"><span>Avance · Marie</span><span class="pill y">150 € · en attente</span></div><div class="r"><span>Prime · Paul</span><span class="pill">50 € · validée</span></div><div class="r"><span>Note de frais · Léa</span><span class="pill">18,40 € · validée</span></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-recap" role="tabpanel" aria-labelledby="tab-recap" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></div>
-            <span class="fbadge pro">Dès la formule Pro</span>
-            <h3>Récapitulatif de paie mensuel</h3>
-            <p>Heures, heures supplémentaires, absences, pourboires, primes, avances et notes de frais : un récapitulatif par employé, prêt à transmettre à votre comptable.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Un récap par employé, chaque mois</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Éléments variables déjà calculés</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>À vérifier puis transmettre au comptable</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Votre comptable reçoit des éléments clairs, et vous retrouvez vos soirées de fin de mois.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Récap de novembre · Marie"><div class="uh"><span>Récap de novembre · Marie</span><i></i></div><div class="ub"><div class="r"><span>Heures travaillées</span><b><span data-count="151">151</span> h</b></div><div class="r"><span>Heures supplémentaires</span><b>4 h</b></div><div class="r"><span>Pourboires</span><b>86,40 €</b></div><div class="r"><span>Prime</span><b>50,00 €</b></div><div class="r t"><span>Avance à déduire</span><b>− 150,00 €</b></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="esp" id="pilotage" data-c="4" aria-labelledby="h-pilotage">
-    <div class="esp-head">
-      <div class="t rv">
-        <span class="num">Espace 04</span>
-        <h2 id="h-pilotage">Pilotage &amp; marché</h2>
-        <p>Kodaro rassemble tout ce qui compte pour piloter votre établissement : votre chiffre d'affaires face à vos objectifs, l'état de l'équipe chaque matin, le bilan de la semaine chaque lundi, et ce que font vos concurrents.</p>
-        <p style="color:var(--ink3);font-size:15px">6 fonctions · touchez-en une ci-dessous pour la découvrir.</p>
-      </div>
-      <div class="rv">
-        <div class="frame" data-player>
-        <video playsinline preload="none" poster="poster-pilotage.webp" aria-label="Briefing, prix du quartier et avis" data-vsrc="video-pilotage-v.mp4" data-vposter="poster-pilotage-v.webp">
-          <source src="video-pilotage.mp4#t=0.1" type="video/mp4">
-          <p>Votre navigateur ne lit pas cette vidéo. <a href="video-pilotage.mp4">Téléchargez-la</a>.</p>
-        </video>
-        <img class="pv" src="poster-pilotage.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
-        <button class="play" type="button" aria-label="Lire la vidéo : Briefing, prix du quartier et avis"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
-      </div>
-        <p class="vnote">Le briefing est prêt à 7 h 30, vos prix sont comparés au quartier et les avis des concurrents résumés.</p>
-      </div>
-    </div>
-    <div class="xp rv">
-      <div class="xp-list" role="tablist" aria-label="Fonctions de l'espace Pilotage & marché" aria-orientation="vertical"><button role="tab" id="tab-ca" aria-controls="xp-ca" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Chiffre d'affaires &amp; objectifs</button><button role="tab" id="tab-briefing" aria-controls="xp-briefing" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>Briefing du matin</button><button role="tab" id="tab-rapport" aria-controls="xp-rapport" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Rapport hebdomadaire</button><button role="tab" id="tab-prix" aria-controls="xp-prix" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Prix des concurrents</button><button role="tab" id="tab-avis" aria-controls="xp-avis" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Avis des concurrents</button><button role="tab" id="tab-evenements" aria-controls="xp-evenements" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Événements de la ville</button></div>
-      <div>
-        <div class="xp-panel on" id="xp-ca" role="tabpanel" aria-labelledby="tab-ca" tabindex="0">
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
-            <span class="fbadge full">Formule Complet</span>
-            <h3>Chiffre d'affaires &amp; objectifs</h3>
-            <p>Donnez le chiffre d'affaires de la journée en une phrase, fixez vos objectifs du mois, et demandez où vous en êtes. Kodaro calcule le taux d'occupation, le prix moyen, le RevPAR et votre avance ou votre retard sur l'objectif.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Le CA du jour saisi en une phrase</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Objectifs mensuels de CA, d'occupation et de prix moyen</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Occupation, prix moyen et RevPAR calculés pour vous</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Réservé à la direction, avec code manager</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Fini le tableur du soir : vous savez chaque jour si vous êtes en avance ou en retard, et vous ajustez à temps.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Point du mois"><div class="uh"><span>Point du mois · 20 novembre</span><i></i></div><div class="ub"><div class="r"><span>CA du mois</span><b><span data-count="88400" data-dec="2">88 400,00</span> €</b></div><div class="r"><span>Objectif</span><b>130 000,00 €</b></div><div class="r"><span>Taux d'occupation</span><b><span data-count="78">78</span> %</b></div><div class="r"><span>Prix moyen · RevPAR</span><b>112 € · 87 €</b></div><div class="r t"><span>Rythme</span><span class="pill">+ 1 700 € d'avance</span></div></div></div>
-            <div class="say"><div class="m u">On en est où ce mois-ci ?</div><div class="m b">88 400 € sur 130 000 €, soit 68 % de l'objectif. Vous avez 1 700 € d'avance sur le rythme prévu.</div></div><p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-briefing" role="tabpanel" aria-labelledby="tab-briefing" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg></div>
-            <span class="fbadge ">Dès Essentiel</span>
-            <h3>Briefing du matin</h3>
-            <p>Chaque matin, l'essentiel en un message : planning, absences et remplacements, tâches en retard, incidents, litiges, bilans de la veille, anniversaires et réussites.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Toute la journée résumée en un message</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Les urgences en premier</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Prêt avant l'arrivée de l'équipe</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Vous démarrez la journée en sachant exactement où agir.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Briefing · 7 h 30"><div class="uh"><span>Briefing · 7 h 30</span><i></i></div><div class="ub"><div class="r"><span>Planning</span><span class="pill">Complet</span></div><div class="r"><span>Remplacement</span><b>Paul pour Marie</b></div><div class="r"><span>Tâches en retard</span><span class="pill r">2</span></div><div class="r"><span>Incident ouvert</span><span class="pill y">Ascenseur 2e</span></div><div class="r"><span>Anniversaire</span><b>Paul</b></div></div></div>
-            <div class="say"><div class="m u">Le briefing du matin.</div><div class="m b">Marie est absente, Paul la remplace. Une tâche en retard, un incident en cours et un litige à traiter.</div></div><p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-rapport" role="tabpanel" aria-labelledby="tab-rapport" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-            <span class="fbadge full">Formule Complet</span>
-            <h3>Rapport hebdomadaire</h3>
-            <p>Chaque lundi, le bilan de la semaine écoulée : heures, tâches, incidents, litiges, pourboires et humeur de l'équipe, avec le point fort et le point à surveiller.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Le bilan complet de la semaine</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Point fort et point à surveiller</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Idéal pour la réunion du lundi</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Un bilan clair pour piloter la semaine et animer votre réunion du lundi.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Rapport · lundi"><div class="uh"><span>Rapport · lundi</span><i></i></div><div class="ub"><div class="r"><span>Heures de l'équipe</span><b><span data-count="412">412</span> h</b></div><div class="r"><span>Incidents résolus</span><b>3 / 3</b></div><div class="r"><span>Pourboires répartis</span><b><span data-count="486" data-dec="2">486,00</span> €</b></div><div class="r t"><span>Point fort</span><span class="pill">Tâches à jour</span></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-prix" role="tabpanel" aria-labelledby="tab-prix" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div>
-            <span class="fbadge full">Formule Complet</span>
-            <h3>Prix des concurrents</h3>
-            <p>Comparez vos tarifs à ceux des hôtels de votre quartier pour les mêmes dates, et ajustez au bon moment plutôt qu'au hasard.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Prix du quartier pour vos dates</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Votre position par rapport à la moyenne</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Comparaison en une question</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Vous ajustez vos tarifs au bon moment, en connaissant le marché.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Prix · quartier · samedi"><div class="uh"><span>Prix · quartier · samedi</span><i></i></div><div class="ub"><div class="r"><span>Prix moyen du quartier</span><b><span data-count="109.6" data-dec="2">109,60</span> €</b></div><div class="r"><span>Votre prix</span><b>104,00 €</b></div><div class="r t"><span>Position</span><span class="pill">Dans la moyenne</span></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-avis" role="tabpanel" aria-labelledby="tab-avis" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
-            <span class="fbadge full">Formule Complet</span>
-            <h3>Avis des concurrents</h3>
-            <p>Ce que les clients apprécient et reprochent aux hôtels voisins, résumé en points forts et points faibles, pour savoir où vous démarquer.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Points forts et faibles des voisins</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Tirés de leurs avis clients</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Des idées concrètes pour vous démarquer</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Vous savez précisément où vous démarquer de vos voisins.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Concurrence"><div class="uh"><span>Concurrence</span><i></i></div><div class="ub"><div class="r"><span>Points forts relevés</span><b>Accueil, propreté</b></div><div class="r"><span>Points faibles relevés</span><b>Bruit, petit-déj.</b></div><div class="r t"><span>Votre opportunité</span><span class="pill y">Petit-déjeuner</span></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-evenements" role="tabpanel" aria-labelledby="tab-evenements" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
-            <span class="fbadge full">Formule Complet</span>
-            <h3>Événements de la ville</h3>
-            <p>Salons, concerts, festivals : les grands événements de la ville sont signalés à temps, avec une suggestion d'ajustement de vos prix.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Événements à venir près de chez vous</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Impact estimé sur la demande</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Suggestion d'ajustement de prix</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Plus aucun salon ni concert qui remplit la ville sans que vous l'ayez anticipé.</p>
-          </div>
-          <div class="anim"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Événements"><div class="uh"><span>Événements</span><i></i></div><div class="ub"><div class="r"><span>Salon professionnel · week-end</span><span class="pill y">Impact fort</span></div><div class="r"><span>Concert · vendredi</span><span class="pill">Impact moyen</span></div><div class="r t"><span>Suggestion</span><b>+15 à 30 %</b></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="esp" id="application" data-c="4" style="--c:#0a0c14" aria-labelledby="h-application">
-    <div class="esp-head">
-      <div class="t rv">
-        <span class="num">Espace 05</span>
-        <h2 id="h-application">L'application Kodaro</h2>
-        <p>Tout ce qui précède vit dans une vraie application, sur ordinateur et sur téléphone. Elle ajoute un assistant intégré, le pointage, les documents RH, le marché en direct et des comptes rendus en PDF.</p>
-        <p style="color:var(--ink3);font-size:15px">9 fonctions · touchez-en une ci-dessous pour la découvrir.</p>
-      </div>
-      <div class="rv">
-        <div class="frame" data-player>
-        <video playsinline preload="none" poster="poster-assistant.webp" aria-label="L'assistant Kodaro dans l'application" data-vsrc="video-assistant-v.mp4" data-vposter="poster-assistant-v.webp">
+    <div class="fn-vid rv">
+      <div class="frame dk" data-player>
+        <video playsinline preload="none" poster="poster-assistant.webp" aria-label="L’assistant Kodaro" data-vsrc="video-assistant-v.mp4" data-vposter="poster-assistant-v.webp">
           <source src="video-assistant.mp4#t=0.1" type="video/mp4">
           <p>Votre navigateur ne lit pas cette vidéo. <a href="video-assistant.mp4">Téléchargez-la</a>.</p>
         </video>
         <img class="pv" src="poster-assistant.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
-        <button class="play" type="button" aria-label="Lire la vidéo : l'assistant Kodaro"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
-      </div>
-        <p class="vnote">Une question, une réponse chiffrée : l'assistant est présent sur chaque écran de l'application. Chaque fonction ci-dessous a sa vidéo et sa démo à essayer.</p>
+        <button class="play" type="button" aria-label="Lire la vidéo : L’assistant Kodaro"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
       </div>
     </div>
-    <div class="xp rv">
-      <div class="xp-list" role="tablist" aria-label="Fonctions de l'application Kodaro" aria-orientation="vertical"><button role="tab" id="tab-assistant" aria-controls="xp-assistant" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>L'assistant Kodaro, dans l'application</button><button role="tab" id="tab-pointage" aria-controls="xp-pointage" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Pointage et heures supplémentaires</button><button role="tab" id="tab-documents" aria-controls="xp-documents" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>Documents RH et attestations</button><button role="tab" id="tab-infos" aria-controls="xp-infos" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Infos équipe</button><button role="tab" id="tab-marche" aria-controls="xp-marche" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Marché en direct</button><button role="tab" id="tab-prixia" aria-controls="xp-prixia" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Kodaro IA : prix conseillés et rapport stratégique</button><button role="tab" id="tab-comptes" aria-controls="xp-comptes" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Comptes rendus en PDF</button><button role="tab" id="tab-gains" aria-controls="xp-gains" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg>Ce que Kodaro vous rapporte</button><button role="tab" id="tab-appli" aria-controls="xp-appli" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Une vraie application sur téléphone</button></div>
-      <div>
-        <div class="xp-panel on" id="xp-assistant" role="tabpanel" aria-labelledby="tab-assistant" tabindex="0">
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div>
-            <span class="fbadge ">Dès Essentiel</span>
-            <h3>L'assistant Kodaro, dans l'application</h3>
-            <p>Un bouton « Assistant » sur chaque écran. Posez votre question en français : il répond avec les vraies données de votre hôtel, et s'adapte à votre formule et à votre rôle.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Essentiel : planning, tâches, incidents, briefing du matin</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Pro : en plus, heures sup, primes, avances et litiges</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Complet : en plus, chiffre d'affaires, objectifs et prix conseillés</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Un employé ne voit que ses propres heures et paiements</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Plus besoin de chercher dans les menus : une question, une réponse chiffrée, en quelques secondes.</p>
-            <button type="button" class="kvid" data-vid="video-assistant"><b>▶</b>Voir la vidéo</button>
-          </div>
-          <div class="kd" data-demo="assistant"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Assistant Kodaro"><div class="uh"><span>Assistant Kodaro</span><i></i></div><div class="ub"><div class="r"><span>Qui travaille demain ?</span></div><div class="r"><span>Léa · accueil 9 h – 17 h</span><span class="pill">Demain</span></div><div class="r"><span>Arthur · bar 8 h – 18 h</span><span class="pill">Demain</span></div></div></div>
-            <div class="say"><div class="m u">Quel prix conseilles-tu pour ce week-end ?</div><div class="m b">Samedi 116 € (+5 %, week-end), dimanche 105 € (jour creux). Le salon du 10 décembre justifie 132 à 138 €.</div></div><p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-pointage" role="tabpanel" aria-labelledby="tab-pointage" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div>
-            <span class="fbadge pro">Dès la formule Pro</span>
-            <h3>Pointage et heures supplémentaires</h3>
-            <p>Chaque employé pointe son arrivée, sa pause et son départ depuis son téléphone. Kodaro compare au planning et calcule les heures sup selon la convention HCR ou le Code du travail.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Pointage arrivée, pause et départ</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Majorations HCR (+10 %, +20 %, +50 %) ou Code du travail (+25 %, +50 %)</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Alerte au-delà de 35 h par semaine</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Fiche d'heures par employé</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Des heures justes, des majorations bien calculées, et moins de risques en cas de contrôle.</p>
-            <button type="button" class="kvid" data-vid="video-pointage"><b>▶</b>Voir la vidéo</button>
-          </div>
-          <div class="kd" data-demo="pointage"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Horaires · cette semaine"><div class="uh"><span>Horaires · cette semaine</span><i></i></div><div class="ub"><div class="r"><span>Paul · 38 h</span><span class="pill y">Au-delà de 35 h</span></div><div class="r"><span>Heures sup majorées</span><b>3 h à +10 %</b></div><div class="r"><span>Marie · 32 h</span><span class="pill">OK</span></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-documents" role="tabpanel" aria-labelledby="tab-documents" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></div>
-            <span class="fbadge ">Dès Essentiel</span>
-            <h3>Documents RH et attestations</h3>
-            <p>Les employés demandent une attestation d'emploi ou de salaire depuis l'application. Elle est générée en PDF, prête à signer, et chacun retrouve ses documents au même endroit.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Attestations générées en PDF</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Demandes suivies par la direction</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Bulletins et documents rangés par employé</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Plus de demandes de papiers au comptoir : tout est prêt en un toucher.</p>
-            <button type="button" class="kvid" data-vid="video-documents"><b>▶</b>Voir la vidéo</button>
-          </div>
-          <div class="kd" data-demo="documents"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Documents RH"><div class="uh"><span>Documents RH</span><i></i></div><div class="ub"><div class="r"><span>Attestation d’emploi · Marie</span><span class="pill">Prête</span></div><div class="r"><span>Attestation de salaire · Paul</span><span class="pill y">Demandée</span></div><div class="r"><span>Bulletin novembre</span><b>PDF</b></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-infos" role="tabpanel" aria-labelledby="tab-infos" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></div>
-            <span class="fbadge ">Dès Essentiel</span>
-            <h3>Infos équipe</h3>
-            <p>Les consignes, numéros utiles, codes et procédures de l'hôtel réunis dans un espace que toute l'équipe consulte depuis son téléphone.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Consignes et procédures à jour</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Numéros et contacts utiles</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Accessible à chaque employé</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Un nouvel arrivant trouve tout seul ce dont il a besoin pour travailler.</p>
-            <button type="button" class="kvid" data-vid="video-infos"><b>▶</b>Voir la vidéo</button>
-          </div>
-          <div class="kd" data-demo="infos"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Infos équipe"><div class="uh"><span>Infos équipe</span><i></i></div><div class="ub"><div class="r"><span>Procédure départ tardif</span><span class="pill">À jour</span></div><div class="r"><span>Numéro du dépanneur</span><b>24 h/24</b></div><div class="r"><span>Code du local linge</span><span class="pill y">Équipe</span></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-marche" role="tabpanel" aria-labelledby="tab-marche" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div>
-            <span class="fbadge full">Formule Complet</span>
-            <h3>Marché en direct</h3>
-            <p>Kodaro relève les prix des hôtels concurrents de votre ville, nuit par nuit, et vous montre où vous vous situez : prix médian, fourchette du marché, votre prix et le prix conseillé.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Prix des concurrents mis à jour en direct</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Votre position face au marché</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Graphique sur les prochaines nuits</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Classement des concurrents</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Vous fixez vos prix en sachant exactement ce que pratique la concurrence.</p>
-            <button type="button" class="kvid" data-vid="video-marche"><b>▶</b>Voir la vidéo</button>
-          </div>
-          <div class="kd" data-demo="marche"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Marché · samedi"><div class="uh"><span>Marché · samedi</span><i></i></div><div class="ub"><div class="r"><span>Prix médian du marché</span><b>112 €</b></div><div class="r"><span>Votre prix</span><b>104 €</b></div><div class="r"><span>Prix conseillé</span><span class="pill y">110 €</span></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-prixia" role="tabpanel" aria-labelledby="tab-prixia" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
-            <span class="fbadge full">Formule Complet</span>
-            <h3>Kodaro IA : prix conseillés et rapport stratégique</h3>
-            <p>Un prix conseillé pour chacun des 14 prochains jours, calculé avec vos ventes, les week-ends et les événements de la ville. Et chaque mois, un rapport stratégique avec vos 3 priorités.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Prix conseillé jour par jour</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Rapport stratégique mensuel en PDF</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Trois actions prioritaires chaque mois</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Analyse IA des litiges avec e-mails prêts à envoyer</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Les bons prix au bon moment, et un plan d'action clair sans passer vos soirées sur un tableur.</p>
-            <button type="button" class="kvid" data-vid="video-prixia"><b>▶</b>Voir la vidéo</button>
-          </div>
-          <div class="kd" data-demo="prixia"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Prix conseillés"><div class="uh"><span>Prix conseillés</span><i></i></div><div class="ub"><div class="r"><span>Vendredi</span><b>116 € · +5 %</b></div><div class="r"><span>Salon · jeudi</span><span class="pill y">Impact fort</span></div><div class="r"><span>Dimanche</span><b>105 € · −5 %</b></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-comptes" role="tabpanel" aria-labelledby="tab-comptes" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-            <span class="fbadge full">Formule Complet</span>
-            <h3>Comptes rendus en PDF</h3>
-            <p>Des comptes rendus clairs de votre activité, à la semaine ou au mois : chiffres clés, tableaux, recommandations. Prêts à imprimer ou à envoyer à vos associés.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Comptes rendus hebdomadaires et mensuels</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Chiffres clés et recommandations</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Export PDF soigné</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Vous présentez vos résultats en deux minutes, avec un document professionnel.</p>
-            <button type="button" class="kvid" data-vid="video-comptes"><b>▶</b>Voir la vidéo</button>
-          </div>
-          <div class="kd" data-demo="comptes"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Comptes rendus"><div class="uh"><span>Comptes rendus</span><i></i></div><div class="ub"><div class="r"><span>Semaine 48</span><b>PDF</b></div><div class="r"><span>Novembre 2026</span><b>PDF</b></div><div class="r"><span>Recommandations</span><span class="pill">3 actions</span></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-gains" role="tabpanel" aria-labelledby="tab-gains" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg></div>
-            <span class="fbadge full">Formule Complet</span>
-            <h3>Ce que Kodaro vous rapporte</h3>
-            <p>Kodaro calcule en direct le temps gagné par votre équipe et sa valeur en euros, mois par mois : plannings, remplacements, paie, litiges, rapports.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Temps gagné calculé en direct</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Valeur en euros, poste par poste</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Comparaison avec le prix de l'abonnement</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Vous voyez noir sur blanc que Kodaro rapporte plus qu'il ne coûte.</p>
-            <button type="button" class="kvid" data-vid="video-gains"><b>▶</b>Voir la vidéo</button>
-          </div>
-          <div class="kd" data-demo="gains"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Ce mois-ci"><div class="uh"><span>Ce mois-ci</span><i></i></div><div class="ub"><div class="r"><span>Temps gagné</span><b>31 h</b></div><div class="r"><span>Valeur estimée</span><b>620 €</b></div><div class="r"><span>Abonnement</span><span class="pill">Rentabilisé</span></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-        <div class="xp-panel" id="xp-appli" role="tabpanel" aria-labelledby="tab-appli" tabindex="0" hidden>
-          <div class="t">
-            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
-            <span class="fbadge ">Dès Essentiel</span>
-            <h3>Une vraie application sur téléphone</h3>
-            <p>L'espace Kodaro s'installe sur l'écran d'accueil du téléphone, comme une application. Un tableau de bord pour la direction, un espace simple pour les employés, en mode clair ou sombre.</p>
-            <ul><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Installation sur iPhone et Android</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Tableau de bord directeur</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Espace employé simplifié</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Données séparées et protégées pour chaque hôtel</li></ul>
-            <p class="why"><b>Ce que ça change pour vous</b>Votre équipe a Kodaro dans la poche, sans rien télécharger sur un store.</p>
-            <button type="button" class="kvid" data-vid="video-appli"><b>▶</b>Voir la vidéo</button>
-          </div>
-          <div class="kd" data-demo="appli"><div class="pv-box"><span class="live"><i></i>Aperçu</span>
-            <div class="ui" role="img" aria-label="Aperçu de démonstration : Mon téléphone"><div class="uh"><span>Mon téléphone</span><i></i></div><div class="ub"><div class="r"><span>Kodaro installé</span><span class="pill">Écran d’accueil</span></div><div class="r"><span>Mode sombre</span><b>Automatique</b></div><div class="r"><span>Connexion sécurisée</span><span class="pill">Activée</span></div></div></div>
-            <p class="demo-tag">Données de démonstration</p></div></div>
-        </div>
-      </div>
+    <div class="fn-d kd rv" data-demo="assistant"><div class="pv-box"><p>Démo interactive</p></div></div>
+    <div class="fn-b rv">
+      <h3>Comment ça marche</h3>
+      <ol class="fn-ex"><li><span>1</span>Touchez la bulle « Assistant », en bas de l’écran.</li><li><span>2</span>Posez votre question avec vos mots : « Qui travaille demain ? », « Quel prix pour ce week-end ? ».</li><li><span>3</span>Il lit votre planning, vos tâches, vos chiffres, et répond en quelques secondes.</li><li><span>4</span>Il rédige aussi vos consignes, messages et e-mails, prêts à copier. Il s’adapte à votre formule et au rôle de chacun.</li></ol>
     </div>
-  </section>
-    <p class="rv" style="margin-top:64px;text-align:center"><a class="tlink" href="tarifs.html#comparatif">Voir quelles fonctions sont incluses dans chaque formule <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a></p>
+    <div class="fn-cc rv">
+      <div class="fn-c"><small>Ce que ça change pour vous</small><p>Fini les recherches dans les menus et les tableaux : chaque matin, votre briefing est prêt en une phrase, et chaque décision s’appuie sur des chiffres.</p>
+        <div class="fn-cta"><a class="y" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo</a><a class="o" href="tarifs.html">Voir les tarifs</a></div></div>
+    </div>
   </div>
-</div>
+</section>
+<section class="fn" id="pointage" aria-labelledby="h-pointage">
+  <div class="wrap fn-g">
+    <div class="fn-a rv">
+      <div class="fn-n"><b>02</b>Planning, pointage &amp; heures sup · Essentiel · heures sup dès Pro</div>
+      <h2 id="h-pointage">Pointer ? <em>Un toucher.</em></h2>
+      <p class="pres">Le planning de toute l’équipe, les absences, les remplacements et le pointage réunis dans une seule application, sur le téléphone de chacun.</p>
+    </div>
+    <div class="fn-vid rv">
+      <div class="frame dk" data-player>
+        <video playsinline preload="none" poster="poster-pointage.webp" aria-label="Planning, pointage &amp; heures sup" data-vsrc="video-pointage-v.mp4" data-vposter="poster-pointage-v.webp">
+          <source src="video-pointage.mp4#t=0.1" type="video/mp4">
+          <p>Votre navigateur ne lit pas cette vidéo. <a href="video-pointage.mp4">Téléchargez-la</a>.</p>
+        </video>
+        <img class="pv" src="poster-pointage.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
+        <button class="play" type="button" aria-label="Lire la vidéo : Planning, pointage &amp; heures sup"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
+      </div>
+    </div>
+    <div class="fn-d kd rv" data-demo="pointage"><div class="pv-box"><p>Démo interactive</p></div></div>
+    <div class="fn-b rv">
+      <h3>Comment ça marche</h3>
+      <ol class="fn-ex"><li><span>1</span>Vous créez les créneaux : la durée est calculée et les chevauchements détectés.</li><li><span>2</span>Chaque employé consulte son planning et signale une absence en quelques secondes.</li><li><span>3</span>Il pointe son arrivée, sa pause et son départ d’un toucher.</li><li><span>4</span>Kodaro calcule les heures sup selon la convention HCR ou le Code du travail, et vous alerte au-delà de 35 h.</li></ol>
+    </div>
+    <div class="fn-cc rv">
+      <div class="fn-c"><small>Ce que ça change pour vous</small><p>Des plannings à jour sans WhatsApp, des heures prouvées et des majorations justes : moins d’erreurs de paie, zéro litige, et vous êtes serein en cas de contrôle.</p>
+        <div class="fn-cta"><a class="y" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo</a><a class="o" href="tarifs.html">Voir les tarifs</a></div></div>
+    </div>
+  </div>
+</section>
+<section class="fn" id="documents" aria-labelledby="h-documents">
+  <div class="wrap fn-g">
+    <div class="fn-a rv">
+      <div class="fn-n"><b>03</b>Documents RH &amp; paie · Essentiel · paie dès Pro</div>
+      <h2 id="h-documents">Une attestation ? <em>Deux touchers.</em></h2>
+      <p class="pres">Attestations, bulletins, primes, avances et notes de frais : toute la partie administrative de l’équipe, sans papier.</p>
+    </div>
+    <div class="fn-vid rv">
+      <div class="frame dk" data-player>
+        <video playsinline preload="none" poster="poster-documents.webp" aria-label="Documents RH &amp; paie" data-vsrc="video-documents-v.mp4" data-vposter="poster-documents-v.webp">
+          <source src="video-documents.mp4#t=0.1" type="video/mp4">
+          <p>Votre navigateur ne lit pas cette vidéo. <a href="video-documents.mp4">Téléchargez-la</a>.</p>
+        </video>
+        <img class="pv" src="poster-documents.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
+        <button class="play" type="button" aria-label="Lire la vidéo : Documents RH &amp; paie"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
+      </div>
+    </div>
+    <div class="fn-d kd rv" data-demo="documents"><div class="pv-box"><p>Démo interactive</p></div></div>
+    <div class="fn-b rv">
+      <h3>Comment ça marche</h3>
+      <ol class="fn-ex"><li><span>1</span>L’employé demande son attestation depuis son téléphone, en précisant pour qui.</li><li><span>2</span>Kodaro la prépare avec les informations connues : vous vérifiez et validez.</li><li><span>3</span>Le PDF arrive dans « Mes documents », avec les bulletins de paie que vous envoyez en un seul geste.</li><li><span>4</span>Primes, avances et notes de frais se demandent et se valident en un toucher, et le récap de paie part au comptable en PDF.</li></ol>
+    </div>
+    <div class="fn-cc rv">
+      <div class="fn-c"><small>Ce que ça change pour vous</small><p>Plus de paperasse au comptoir ni de soirées de fin de mois : la paie et les documents RH sont prêts, propres et rangés.</p>
+        <div class="fn-cta"><a class="y" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo</a><a class="o" href="tarifs.html">Voir les tarifs</a></div></div>
+    </div>
+  </div>
+</section>
+<section class="fn" id="infos" aria-labelledby="h-infos">
+  <div class="wrap fn-g">
+    <div class="fn-a rv">
+      <div class="fn-n"><b>04</b>Infos équipe &amp; tâches · Essentiel</div>
+      <h2 id="h-infos">Tout ce qu’il faut savoir, <em>dans la poche.</em></h2>
+      <p class="pres">Les consignes, procédures, numéros utiles, tâches et incidents de l’hôtel, toujours à jour sur le téléphone de chaque employé.</p>
+    </div>
+    <div class="fn-vid rv">
+      <div class="frame dk" data-player>
+        <video playsinline preload="none" poster="poster-infos.webp" aria-label="Infos équipe &amp; tâches" data-vsrc="video-infos-v.mp4" data-vposter="poster-infos-v.webp">
+          <source src="video-infos.mp4#t=0.1" type="video/mp4">
+          <p>Votre navigateur ne lit pas cette vidéo. <a href="video-infos.mp4">Téléchargez-la</a>.</p>
+        </video>
+        <img class="pv" src="poster-infos.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
+        <button class="play" type="button" aria-label="Lire la vidéo : Infos équipe &amp; tâches"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
+      </div>
+    </div>
+    <div class="fn-d kd rv" data-demo="infos"><div class="pv-box"><p>Démo interactive</p></div></div>
+    <div class="fn-b rv">
+      <h3>Comment ça marche</h3>
+      <ol class="fn-ex"><li><span>1</span>Vous publiez une info, vous l’épinglez si elle est importante : toute l’équipe la voit aussitôt.</li><li><span>2</span>Les procédures (arrivée tardive, alarme, ménage…) sont rangées par catégorie.</li><li><span>3</span>Vous donnez une tâche à un employé, il la marque « faite » avec un commentaire.</li><li><span>4</span>Un problème ? L’équipe signale l’incident avec le lieu exact, et vous suivez sa résolution.</li></ol>
+    </div>
+    <div class="fn-cc rv">
+      <div class="fn-c"><small>Ce que ça change pour vous</small><p>Un nouvel arrivant est autonome dès le premier jour, rien ne se perd, et vous arrêtez de répéter les mêmes consignes.</p>
+        <div class="fn-cta"><a class="y" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo</a><a class="o" href="tarifs.html">Voir les tarifs</a></div></div>
+    </div>
+  </div>
+</section>
+<section class="fn" id="marche" aria-labelledby="h-marche">
+  <div class="wrap fn-g">
+    <div class="fn-a rv">
+      <div class="fn-n"><b>05</b>Marché en direct · Complet</div>
+      <h2 id="h-marche">Vos concurrents, <em>nuit par nuit.</em></h2>
+      <p class="pres">Kodaro relève chaque jour les prix des hôtels concurrents autour de vous et vous montre votre position sur le marché.</p>
+    </div>
+    <div class="fn-vid rv">
+      <div class="frame dk" data-player>
+        <video playsinline preload="none" poster="poster-marche.webp" aria-label="Marché en direct" data-vsrc="video-marche-v.mp4" data-vposter="poster-marche-v.webp">
+          <source src="video-marche.mp4#t=0.1" type="video/mp4">
+          <p>Votre navigateur ne lit pas cette vidéo. <a href="video-marche.mp4">Téléchargez-la</a>.</p>
+        </video>
+        <img class="pv" src="poster-marche.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
+        <button class="play" type="button" aria-label="Lire la vidéo : Marché en direct"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
+      </div>
+    </div>
+    <div class="fn-d kd rv" data-demo="marche"><div class="pv-box"><p>Démo interactive</p></div></div>
+    <div class="fn-b rv">
+      <h3>Comment ça marche</h3>
+      <ol class="fn-ex"><li><span>1</span>Vous choisissez les hôtels concurrents à suivre.</li><li><span>2</span>Kodaro relève leurs prix nuit par nuit, en direct.</li><li><span>3</span>Vous voyez le prix médian, la fourchette du marché et l’écart avec votre prix.</li><li><span>4</span>L’IA vous dit sur quelles nuits monter ou baisser vos tarifs.</li></ol>
+    </div>
+    <div class="fn-cc rv">
+      <div class="fn-c"><small>Ce que ça change pour vous</small><p>Vous arrêtez de laisser de l’argent sur la table : quelques euros de plus par nuit, multipliés par vos chambres, font une vraie différence sur le mois.</p>
+        <div class="fn-cta"><a class="y" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo</a><a class="o" href="tarifs.html">Voir les tarifs</a></div></div>
+    </div>
+  </div>
+</section>
+<section class="fn" id="prixia" aria-labelledby="h-prixia">
+  <div class="wrap fn-g">
+    <div class="fn-a rv">
+      <div class="fn-n"><b>06</b>Kodaro IA · Complet</div>
+      <h2 id="h-prixia">Le bon prix, <em>chaque jour.</em></h2>
+      <p class="pres">Un conseiller de prix et de stratégie : un tarif conseillé pour chaque jour, les événements de la ville, et vos priorités du mois.</p>
+    </div>
+    <div class="fn-vid rv">
+      <div class="frame dk" data-player>
+        <video playsinline preload="none" poster="poster-prixia.webp" aria-label="Kodaro IA" data-vsrc="video-prixia-v.mp4" data-vposter="poster-prixia-v.webp">
+          <source src="video-prixia.mp4#t=0.1" type="video/mp4">
+          <p>Votre navigateur ne lit pas cette vidéo. <a href="video-prixia.mp4">Téléchargez-la</a>.</p>
+        </video>
+        <img class="pv" src="poster-prixia.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
+        <button class="play" type="button" aria-label="Lire la vidéo : Kodaro IA"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
+      </div>
+    </div>
+    <div class="fn-d kd rv" data-demo="prixia"><div class="pv-box"><p>Démo interactive</p></div></div>
+    <div class="fn-b rv">
+      <h3>Comment ça marche</h3>
+      <ol class="fn-ex"><li><span>1</span>Kodaro part de vos ventes et de votre prix moyen.</li><li><span>2</span>Il ajuste chaque jour selon les week-ends, les jours creux et les événements de la ville (salons, concerts…).</li><li><span>3</span>Vous obtenez un prix conseillé pour les 14 prochains jours, avec la raison.</li><li><span>4</span>Chaque mois, un rapport stratégique avec vos 3 priorités, exportable en PDF. L’IA analyse aussi vos litiges clients et prépare les e-mails.</li></ol>
+    </div>
+    <div class="fn-cc rv">
+      <div class="fn-c"><small>Ce que ça change pour vous</small><p>Des prix plus justes, au bon moment, sans passer vos soirées sur un tableur : plus de chiffre d’affaires pour le même nombre de chambres.</p>
+        <div class="fn-cta"><a class="y" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo</a><a class="o" href="tarifs.html">Voir les tarifs</a></div></div>
+    </div>
+  </div>
+</section>
+<section class="fn" id="comptes" aria-labelledby="h-comptes">
+  <div class="wrap fn-g">
+    <div class="fn-a rv">
+      <div class="fn-n"><b>07</b>Comptes rendus · Essentiel · plus de rapports dès Pro</div>
+      <h2 id="h-comptes">Votre mois, <em>en un PDF.</em></h2>
+      <p class="pres">Des comptes rendus clairs de votre activité, à la semaine ou au mois, prêts à imprimer ou à envoyer.</p>
+    </div>
+    <div class="fn-vid rv">
+      <div class="frame dk" data-player>
+        <video playsinline preload="none" poster="poster-comptes.webp" aria-label="Comptes rendus" data-vsrc="video-comptes-v.mp4" data-vposter="poster-comptes-v.webp">
+          <source src="video-comptes.mp4#t=0.1" type="video/mp4">
+          <p>Votre navigateur ne lit pas cette vidéo. <a href="video-comptes.mp4">Téléchargez-la</a>.</p>
+        </video>
+        <img class="pv" src="poster-comptes.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
+        <button class="play" type="button" aria-label="Lire la vidéo : Comptes rendus"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
+      </div>
+    </div>
+    <div class="fn-d kd rv" data-demo="comptes"><div class="pv-box"><p>Démo interactive</p></div></div>
+    <div class="fn-b rv">
+      <h3>Comment ça marche</h3>
+      <ol class="fn-ex"><li><span>1</span>Vous choisissez le type de rapport et la période.</li><li><span>2</span>Kodaro rassemble chiffre d’affaires, occupation, prix moyen, RevPAR et travail de l’équipe.</li><li><span>3</span>Il ajoute ses recommandations.</li><li><span>4</span>Un toucher et le PDF est prêt pour vos associés, votre banque ou votre comptable.</li></ol>
+    </div>
+    <div class="fn-cc rv">
+      <div class="fn-c"><small>Ce que ça change pour vous</small><p>Vous présentez vos résultats en deux minutes, avec un document professionnel, au lieu d’y passer une soirée.</p>
+        <div class="fn-cta"><a class="y" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo</a><a class="o" href="tarifs.html">Voir les tarifs</a></div></div>
+    </div>
+  </div>
+</section>
+<section class="fn" id="gains" aria-labelledby="h-gains">
+  <div class="wrap fn-g">
+    <div class="fn-a rv">
+      <div class="fn-n"><b>08</b>Ce que Kodaro rapporte · Toutes les formules</div>
+      <h2 id="h-gains">Kodaro <em>se rembourse tout seul.</em></h2>
+      <p class="pres">Kodaro calcule en direct le temps qu’il fait gagner à votre équipe, et sa valeur en euros.</p>
+    </div>
+    <div class="fn-vid rv">
+      <div class="frame dk" data-player>
+        <video playsinline preload="none" poster="poster-gains.webp" aria-label="Ce que Kodaro rapporte" data-vsrc="video-gains-v.mp4" data-vposter="poster-gains-v.webp">
+          <source src="video-gains.mp4#t=0.1" type="video/mp4">
+          <p>Votre navigateur ne lit pas cette vidéo. <a href="video-gains.mp4">Téléchargez-la</a>.</p>
+        </video>
+        <img class="pv" src="poster-gains.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
+        <button class="play" type="button" aria-label="Lire la vidéo : Ce que Kodaro rapporte"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
+      </div>
+    </div>
+    <div class="fn-d kd rv" data-demo="gains"><div class="pv-box"><p>Démo interactive</p></div></div>
+    <div class="fn-b rv">
+      <h3>Comment ça marche</h3>
+      <ol class="fn-ex"><li><span>1</span>Chaque planning, remplacement, récap de paie ou rapport fait avec Kodaro est compté.</li><li><span>2</span>Le temps gagné est valorisé en euros, poste par poste.</li><li><span>3</span>Vous le comparez au prix de votre abonnement, mois après mois.</li><li><span>4</span>Faites le calcul pour votre hôtel avec la démo ci-dessous.</li></ol>
+    </div>
+    <div class="fn-cc rv">
+      <div class="fn-c"><small>Ce que ça change pour vous</small><p>Vous voyez noir sur blanc que Kodaro rapporte plusieurs fois son prix : ce n’est pas une dépense, c’est un investissement rentable.</p>
+        <div class="fn-cta"><a class="y" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo</a><a class="o" href="tarifs.html">Voir les tarifs</a></div></div>
+    </div>
+  </div>
+</section>
+<section class="fn" id="appli" aria-labelledby="h-appli">
+  <div class="wrap fn-g">
+    <div class="fn-a rv">
+      <div class="fn-n"><b>09</b>L’application Kodaro · Toutes les formules</div>
+      <h2 id="h-appli">Une vraie appli. <em>Sans store.</em></h2>
+      <p class="pres">Kodaro s’installe sur l’écran d’accueil du téléphone, avec un espace pour la direction et un espace pour chaque employé.</p>
+    </div>
+    <div class="fn-vid rv">
+      <div class="frame dk" data-player>
+        <video playsinline preload="none" poster="poster-appli.webp" aria-label="L’application Kodaro" data-vsrc="video-appli-v.mp4" data-vposter="poster-appli-v.webp">
+          <source src="video-appli.mp4#t=0.1" type="video/mp4">
+          <p>Votre navigateur ne lit pas cette vidéo. <a href="video-appli.mp4">Téléchargez-la</a>.</p>
+        </video>
+        <img class="pv" src="poster-appli.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
+        <button class="play" type="button" aria-label="Lire la vidéo : L’application Kodaro"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Lancer la vidéo</span></button>
+      </div>
+    </div>
+    <div class="fn-d kd rv" data-demo="appli"><div class="pv-box"><p>Démo interactive</p></div></div>
+    <div class="fn-b rv">
+      <h3>Comment ça marche</h3>
+      <ol class="fn-ex"><li><span>1</span>iPhone : Partager, puis « Sur l’écran d’accueil ». Android : menu, puis « Installer ».</li><li><span>2</span>Le directeur pilote tout l’hôtel depuis son tableau de bord.</li><li><span>3</span>Chaque employé voit uniquement ce qui le concerne : planning, tâches, documents.</li><li><span>4</span>Une formation intégrée, adaptée à votre formule, rend toute l’équipe autonome. Les données de chaque hôtel sont séparées et protégées.</li></ol>
+    </div>
+    <div class="fn-cc rv">
+      <div class="fn-c"><small>Ce que ça change pour vous</small><p>Toute votre équipe a Kodaro dans la poche, sans rien télécharger, et l’adopte en quelques minutes grâce à la formation.</p>
+        <div class="fn-cta"><a class="y" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo</a><a class="o" href="tarifs.html">Voir les tarifs</a></div></div>
+    </div>
+  </div>
+</section>
 <section class="band cta" aria-labelledby="h-cta">
   <div class="wrap">
-    <div class="rv"><h2 id="h-cta">Et si vous consacriez moins de temps à gérer, et davantage à accueillir&nbsp;?</h2><p>Une démo de 30 minutes suffit pour voir Kodaro tourner avec votre équipe, vos postes et vos règles.</p></div>
+    <div class="rv"><h2 id="h-cta">Moins de temps à gérer, plus de temps pour vos clients.</h2><p>Essai gratuit de 14 jours. Offre fondateurs : 1 mois offert et votre prix bloqué à vie pour les 10 premiers hôtels.</p></div>
     <div class="acts rv">
       <a class="btn dark" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
-      <small>Sans engagement · Essai gratuit de 14 jours · 1 mois pour les 10 premiers hôtels</small>
+      <small>Sans engagement · 30 minutes · en visio ou sur place</small>
     </div>
   </div>
 </section>
@@ -596,6 +390,6 @@
 </footer>
 <nav class="tabbar" aria-label="Navigation rapide"><a href="index.html"><svg aria-hidden="true"><use href="#home"/></svg>Accueil</a><a href="fonctionnalites.html" aria-current="page"><svg aria-hidden="true"><use href="#grid"/></svg>Fonctions</a><a href="demo.html"><svg aria-hidden="true"><use href="#playc"/></svg>Démo</a><a href="tarifs.html"><svg aria-hidden="true"><use href="#euro"/></svg>Tarifs</a><a class="cta-tab" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo"><span class="b"><svg aria-hidden="true" style="width:18px;height:18px"><use href="#cal"/></svg></span><span class="l">Réserver</span></a></nav>
 <script src="site.js?v=7" defer></script>
-<script src="app-demos.js?v=1" defer></script>
+<script src="app-demos.js?v=2" defer></script>
 </body>
 </html>
