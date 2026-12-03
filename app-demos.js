@@ -233,6 +233,40 @@ D.appli = function(box){
   surChip(box, function(i, b){ voir(b.textContent); }); voir('Directeur');
 };
 
+/* 9-11 · Nouvelles fonctions : démo façon assistant */
+function demoChat(box, titre, Q){
+  box.innerHTML = '<div class="kd-h">' + titre + ' <i>Démo</i></div>' + chips(Q.map(function(q){ return q[0]; }), -1) + '<div class="kd-say" aria-live="polite"><div class="m b">Touchez une demande pour voir ce que fait Kodaro.</div></div><p class="kd-note">Démonstration. Dans l’app, Kodaro lit vos vraies données.</p>';
+  var say = $('.kd-say', box), occ = false;
+  surChip(box, function(i){
+    if (occ) return; occ = true;
+    say.innerHTML = '';
+    say.appendChild(h('<div class="m u"></div>')).textContent = Q[i][0];
+    var b = say.appendChild(h('<div class="m b">…</div>'));
+    setTimeout(function(){ ecrire(b, Q[i][1], function(){ occ = false; }); }, 450);
+  });
+}
+D.remplacement = function(box){
+  demoChat(box, 'Trouvez un remplaçant', [
+    ['Léa est malade aujourd’hui, trouve-lui un remplaçant', 'Je prépare 2 actions :\n• Absence de Léa · aujourd’hui 9 h – 17 h · malade\n• Remplaçante : Marie (même poste, 0 h cette semaine)\nAutres possibilités : Paul ou Arthur. Un toucher sur « Confirmer » et le planning est à jour.'],
+    ['Paul ne vient pas ce soir au bar', 'Paul est prévu au bar de 18 h à 23 h. Personne n’est libre sur ce créneau : je prépare une demande d’intérimaire chez votre agence favorite.\n[Appeler]  [Envoyer l’e-mail]  [SMS]'],
+    ['Trouve-moi un extra pour la réception demain 8 h – 16 h', 'Demande prête pour Brigad · réception · demain 8 h – 16 h. Le message est déjà rédigé, il ne reste qu’à l’envoyer.']
+  ]);
+};
+D.encaissements = function(box){
+  demoChat(box, 'Suivez les paiements', [
+    ['Qui n’a pas encore payé ?', '4 clients · 1 925 € à encaisser.\n• Société Aquitaine Conseil · 960 € · en retard de 8 jours\n• Julien Martin · 390 € (acompte versé)\n• Thomas Petit · 315 €\n• Claire Dupont · 260 €'],
+    ['Arrivée de Claire Dupont, chambre 207', 'Arrivée enregistrée et garantie : Visa •••• 4242, empreinte prise sur le terminal. Sans garantie, l’arrivée est refusée.'],
+    ['Relance la société Aquitaine Conseil', 'E-mail prêt : « Sauf erreur de notre part, il reste 960,00 € à régler pour votre séjour du 17 au 20 novembre… » Relance notée (2e relance).']
+  ]);
+};
+D.paierh = function(box){
+  demoChat(box, 'Préparez la paie', [
+    ['Combien d’heures sup ce mois-ci ?', '55,5 h sup en décembre : Marie 27 h, Arthur 25 h, Paul 3,5 h. Calcul selon la convention HCR (+10 %, +20 %, +50 %).'],
+    ['Valide l’avance de 150 € de Marie', 'Avance de 150 € validée pour Marie. Elle apparaît dans le récap de paie du mois.'],
+    ['Envoie le récap au comptable', 'Récap de paie de décembre prêt en PDF : heures, heures sup, absences, primes, avances et pourboires. Il ne reste qu’à l’envoyer.']
+  ]);
+};
+
 $$('[data-demo]').forEach(function(el){
   var f = D[el.dataset.demo]; if (!f) return;
   var box = el.querySelector('.pv-box') || el;
