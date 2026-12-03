@@ -309,8 +309,8 @@ var KODARO_AGENDA = 'https://cal.com/kodaro/demo';
 
   var R = {
     accueil: ['Bonjour 👋 Je suis l’assistant Kodaro.\nKodaro gère tout ce qui fait tourner votre hôtel en coulisses : planning, heures, tâches, paie, chiffre d’affaires et prix, avec une IA intégrée.\nQue voulez-vous savoir ?', ['fonctions','tarifs','essai','rapporte','demo','humain']],
-    fonctions: ['Kodaro réunit tout dans une seule application :\n• Planning, absences et remplacements express\n• Pointage et heures sup (HCR ou Code du travail)\n• Tâches, incidents et litiges clients\n• Documents RH, attestations et bulletins\n• Primes, avances, notes de frais et récap de paie\n• Chiffre d’affaires, objectifs, RevPAR\n• Prix des concurrents en direct et prix conseillés par l’IA\n• Un assistant IA qui répond et remplit l’application pour vous\n• Une formation intégrée', ['video','tarifs','demo']],
-    tarifs: ['Trois formules, par établissement et par mois, sans engagement :\n• Essentiel : 59 € (planning, tâches, incidents, assistant)\n• Pro : 99 € (+ heures sup, paie, remplacements, litiges)\n• Complet : 179 € (+ chiffre d’affaires, marché en direct, prix conseillés IA)\nTVA non applicable.', ['essai','rapporte','demo']],
+    fonctions: ['Kodaro réunit 13 fonctions dans une seule application :\n• L’assistant IA qui répond et remplit l’appli pour vous\n• Planning, absences et pointage\n• Remplacement express, et intérim en formule Complet\n• Tâches, consignes et incidents\n• Documents RH, attestations et bulletins\n• Heures sup et paie, primes, avances et notes de frais\n• Litiges clients\n• Réservations au comptoir et encaissements, arrivée garantie par carte\n• Groupes de touristes et tarifs de groupe\n• Accueil du jour : météo, actualités, mot du jour\n• Comptes rendus en PDF\n• Chiffre d’affaires, marché en direct et prix conseillés par l’IA\n• Une vraie appli sur le téléphone de chacun, avec formation intégrée', ['video','tarifs','demo']],
+    tarifs: ['Trois formules, par établissement et par mois, sans engagement :\n• Essentiel : 59 € (assistant, planning, tâches, incidents, documents RH, encaissements, accueil du jour, comptes rendus)\n• Pro : 99 € (+ remplacement express, heures sup, paie, litiges, groupes et tarifs de groupe)\n• Complet : 179 € (+ chiffre d’affaires, marché en direct, prix conseillés par l’IA, intérim, événements de la région)\nTVA non applicable.', ['essai','rapporte','demo']],
     essai: ['Vous pouvez essayer Kodaro gratuitement pendant 14 jours, sur toutes les formules.\n⭐ Offre fondateurs : les 10 premiers hôtels ont 1 mois offert et gardent leur prix à vie, en échange d’un avis. Il reste encore des places.', ['demo','lead','humain']],
     rapporte: ['D’après notre calculateur, un hôtel de 30 chambres avec 12 employés récupère environ 24 heures par mois : plannings, remplacements, paie, rapports.\nÀ 28 € de l’heure, c’est environ 670 € de valeur par mois, près de 7 fois le prix de la formule Pro. Faites votre propre calcul en un instant :', ['calcul','demo','tarifs']],
     demo: ['Une démo de 30 minutes suffit pour voir Kodaro avec votre équipe, vos postes et vos règles. Choisissez votre créneau, c’est immédiat :', ['agenda','lead']],
@@ -318,6 +318,8 @@ var KODARO_AGENDA = 'https://cal.com/kodaro/demo';
     installation: ['Rien à installer : Kodaro s’ouvre dans le navigateur et s’ajoute à l’écran d’accueil du téléphone comme une vraie application, sur iPhone et Android. Votre équipe est formée directement dans l’application, avec un parcours guidé.', ['demo','essai']],
     pms: ['Kodaro fonctionne seul, sans rien changer à vos outils actuels. Pour un lien avec votre logiciel de réservation (PMS), le mieux est d’en parler pendant la démo : on regarde votre cas précis.', ['agenda','humain']],
     ia: ['Dans l’application, l’assistant Kodaro (la bulle en bas à droite) fait deux choses :\n• Il répond à vos questions avec les vraies données de l’hôtel, et à toute autre demande (conseils, traduction, e-mails).\n• Il agit à votre place : « Mets Léa au bar samedi soir », « La clim de la 112 est en panne », « 4 200 hier dont 900 resto ». Il crée créneaux, tâches, incidents, absences, demandes de paie, saisies de CA… Il montre un récapitulatif, vous confirmez d’un toucher, et vous pouvez annuler.\nIl est inclus dans les 3 formules et respecte le rôle de chacun.', ['video','demo']],
+    groupes: ['Avec la formule Pro ou Complet, Kodaro gère vos groupes de touristes : vous créez votre grille de tarifs par saison et par agence, et le devis se calcule tout seul (gratuités, repas, taxe de séjour, acompte). Votre prix plancher est toujours respecté, et des alertes vous préviennent avant chaque arrivée.', ['video','tarifs','demo']],
+    caisse: ['Dès la formule Essentiel, Kodaro suit les paiements de vos clients : réservation au comptoir en quelques secondes, arrivée garantie par carte bancaire (seuls les 4 derniers chiffres sont gardés), impayés et retards visibles d’un coup d’œil, relance par e-mail ou SMS déjà rédigée.', ['tarifs','demo']],
     humain: ['Arthur, le fondateur, vous répond sous 24 h. Écrivez-lui depuis la page Démo et contact, ou laissez vos coordonnées ici et il vous rappelle.', ['contact','lead']],
     merci: ['Avec plaisir ! Autre chose ?', ['fonctions','tarifs','demo']],
     inconnu: ['Bonne question ! Je préfère qu’Arthur vous réponde précisément. Écrivez-lui depuis la page Démo et contact, ou laissez vos coordonnées :', ['contact','lead','fonctions']]
@@ -334,6 +336,8 @@ var KODARO_AGENDA = 'https://cal.com/kodaro/demo';
     ['demo', /(d[ée]mo|rendez|rdv|appel|pr[ée]sentation en direct|cr[ée]neau)/],
     ['securite', /(s[ée]curit|donn[ée]es|rgpd|confidential|h[ée]berg)/],
     ['installation', /(install|t[ée]l[ée]phone|iphone|android|mobile|appli|application|formation|former)/],
+    ['groupes', /(groupe|tour.?op|autocar|\bcar\b|rooming|agence de voyage)/],
+    ['caisse', /(encaiss|impay|paiement client|caisse|empreinte|carte bancaire|relance)/],
     ['pms', /(pms|mews|booking|r[ée]servation|channel|logiciel actuel|int[ée]gr|connect)/],
     ['ia', /(\bia\b|intelligence|assistant|chat|bot)/],
     ['humain', /(humain|arthur|contact|parler|whats|t[ée]l[ée]phon|appeler)/],
@@ -409,5 +413,6 @@ var KODARO_AGENDA = 'https://cal.com/kodaro/demo';
     panneau.style.display = 'none'; bulle.style.display = '';
   }
   bulle.addEventListener('click', ouvrir);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-assistant]'), function(el){ el.addEventListener('click', function(e){ e.preventDefault(); ouvrir(); }); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && panneau && panneau.style.display !== 'none') fermer(); });
 })();
