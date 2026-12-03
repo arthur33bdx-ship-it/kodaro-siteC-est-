@@ -259,6 +259,20 @@ D.encaissements = function(box){
     ['Relance la société Aquitaine Conseil', 'E-mail prêt : « Sauf erreur de notre part, il reste 960,00 € à régler pour votre séjour du 17 au 20 novembre… » Relance notée (2e relance).']
   ]);
 };
+D.groupes = function(box){
+  demoChat(box, 'Faites un devis de groupe', [
+    ['Devis pour l’Amicale des Cheminots : 36 personnes du 18 au 20 décembre, 17 doubles et 2 singles, petit-déjeuner', 'Tarif « Groupes fêtes de fin d’année » :\n• Hébergement : 3 187,80 € (double 85,50 €, remise 10 %)\n• 1 gratuité pour 34 payants : −85,50 €\n• Petit-déjeuner : 612,00 €\nTotal TTC : 3 879,90 € · acompte de 30 % : 1 163,97 €. Je l’enregistre en option ?'],
+    ['Ils veulent 15 % de remise', 'Impossible : la chambre double passerait à 80,75 €, sous votre prix plancher de 82,00 €. Je peux aller jusqu’à 13 % au maximum.'],
+    ['Quels groupes arrivent cette semaine ?', 'Chorale des Pays de Loire · demain vers 17 h 30 · 30 personnes · demi-pension.\n⚠️ 2 végétariens, place pour le car. Rooming list reçue, reste 3 325,70 € à encaisser.']
+  ]);
+};
+D.accueil = function(box){
+  demoChat(box, 'Commencez la journée', [
+    ['Bonjour !', 'Bonjour Marie ☀️ À Bordeaux : 9°, éclaircies, 20 % de pluie.\nÀ la une : vacances de Noël, les réservations de dernière minute en hausse.\nLe mot du jour : chaque sourire à l’accueil donne le ton du séjour, c’est vous qui ouvrez le bal !'],
+    ['Quoi de prévu pour moi aujourd’hui ?', 'Réception de 7 h à 15 h, et 2 tâches dues aujourd’hui. Bonne journée !'],
+    ['Et pour Paul ?', 'Paul a son propre accueil : bar de 17 h à minuit, avec un mot du jour écrit pour lui. Chacun reçoit un message différent.']
+  ]);
+};
 D.paierh = function(box){
   demoChat(box, 'Préparez la paie', [
     ['Combien d’heures sup ce mois-ci ?', '55,5 h sup en décembre : Marie 27 h, Arthur 25 h, Paul 3,5 h. Calcul selon la convention HCR (+10 %, +20 %, +50 %).'],
