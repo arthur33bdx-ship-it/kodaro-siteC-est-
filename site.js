@@ -261,28 +261,6 @@ var KODARO_AGENDA = 'https://cal.com/kodaro/demo';
 })();
 
 /* =====================================================================
-   BOUTON WHATSAPP (en bas à droite de toutes les pages)
-   ===================================================================== */
-var KODARO_WHATSAPP = '33666150363';
-var KODARO_WHATSAPP_MSG = 'Bonjour, l’offre fondateurs m’intéresse. Reste-t-il des places pour mon établissement ?';
-(function(){
-  var EN = (document.documentElement.lang || '').slice(0,2) === 'en';
-  var msg = EN ? 'Hello, I’m interested in the founders’ offer. Are there still spots available for my property?' : KODARO_WHATSAPP_MSG;
-  var css = document.createElement('style');
-  css.textContent =
-    '.wa{position:fixed;right:18px;bottom:22px;z-index:44;display:flex;align-items:center;gap:10px;height:56px;padding:0 18px 0 14px;border-radius:999px;background:#25d366;color:#fff;text-decoration:none;font:800 15px/1 var(--font,system-ui);box-shadow:0 14px 34px -10px rgba(37,211,102,.6);transition:transform .25s}' +
-    '.wa:hover{transform:translateY(-3px)}.wa svg{width:28px;height:28px;flex:none}' +
-    '@media(max-width:700px){.wa{bottom:calc(86px + env(safe-area-inset-bottom));right:14px;width:54px;height:54px;padding:0;justify-content:center}.wa span{display:none}}';
-  document.head.appendChild(css);
-  var a = document.createElement('a');
-  a.className = 'wa'; a.target = '_blank'; a.rel = 'noopener';
-  a.href = 'https://wa.me/' + KODARO_WHATSAPP + '?text=' + encodeURIComponent(msg);
-  a.setAttribute('aria-label', EN ? 'Chat on WhatsApp' : 'Nous écrire sur WhatsApp');
-  a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span>';
-  document.body.appendChild(a);
-})();
-
-/* =====================================================================
    STATISTIQUES DE VISITE (GoatCounter, sans cookies)
    ===================================================================== */
 (function(){
@@ -294,15 +272,14 @@ var KODARO_WHATSAPP_MSG = 'Bonjour, l’offre fondateurs m’intéresse. Reste-t
 })();
 
 /* =====================================================================
-   ASSISTANT KODARO (bulle au-dessus de WhatsApp, sur toutes les pages)
+   ASSISTANT KODARO (bulle en bas à droite, sur toutes les pages)
    ===================================================================== */
 (function(){
   if ((document.documentElement.lang || 'fr').slice(0,2) === 'en') return;
   var AGENDA = (typeof KODARO_AGENDA !== 'undefined') ? KODARO_AGENDA : 'https://cal.com/kodaro/demo';
-  var WA = 'https://wa.me/' + ((typeof KODARO_WHATSAPP !== 'undefined') ? KODARO_WHATSAPP : '33666150363');
   var css = document.createElement('style');
   css.textContent =
-    '.kb-b{position:fixed;right:18px;bottom:92px;z-index:45;display:flex;align-items:center;gap:10px;height:56px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#f3e600;color:#10121a;font:800 15px/1 var(--font,system-ui);cursor:pointer;box-shadow:0 14px 34px -10px rgba(243,230,0,.75);transition:transform .25s}' +
+    '.kb-b{position:fixed;right:18px;bottom:22px;z-index:45;display:flex;align-items:center;gap:10px;height:56px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#f3e600;color:#10121a;font:800 15px/1 var(--font,system-ui);cursor:pointer;box-shadow:0 14px 34px -10px rgba(243,230,0,.75);transition:transform .25s}' +
     '.kb-b:hover{transform:translateY(-3px)}.kb-b svg{width:28px;height:28px;flex:none}' +
     '.kb-b i{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:#25d366;border:2px solid #fff}' +
     '.kb-p{position:fixed;right:18px;bottom:22px;z-index:60;width:390px;height:min(620px,calc(100vh - 44px));display:flex;flex-direction:column;background:#f8f6f0;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(16,18,26,.55);font-family:var(--font,system-ui);color:#10121a;animation:kbIn .3s cubic-bezier(.2,.7,.2,1)}' +
@@ -326,7 +303,7 @@ var KODARO_WHATSAPP_MSG = 'Bonjour, l’offre fondateurs m’intéresse. Reste-t
     '.kb-l button{height:46px;border-radius:999px;border:0;background:#10121a;color:#fff;font:800 15px var(--font,system-ui);cursor:pointer}' +
     '.kb-d{display:inline-flex;gap:4px}.kb-d span{width:7px;height:7px;border-radius:50%;background:#7a7f8e;animation:kbDot 1s infinite}.kb-d span:nth-child(2){animation-delay:.15s}.kb-d span:nth-child(3){animation-delay:.3s}' +
     '@keyframes kbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes kbDot{0%,100%{opacity:.3}50%{opacity:1}}' +
-    '@media(max-width:700px){.kb-b{bottom:calc(150px + env(safe-area-inset-bottom));right:14px;width:54px;height:54px;padding:0;justify-content:center}.kb-b span{display:none}' +
+    '@media(max-width:700px){.kb-b{bottom:calc(86px + env(safe-area-inset-bottom));right:14px;width:54px;height:54px;padding:0;justify-content:center}.kb-b span{display:none}' +
     '.kb-p{inset:0;width:auto;height:auto;border-radius:0;padding-top:env(safe-area-inset-top)}.kb-t{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}';
   document.head.appendChild(css);
 
@@ -341,14 +318,14 @@ var KODARO_WHATSAPP_MSG = 'Bonjour, l’offre fondateurs m’intéresse. Reste-t
     installation: ['Rien à installer : Kodaro s’ouvre dans le navigateur et s’ajoute à l’écran d’accueil du téléphone comme une vraie application, sur iPhone et Android. Votre équipe est formée directement dans l’application, avec un parcours guidé.', ['demo','essai']],
     pms: ['Kodaro fonctionne seul, sans rien changer à vos outils actuels. Pour un lien avec votre logiciel de réservation (PMS), le mieux est d’en parler pendant la démo : on regarde votre cas précis.', ['agenda','humain']],
     ia: ['Dans l’application, l’assistant Kodaro (la bulle en bas à droite) fait deux choses :\n• Il répond à vos questions avec les vraies données de l’hôtel, et à toute autre demande (conseils, traduction, e-mails).\n• Il agit à votre place : « Mets Léa au bar samedi soir », « La clim de la 112 est en panne », « 4 200 hier dont 900 resto ». Il crée créneaux, tâches, incidents, absences, demandes de paie, saisies de CA… Il montre un récapitulatif, vous confirmez d’un toucher, et vous pouvez annuler.\nIl est inclus dans les 3 formules et respecte le rôle de chacun.', ['video','demo']],
-    humain: ['Arthur, le fondateur, vous répond directement sur WhatsApp. Vous pouvez aussi me laisser vos coordonnées et il vous rappelle.', ['wa','lead']],
+    humain: ['Arthur, le fondateur, vous répond sous 24 h. Écrivez-lui depuis la page Démo et contact, ou laissez vos coordonnées ici et il vous rappelle.', ['contact','lead']],
     merci: ['Avec plaisir ! Autre chose ?', ['fonctions','tarifs','demo']],
-    inconnu: ['Bonne question ! Je préfère qu’Arthur vous réponde précisément. Écrivez-lui sur WhatsApp ou laissez vos coordonnées :', ['wa','lead','fonctions']]
+    inconnu: ['Bonne question ! Je préfère qu’Arthur vous réponde précisément. Écrivez-lui depuis la page Démo et contact, ou laissez vos coordonnées :', ['contact','lead','fonctions']]
   };
   var Q = {
     fonctions: 'Que fait Kodaro ?', tarifs: 'Les tarifs', essai: 'Essai gratuit et offre fondateurs', rapporte: 'Combien ça rapporte ?',
     demo: 'Réserver ma démo', humain: 'Parler à un humain', video: '▶ Voir la présentation', calcul: 'Faire mon calcul',
-    agenda: '📅 Choisir mon créneau', lead: 'Être rappelé', wa: 'WhatsApp'
+    agenda: '📅 Choisir mon créneau', lead: 'Être rappelé', contact: 'Écrire à Arthur'
   };
   var MOTS = [
     ['tarifs', /(prix|tarif|co[uû]t|combien co|abonnement|formule|essentiel|complet|€|euro)/],
@@ -377,7 +354,7 @@ var KODARO_WHATSAPP_MSG = 'Bonjour, l’offre fondateurs m’intéresse. Reste-t
     cles.forEach(function(k){
       var b;
       if (k === 'agenda') { b = el('a', 'y', Q[k]); b.href = AGENDA; b.target = '_blank'; b.rel = 'noopener'; }
-      else if (k === 'wa') { b = el('a', 'g', Q[k]); b.href = WA + '?text=' + encodeURIComponent('Bonjour Arthur, je viens du site Kodaro et j’ai une question.'); b.target = '_blank'; b.rel = 'noopener'; }
+      else if (k === 'contact') { b = el('a', 'g', Q[k]); b.href = 'contact.html'; }
       else if (k === 'video') { b = el('a', '', Q[k]); b.href = 'index.html#video'; }
       else if (k === 'calcul') { b = el('a', '', Q[k]); b.href = 'index.html#calcul'; }
       else { b = el('button', k === 'demo' ? 'y' : '', Q[k]); b.type = 'button'; b.addEventListener('click', function(){ dire(Q[k]); repondre(k); }); }
@@ -404,7 +381,7 @@ var KODARO_WHATSAPP_MSG = 'Bonjour, l’offre fondateurs m’intéresse. Reste-t
         body: JSON.stringify({ _subject: 'Nouveau contact via l’assistant du site', Nom: d.get('nom'), Etablissement: d.get('hotel'), Contact: d.get('contact'), Page: location.pathname, _template: 'table' })
       }).then(function(r){ if (!r.ok) throw 0;
         f.remove(); var ok = el('div', 'kb-m b'); ok.textContent = 'Merci ' + d.get('nom') + ' ! C’est envoyé. Arthur vous recontacte très vite. Vous pouvez aussi réserver votre démo tout de suite :'; fil.appendChild(ok); boutons(['agenda']);
-      }).catch(function(){ btn.disabled = false; btn.textContent = 'Réessayer'; var er = el('div', 'kb-m b'); er.textContent = 'L’envoi n’a pas marché. Écrivez-nous plutôt sur WhatsApp :'; fil.appendChild(er); boutons(['wa']); });
+      }).catch(function(){ btn.disabled = false; btn.textContent = 'Réessayer'; var er = el('div', 'kb-m b'); er.textContent = 'L’envoi n’a pas marché. Écrivez-nous plutôt depuis la page Démo et contact :'; fil.appendChild(er); boutons(['contact']); });
     });
     fil.appendChild(f); bas(); f.querySelector('input').focus();
   }
@@ -426,12 +403,10 @@ var KODARO_WHATSAPP_MSG = 'Bonjour, l’offre fondateurs m’intéresse. Reste-t
       });
     }
     panneau.style.display = ''; bulle.style.display = 'none';
-    var wa = document.querySelector('.wa'); if (wa) wa.style.display = 'none';
     if (!debut) { debut = true; repondre('accueil'); }
   }
   function fermer(){
     panneau.style.display = 'none'; bulle.style.display = '';
-    var wa = document.querySelector('.wa'); if (wa) wa.style.display = '';
   }
   bulle.addEventListener('click', ouvrir);
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && panneau && panneau.style.display !== 'none') fermer(); });
