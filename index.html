@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kodaro – La gestion d'équipe des hôtels, assistée par IA</title>
-<meta name="description" content="Kodaro gère l&#x27;équipe de votre hôtel dans une simple conversation : plannings, absences, remplacements, tâches, incidents, pourboires, paie et veille tarifaire. Réservé aux professionnels. Essai gratuit de 14 jours.">
+<meta name="description" content="Kodaro, l&#x27;appli de gestion d&#x27;équipe des hôtels avec un assistant IA qui répond et agit : planning, absences, remplacements, tâches, paie et prix conseillés. Essai gratuit de 14 jours.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://kodaro.app/">
 <meta name="theme-color" content="#0a0c14">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://kodaro.app/">
 <meta property="og:title" content="Kodaro – La gestion d&#x27;équipe des hôtels, assistée par IA">
-<meta property="og:description" content="Kodaro gère l&#x27;équipe de votre hôtel dans une simple conversation : plannings, absences, remplacements, tâches, incidents, pourboires, paie et veille tarifaire. Réservé aux professionnels. Essai gratuit de 14 jours.">
+<meta property="og:description" content="Kodaro, l&#x27;appli de gestion d&#x27;équipe des hôtels avec un assistant IA qui répond et agit : planning, absences, remplacements, tâches, paie et prix conseillés. Essai gratuit de 14 jours.">
 <meta property="og:image" content="https://kodaro.app/og-kodaro.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,8 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=7">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kodaro.app/#org", "name": "Kodaro", "url": "https://kodaro.app/", "email": "contact@kodaro.app", "logo": "https://kodaro.app/favicon.svg", "address": {"@type": "PostalAddress", "addressLocality": "Bordeaux", "addressCountry": "FR"}}, {"@type": "WebSite", "name": "Kodaro", "url": "https://kodaro.app/", "inLanguage": "fr-FR", "publisher": {"@id": "https://kodaro.app/#org"}}, {"@type": "SoftwareApplication", "name": "Kodaro", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://kodaro.app/", "description": "Plateforme de gestion hôtelière assistée par IA : assistant équipe pour les employés et espace manager pour la direction.", "offers": [{"@type": "Offer", "name": "Essentiel", "price": "59", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Pro", "price": "99", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Complet", "price": "179", "priceCurrency": "EUR"}]}]}</script>
+<link rel="stylesheet" href="style.css?v=8">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kodaro.app/#org", "name": "Kodaro", "url": "https://kodaro.app/", "email": "contact@kodaro.app", "logo": "https://kodaro.app/favicon.svg", "address": {"@type": "PostalAddress", "addressLocality": "Bordeaux", "addressCountry": "FR"}}, {"@type": "WebSite", "name": "Kodaro", "url": "https://kodaro.app/", "inLanguage": "fr-FR", "publisher": {"@id": "https://kodaro.app/#org"}}, {"@type": "SoftwareApplication", "name": "Kodaro", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://kodaro.app/", "description": "Application de gestion d’équipe pour hôtels, avec un assistant IA qui répond et agit.", "offers": [{"@type": "Offer", "name": "Essentiel", "price": "59", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Pro", "price": "99", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Complet", "price": "179", "priceCurrency": "EUR"}]}]}</script>
 <link rel="preload" as="image" href="kodaro-hotel-lobby.webp" type="image/webp">
 </head>
 <body class="no-js">
@@ -45,6 +45,7 @@
 <symbol id="cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></g></symbol>
 <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+<symbol id="play2" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
 </svg>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top" id="top">
@@ -52,53 +53,79 @@
     <a class="logo" href="index.html" aria-label="Kodaro, retour à l'accueil"><span class="mark" aria-hidden="true"></span>Kodaro</a>
     <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <nav class="menu" id="menu" aria-label="Navigation principale">
-      <a href="fonctionnalites.html">Fonctionnalités</a><a href="demo.html">Démonstration</a><a href="services.html">Services</a><a href="tarifs.html">Tarifs</a><a href="entreprise.html">Entreprise</a><a href="faq.html">FAQ</a>
-      <a class="m-only" href="contact.html">Contact</a>
-      <a class="m-only" href="connexion.html">Espace client</a>
+      <a href="fonctionnalites.html">Fonctionnalités</a><a href="tarifs.html">Tarifs</a><a href="contact.html">Démo</a>
+      <a class="m-only" href="https://espace.kodaro.app">Espace client</a>
     </nav>
     <div class="acts-top">
-      <a class="login" href="connexion.html"><svg class="i" aria-hidden="true"><use href="#user"/></svg><span>Espace client</span></a>
-      <a class="btn main sm" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver une démo</a>
+      <a class="login" href="https://espace.kodaro.app"><svg class="i" aria-hidden="true"><use href="#user"/></svg><span>Espace client</span></a>
+      <a class="btn main sm" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo</a>
     </div>
   </div>
 </header>
 <main id="contenu">
+<style>
+.k-ok{display:flex;gap:8px;margin-top:10px}.k-ok i{font-style:normal;flex:1;text-align:center;padding:9px 10px;border-radius:12px;font-weight:800;font-size:13px;background:var(--lemon);color:var(--ink)}.k-ok i+i{background:transparent;color:var(--ink);border:1px solid rgba(16,18,26,.22)}
+.facts b span{font-size:inherit;color:var(--t1);font-weight:800}
+.k-undo{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:800;color:var(--lemon)}
+.vid-b .frame{max-width:1040px;margin:44px auto 0}
+.fx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+.fx-c{display:grid;gap:6px;align-content:start;padding:10px 10px 18px;border-radius:var(--r2);background:var(--s1);border:1px solid var(--ld);text-decoration:none;color:var(--t1);transition:transform .45s var(--ease),border-color .3s}
+.fx-c:hover{transform:translateY(-5px);border-color:var(--lemon)}
+.fx-p{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin-bottom:8px}
+.fx-p img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}.fx-c:hover .fx-p img{transform:scale(1.05)}
+.fx-p em{position:absolute;left:8px;top:8px;font-style:normal;font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:rgba(10,12,20,.78);color:var(--lemon);backdrop-filter:blur(6px)}
+.fx-c b{font-size:17px;padding:0 6px}.fx-c>span:last-child{font-size:14px;color:var(--t2);padding:0 6px;line-height:1.45}
+.fx-more{margin-top:28px;text-align:center}
+.proof-vid{max-width:760px;margin:40px auto 0}
+.trust3{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.trust3 li{display:grid;gap:6px;padding:22px 24px;border-radius:var(--r2);background:var(--white);border:1px solid var(--ll)}
+.trust3 b{font-size:18px}.trust3 span{color:var(--ink2);font-size:15px}
+@media(max-width:1000px){.fx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .fx{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:36px -20px 0;padding:0 20px 8px;scrollbar-width:none}
+ .fx::-webkit-scrollbar{display:none}
+ .fx-c{flex:0 0 74%;scroll-snap-align:start}
+ .trust3{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:1000px){.hero h1{font-size:clamp(44px,4.3vw,64px)}}
+@media(prefers-reduced-motion:reduce){.fx-c,.fx-p img{transition:none}}
+</style>
 
 <section class="hero" aria-labelledby="h-hero">
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="hero-bg" aria-hidden="true"><img src="kodaro-hotel-lobby.webp" alt="" width="818" height="456" fetchpriority="high" decoding="async"></div>
+  <div class="hero-bg" aria-hidden="true"><img src="kodaro-hotel-lobby.webp" alt="" width="1664" height="932" fetchpriority="high" decoding="async"></div>
   <div class="wrap">
     <div class="rv">
-      <span class="kicker"><i></i>Logiciel de gestion d'équipe pour hôtels</span>
-      <h1 id="h-hero">Votre hôtel tourne. <span class="hl">Même quand vous n'êtes pas là.</span></h1>
-      <p class="lead">Planning, absences, remplacements, tâches, incidents, pourboires et paie : Kodaro gère toute votre équipe dans une simple conversation, depuis le téléphone de chacun.</p>
+      <span class="kicker"><i></i>L’appli de gestion d’équipe des hôtels</span>
+      <h1 id="h-hero">Votre équipe s’occupe des clients. <span class="hl">Kodaro s’occupe du reste.</span></h1>
+      <p class="lead">Planning, absences, tâches, paie, prix : vous le dites à l’assistant, il le fait.</p>
       <div class="ctas">
-        <a class="btn main" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
-        <a class="btn ghost" href="fonctionnalites.html">Découvrir les fonctionnalités</a>
+        <a class="btn main" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+        <a class="btn ghost" href="#video"><svg class="i" aria-hidden="true"><use href="#playi"/></svg>Voir Kodaro en vidéo</a>
       </div>
-      <ul class="proof"><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Rien à installer</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Accès par code personnel</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Essai gratuit de 14 jours</li></ul>
+      <ul class="proof"><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Rien à installer</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>14 jours d’essai</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Sans engagement</li></ul>
     </div>
     <div class="rv">
       <div class="toast-zone" data-toasts aria-hidden="true">
         <div class="toast"><i>✓</i><span>Absence de Marie validée<small>Paul la remplace · réception 8 h – 16 h</small></span></div>
-        <div class="toast"><i>€</i><span>120,00 € de pourboires répartis<small>au prorata des heures, au centime près</small></span></div>
-        <div class="toast"><i>☀</i><span>Briefing prêt à 7 h 30<small>2 tâches en retard · 1 incident ouvert</small></span></div>
-        <div class="toast"><i>↗</i><span>Salon ce week-end<small>suggestion : +15 à 30 % sur vos prix</small></span></div>
+        <div class="toast"><i>!</i><span>Tâche urgente créée<small>Clim chambre 112 · confiée à Hugo</small></span></div>
+        <div class="toast"><i>€</i><span>Récap de paie prêt<small>PDF à envoyer au comptable</small></span></div>
+        <div class="toast"><i>↗</i><span>Salon ce week-end<small>prix conseillé : 129 € la nuit</small></span></div>
       </div>
-      <div class="console" role="region" aria-label="Démonstration interactive de Kodaro">
+      <div class="console" role="region" aria-label="Démonstration interactive de l’assistant Kodaro">
         <div class="cbar" aria-hidden="true"><div class="lights"><i></i><i></i><i></i></div><span class="url">Kodaro · Hôtel de démonstration</span><span class="live"><i></i>Démo</span></div>
         <div class="tabs" role="tablist" aria-label="Choisir un espace" data-cur="res">
           <span class="pill-bg" aria-hidden="true"></span>
-          <button role="tab" id="t-res" aria-selected="true" aria-controls="screen" tabindex="0"><svg class="i" aria-hidden="true"><use href="#team"/></svg>Employés</button>
-          <button role="tab" id="t-eq" aria-selected="false" aria-controls="screen" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#mgr"/></svg>Managers</button>
+          <button role="tab" id="t-res" aria-selected="true" aria-controls="screen" tabindex="0"><svg class="i" aria-hidden="true"><use href="#mgr"/></svg>Direction</button>
+          <button role="tab" id="t-eq" aria-selected="false" aria-controls="screen" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#team"/></svg>Employés</button>
         </div>
         <div class="prog" aria-hidden="true"><i id="prog"></i></div>
         <div class="screen" id="screen" role="tabpanel" aria-labelledby="t-res" data-a="res">
-          <div class="shead"><div class="av" aria-hidden="true">K</div><div><b id="sname">Assistant équipe</b><small><i></i><span id="ssub">Accès sécurisé · code personnel</span></small></div><span class="role" id="srole">Employés</span></div>
+          <div class="shead"><div class="av" aria-hidden="true">K</div><div><b id="sname">Assistant Kodaro</b><small><i></i><span id="ssub">Il répond. Et il agit.</span></small></div><span class="role" id="srole">Direction</span></div>
           <div class="chat" id="chat" aria-live="polite"></div>
-          <div class="compose" aria-hidden="true"><span>Écrire un message…</span><b><svg class="i" style="width:16px;height:16px"><use href="#send"/></svg></b></div>
+          <div class="compose" aria-hidden="true"><span>Écrire à l’assistant…</span><b><svg class="i" style="width:16px;height:16px"><use href="#send"/></svg></b></div>
         </div>
-        <p class="cnote">Exemple de conversation, avec des données de démonstration.</p>
+        <p class="cnote">Exemple de conversation, données de démonstration.</p>
       </div>
     </div>
   </div>
@@ -106,63 +133,26 @@
 
 <section class="facts" aria-label="Kodaro en bref">
   <div class="wrap"><ul>
-    <li class="rv"><b><span data-count="18">18</span> <em>fonctions</em></b><span>pensées pour le terrain hôtelier</span></li>
-    <li class="rv"><b><span data-count="2">2</span> <em>espaces</em></b><span>un pour l'équipe, un pour la direction</span></li>
-    <li class="rv"><b>0 <em>appli</em></b><span>à installer pour vos employés</span></li>
-    <li class="rv"><b><span data-count="14">14</span> <em>jours</em></b><span>d'essai gratuit, sans carte bancaire</span></li>
+    <li class="rv"><b><span data-count="9">9</span> <em>fonctions</em></b><span>dans une seule appli</span></li>
+    <li class="rv"><b><span data-count="1">1</span> <em>phrase</em></b><span>pour remplacer un absent</span></li>
+    <li class="rv"><b><span data-count="24">24</span> <em>h/24</em></b><span>sur le téléphone de chacun</span></li>
+    <li class="rv"><b><span data-count="14">14</span> <em>jours</em></b><span>d’essai, sans carte bancaire</span></li>
   </ul></div>
 </section>
 
-<section class="band lt" id="apports" aria-labelledby="h-gains">
+<section class="band vid-b" id="video" aria-labelledby="h-vid">
   <div class="wrap">
-    <div class="head rv">
-      <span class="kicker"><i></i>Ce que Kodaro apporte à votre hôtel</span>
-      <h2 id="h-gains">Moins de gestion. <span class="hl">Plus d'hospitalité.</span></h2>
-      <p class="lead">Kodaro prend en charge tout ce qui entoure l'accueil, pour que votre équipe se consacre à ce qui fait la réputation de votre hôtel : vos clients.</p>
+    <div class="head center rv">
+      <span class="kicker"><i></i>Présentation</span>
+      <h2 id="h-vid">Kodaro, <span class="hl">en une minute.</span></h2>
     </div>
-    <div class="gains">
-      <article class="gain rv" data-c="1">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
-        <h3>Des heures rendues à votre direction</h3>
-        <p>Plannings, relances, validations et calculs se règlent dans une conversation. Vos managers retournent là où ils comptent : auprès des clients.</p>
-        <p class="proof2"><b>7 h 30</b>briefing prêt chaque matin</p>
-        <a class="tlink" href="fonctionnalites.html#planning">En savoir plus →</a>
-      </article>
-      <article class="gain rv" data-c="1">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></div>
-        <h3>Un service toujours assuré</h3>
-        <p>Une absence se signale en une phrase et Kodaro propose aussitôt qui est libre. Fini les dix appels à 6 h du matin.</p>
-        <p class="proof2"><b>1 phrase</b>pour signaler une absence</p>
-        <a class="tlink" href="fonctionnalites.html#planning">En savoir plus →</a>
-      </article>
-      <article class="gain rv" data-c="3">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v1.5M12 16v1.5"/></svg></div>
-        <h3>Des fins de mois sans erreur</h3>
-        <p>Pourboires au centime, primes, avances et notes de frais validées : le récap de paie arrive prêt chez votre comptable.</p>
-        <p class="proof2"><b>0 calcul</b>à faire à la main</p>
-        <a class="tlink" href="fonctionnalites.html#paie">En savoir plus →</a>
-      </article>
-      <article class="gain rv" data-c="2">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/></svg></div>
-        <h3>Rien ne se perd entre deux services</h3>
-        <p>Tâches, pannes, réclamations et transmissions sont suivies jusqu'au bout, avec un responsable et un historique.</p>
-        <p class="proof2"><b>100 %</b>des actions inscrites au journal</p>
-        <a class="tlink" href="fonctionnalites.html#operations">En savoir plus →</a>
-      </article>
-      <article class="gain rv" data-c="2">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></div>
-        <h3>Une équipe plus sereine et autonome</h3>
-        <p>Chacun trouve seul son planning, ses heures et ses pourboires, 24 h/24. L'humeur de l'équipe est suivie, les réussites célébrées.</p>
-        <p class="proof2"><b>24 h/24</b>depuis le téléphone de chacun</p>
-        <a class="tlink" href="fonctionnalites.html#planning">En savoir plus →</a>
-      </article>
-      <article class="gain rv" data-c="4">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div>
-        <h3>Des prix mieux positionnés</h3>
-        <p>Vos tarifs comparés au quartier, les avis des concurrents résumés, les grands événements signalés à temps.</p>
-        <p class="proof2"><b>1 question</b>pour connaître les prix du quartier</p>
-        <a class="tlink" href="fonctionnalites.html#pilotage">En savoir plus →</a>
-      </article>
+    <div class="frame dk rv" data-player>
+      <video playsinline preload="none" poster="kodaro-demo-poster.webp" aria-label="Présentation complète de Kodaro">
+        <source src="kodaro-demo.mp4#t=0.1" type="video/mp4">
+        <p>Votre navigateur ne lit pas cette vidéo. <a href="kodaro-demo.mp4">Téléchargez-la</a>.</p>
+      </video>
+      <img class="pv" src="kodaro-demo-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <button class="play" type="button" aria-label="Lire la présentation de Kodaro"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Voir la présentation</span></button>
     </div>
   </div>
 </section>
@@ -171,84 +161,24 @@
   <div class="wrap ba-w" data-s="sans">
     <div class="head rv">
       <span class="kicker"><i></i>Avant / après</span>
-      <h2 id="h-ba">Votre quotidien, <span class="hl">avant et après Kodaro.</span></h2>
-      <p class="lead">Touchez l'interrupteur pour voir la différence sur six situations que tout hôtelier connaît.</p>
+      <h2 id="h-ba">Votre semaine, <span class="hl">avant et après Kodaro.</span></h2>
     </div>
     <div class="ba-top rv">
       <div class="sw" data-s="sans" role="group" aria-label="Comparer"><i aria-hidden="true"></i><button type="button" data-s="sans" aria-pressed="true">Sans Kodaro</button><button type="button" data-s="avec" aria-pressed="false">Avec Kodaro</button></div>
-      <p class="ba-score" data-score data-sans="<b>6 situations</b> qui vous coûtent du temps chaque semaine" data-avec="<b>6 situations</b> réglées en une conversation"><b>6 situations</b> qui vous coûtent du temps chaque semaine</p>
+      <p class="ba-score" data-score data-sans="<b>6 situations</b> qui vous coûtent du temps" data-avec="<b>6 situations</b> réglées en une phrase"><b>6 situations</b> qui vous coûtent du temps</p>
     </div>
-    <ul class="ba rv" aria-live="polite"><li><small>Une employée malade à 6 h</small><div class="txt"><span class="no"><b>✕</b>Dix appels pour trouver qui peut venir, et un service qui démarre en retard.</span><span class="yes"><b>✓</b>Kodaro propose qui est libre. Vous validez d'un mot, le planning est à jour.</span></div></li><li><small>Le planning de la semaine</small><div class="txt"><span class="no"><b>✕</b>Une photo du tableau envoyée sur WhatsApp, déjà fausse le lendemain.</span><span class="yes"><b>✓</b>Chacun consulte son planning avec son code, toujours à jour.</span></div></li><li><small>Une panne en chambre 112</small><div class="txt"><span class="no"><b>✕</b>Signalée à l'oral, oubliée au service suivant, et le client se plaint.</span><span class="yes"><b>✓</b>Enregistrée, confiée à un responsable, suivie jusqu'à la réparation.</span></div></li><li><small>Les pourboires du midi</small><div class="txt"><span class="no"><b>✕</b>La calculette, puis des discussions sur la répartition.</span><span class="yes"><b>✓</b>Répartis au prorata des heures, au centime, visibles par chacun.</span></div></li><li><small>La fin du mois</small><div class="txt"><span class="no"><b>✕</b>Des soirées de tableur avant d'envoyer quoi que ce soit au comptable.</span><span class="yes"><b>✓</b>Un récapitulatif par employé, prêt à transmettre.</span></div></li><li><small>Un salon en ville ce week-end</small><div class="txt"><span class="no"><b>✕</b>On l'apprend quand l'hôtel est déjà plein… au mauvais prix.</span><span class="yes"><b>✓</b>Signalé à temps, avec une suggestion d'ajustement de vos prix.</span></div></li></ul>
+    <ul class="ba rv" aria-live="polite"><li><small>Une employée malade à 6 h</small><div class="txt"><span class="no"><b>✕</b>Dix appels pour trouver qui peut venir.</span><span class="yes"><b>✓</b>Vous l’écrivez à l’assistant : il trouve qui est libre et met le planning à jour.</span></div></li><li><small>Le planning de la semaine</small><div class="txt"><span class="no"><b>✕</b>Une photo du tableau, déjà fausse le lendemain.</span><span class="yes"><b>✓</b>Chacun le voit sur son téléphone, toujours à jour.</span></div></li><li><small>Une panne en chambre 112</small><div class="txt"><span class="no"><b>✕</b>Signalée à l’oral, oubliée au service suivant.</span><span class="yes"><b>✓</b>Enregistrée, confiée, suivie jusqu’à la réparation.</span></div></li><li><small>Une attestation pour la banque</small><div class="txt"><span class="no"><b>✕</b>Un document Word à refaire à la main.</span><span class="yes"><b>✓</b>Demandée en deux touchers, PDF prêt à signer.</span></div></li><li><small>La fin du mois</small><div class="txt"><span class="no"><b>✕</b>Des soirées de tableur avant le comptable.</span><span class="yes"><b>✓</b>Un récap de paie en PDF, prêt à envoyer.</span></div></li><li><small>Un salon en ville ce week-end</small><div class="txt"><span class="no"><b>✕</b>On l’apprend quand l’hôtel est plein… au mauvais prix.</span><span class="yes"><b>✓</b>Kodaro IA vous conseille le bon prix, jour par jour.</span></div></li></ul>
   </div>
 </section>
 
-<section class="band lt2" aria-labelledby="h-aud">
+<section class="band" id="fonctions" aria-labelledby="h-fx" style="padding-top:0">
   <div class="wrap">
     <div class="head rv">
-      <span class="kicker"><i></i>Pour qui&nbsp;?</span>
-      <h2 id="h-aud">Pour les établissements qui ont <span class="hl">une équipe à faire tourner.</span></h2>
-      <p class="lead">Kodaro est un outil interne : il est utilisé par votre direction et votre personnel, jamais par vos clients. Chaque compte est ouvert pour un établissement immatriculé.</p>
+      <span class="kicker"><i></i>Fonctionnalités</span>
+      <h2 id="h-fx">Tout votre hôtel, <span class="hl">dans une seule appli.</span></h2>
     </div>
-    <ul class="aud"><li class="rv"><b>Hôtels indépendants</b><span>de 10 à 200 chambres</span></li><li class="rv"><b>Boutique-hôtels</b><span>petites équipes polyvalentes</span></li><li class="rv"><b>Résidences et appart-hôtels</b><span>équipes réparties</span></li><li class="rv"><b>Campings et villages vacances</b><span>saisonniers à gérer</span></li><li class="rv"><b>Hôtels-restaurants</b><span>salle, bar, cuisine, étages</span></li><li class="rv"><b>Groupes multi-établissements</b><span>pilotage centralisé</span></li></ul>
-  </div>
-</section>
-
-<section class="band" id="espaces" aria-labelledby="h-spaces">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="kicker"><i></i>Quatre espaces, une seule plateforme</span>
-      <h2 id="h-spaces">Tout ce qui fait tourner votre hôtel, <span class="hl">au même endroit.</span></h2>
-      <p class="lead">Chaque espace regroupe les fonctions d'un même métier. Touchez-en un pour voir ses fonctions en détail et sa vidéo de démonstration.</p>
-    </div>
-    <div class="spaces">
-      <a class="space rv" data-c="1" href="fonctionnalites.html#planning">
-        <div class="pic"><img src="poster-planning.webp" alt="Aperçu de l'espace Planning & équipe" width="1280" height="720" loading="lazy" decoding="async"><span class="num">Espace 01</span></div>
-        <div class="body">
-          <h3>Planning &amp; équipe</h3>
-          <p>Créneaux, absences, remplacements, heures et accès : toute l'organisation de l'équipe dans une simple conversation.</p>
-          <ul><li>Plannings</li><li>Absences</li><li>Remplacements</li><li>Heures</li><li>Accès</li></ul>
-          <span class="go">Découvrir cet espace <svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
-        </div>
-      </a>
-      <a class="space rv" data-c="2" href="fonctionnalites.html#operations">
-        <div class="pic"><img src="poster-operations.webp" alt="Aperçu de l'espace Tâches, incidents & litiges" width="1280" height="720" loading="lazy" decoding="async"><span class="num">Espace 02</span></div>
-        <div class="body">
-          <h3>Tâches, incidents &amp; litiges</h3>
-          <p>Consignes, pannes, réclamations et bilans de fin de service suivis jusqu'au bout, avec la bonne personne au bon moment.</p>
-          <ul><li>Tâches</li><li>Incidents</li><li>Litiges</li><li>Bilans</li></ul>
-          <span class="go">Découvrir cet espace <svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
-        </div>
-      </a>
-      <a class="space rv" data-c="3" href="fonctionnalites.html#paie">
-        <div class="pic"><img src="poster-paie.webp" alt="Aperçu de l'espace Pourboires, primes & paie" width="1280" height="720" loading="lazy" decoding="async"><span class="num">Espace 03</span></div>
-        <div class="body">
-          <h3>Pourboires, primes &amp; paie</h3>
-          <p>Pourboires répartis au centime, primes, avances et notes de frais validées, récapitulatif prêt pour votre comptable.</p>
-          <ul><li>Pourboires</li><li>Primes</li><li>Avances</li><li>Récap de paie</li></ul>
-          <span class="go">Découvrir cet espace <svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
-        </div>
-      </a>
-      <a class="space rv" data-c="4" href="fonctionnalites.html#pilotage">
-        <div class="pic"><img src="poster-pilotage.webp" alt="Aperçu de l'espace Pilotage & marché" width="1280" height="720" loading="lazy" decoding="async"><span class="num">Espace 04</span></div>
-        <div class="body">
-          <h3>Pilotage &amp; marché</h3>
-          <p>Chiffre d'affaires face à vos objectifs, briefing du matin, rapport du lundi, prix et avis des concurrents, événements de la ville : vous décidez avec les bons chiffres.</p>
-          <ul><li>CA &amp; objectifs</li><li>Briefing</li><li>Rapport hebdo</li><li>Prix concurrents</li><li>Avis</li><li>Événements</li></ul>
-          <span class="go">Découvrir cet espace <svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="band lt" aria-labelledby="h-trust">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="kicker"><i></i>Confiance</span>
-      <h2 id="h-trust">Des engagements clairs, <span class="hl">vérifiables noir sur blanc.</span></h2>
-      <p class="lead">Pas de promesse en l'air : chaque engagement ci-dessous figure dans nos documents contractuels.</p>
-    </div>
-    <div class="cards"><article class="cd rv" data-c="1"><div class="ico" aria-hidden="true"><svg style="width:24px;height:24px"><use href="#user"/></svg></div><h3>Une IA supervisée par vous</h3><p>Kodaro lit vos données avant de répondre et ne confirme jamais une action qui n'a pas été enregistrée. Les décisions importantes restent toujours à votre manager.</p><a class="tlink" href="entreprise.html#ia">Notre approche de l'IA <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a></article><article class="cd rv" data-c="3"><div class="ico" aria-hidden="true"><svg style="width:24px;height:24px"><use href="#mail"/></svg></div><h3>Des données protégées</h3><p>Pour les données de votre personnel, Kodaro agit comme sous-traitant au sens de l'article 28 du RGPD : traitement sur vos seules instructions, confidentialité et restitution en fin de contrat.</p><a class="tlink" href="confidentialite.html">Politique de confidentialité <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a></article><article class="cd rv" data-c="4"><div class="ico" aria-hidden="true"><svg style="width:24px;height:24px"><use href="#cal"/></svg></div><h3>Sans engagement</h3><p>Abonnement mensuel, résiliable à tout moment par e-mail. Vos tarifs ne peuvent évoluer qu'avec 30 jours de préavis.</p><a class="tlink" href="cgv.html">Conditions générales de vente <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a></article></div>
+    <div class="fx"><a class="fx-c rv" href="fonctionnalites.html#assistant"><span class="fx-p"><img src="poster-assistant.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><em>Toutes formules</em></span><b>L’assistant qui agit</b><span>Vous lui parlez, il remplit l’appli à votre place.</span></a><a class="fx-c rv" href="fonctionnalites.html#pointage"><span class="fx-p"><img src="poster-pointage.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><em>Essentiel</em></span><b>Planning &amp; pointage</b><span>Le planning de tous, sur le téléphone de chacun.</span></a><a class="fx-c rv" href="fonctionnalites.html#documents"><span class="fx-p"><img src="poster-documents.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><em>Essentiel</em></span><b>Documents RH &amp; paie</b><span>Une attestation ? Deux touchers.</span></a><a class="fx-c rv" href="fonctionnalites.html#infos"><span class="fx-p"><img src="poster-infos.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><em>Essentiel</em></span><b>Infos &amp; tâches</b><span>Consignes et tâches, toujours à jour.</span></a><a class="fx-c rv" href="fonctionnalites.html#comptes"><span class="fx-p"><img src="poster-comptes.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><em>Essentiel</em></span><b>Comptes rendus</b><span>Votre mois en un PDF.</span></a><a class="fx-c rv" href="fonctionnalites.html#marche"><span class="fx-p"><img src="poster-marche.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><em>Complet</em></span><b>Marché en direct</b><span>Les prix de vos concurrents, nuit par nuit.</span></a><a class="fx-c rv" href="fonctionnalites.html#prixia"><span class="fx-p"><img src="poster-prixia.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><em>Complet</em></span><b>Kodaro IA</b><span>Le bon prix, chaque jour.</span></a><a class="fx-c rv" href="fonctionnalites.html#appli"><span class="fx-p"><img src="poster-appli.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><em>Toutes formules</em></span><b>Une vraie appli</b><span>Sur l’écran d’accueil, sans store.</span></a></div>
+    <p class="fx-more rv"><a class="tlink" href="fonctionnalites.html">Voir chaque fonction en vidéo et en démo <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a></p>
   </div>
 </section>
 
@@ -282,19 +212,26 @@
 </style>
   <div class="wrap">
     <div class="head rv">
-      <span class="kicker"><i></i>Calculateur</span>
-      <h2 id="h-calc">Combien de temps <span class="hl">Kodaro vous rend-il&nbsp;?</span></h2>
-      <p class="lead">Réglez les curseurs selon votre établissement&nbsp;: l'estimation se met à jour instantanément.</p>
+      <span class="kicker"><i></i>Ce que Kodaro rapporte</span>
+      <h2 id="h-calc">Kodaro se rembourse <span class="hl">tout seul.</span></h2>
+      <p class="lead">Réglez trois curseurs : voyez ce que Kodaro vous rend chaque mois.</p>
+    </div>
+    <div class="frame dk rv proof-vid" data-player>
+      <video playsinline preload="none" poster="poster-gains.webp" aria-label="Vidéo : ce que Kodaro rapporte">
+        <source src="video-gains.mp4" type="video/mp4">
+      </video>
+      <img class="pv" src="poster-gains.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <button class="play" type="button" aria-label="Lire la vidéo : ce que Kodaro rapporte"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>15 s pour comprendre</span></button>
     </div>
     <div class="calc rv">
       <form class="calc-in" id="calc-form" onsubmit="return false" aria-label="Paramètres de votre établissement">
-        <label class="rg"><span class="lb">Heures passées chaque semaine sur les plannings, absences, tâches, pourboires et paie<output id="o-h" for="c-h">6 h</output></span>
+        <label class="rg"><span class="lb">Heures par semaine sur planning, absences, tâches et paie<output id="o-h" for="c-h">6 h</output></span>
           <input type="range" id="c-h" min="1" max="25" step="1" value="6"></label>
-        <label class="rg"><span class="lb">Personnes qui s'en occupent (direction, managers, chefs de service)<output id="o-p" for="c-p">1</output></span>
+        <label class="rg"><span class="lb">Personnes qui s'en occupent<output id="o-p" for="c-p">1</output></span>
           <input type="range" id="c-p" min="1" max="6" step="1" value="1"></label>
-        <label class="rg"><span class="lb">Coût horaire chargé de ces personnes<output id="o-c" for="c-c">25 €</output></span>
+        <label class="rg"><span class="lb">Coût horaire chargé<output id="o-c" for="c-c">25 €</output></span>
           <input type="range" id="c-c" min="15" max="60" step="1" value="25"></label>
-        <p class="hint2">Le coût chargé comprend le salaire brut et les charges patronales.</p>
+        
         <fieldset>
           <legend>Formule envisagée</legend>
           <div class="chips">
@@ -312,8 +249,8 @@
           <div class="row total"><span>Gain net estimé par mois</span><span id="r-n">226 €</span></div>
         </div>
         <span class="ratio" id="r-x">✓ Kodaro vous rapporte 3,3 fois son prix</span>
-        <a class="btn main" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Vérifier avec une démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
-        <p class="fine2">Estimation indicative, sans valeur contractuelle. Hypothèse retenue&nbsp;: Kodaro prend en charge la moitié du temps indiqué. Le gain réel dépend de votre organisation.</p>
+        <a class="btn main" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+        <p class="fine2">Estimation indicative : Kodaro prend en charge la moitié du temps indiqué.</p>
       </div>
     </div>
   </div>
@@ -352,27 +289,41 @@
   <div class="wrap">
     <div class="head center rv">
       <span class="kicker"><i></i>Tarifs</span>
-      <h2 id="h-price">Un prix clair, par établissement.</h2>
-      <span class="tag"><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Essai gratuit de 14 jours sur toutes les formules</span>
+      <h2 id="h-price">Un prix clair, par hôtel.</h2>
+      <span class="tag"><svg class="i" aria-hidden="true"><use href="#ck"/></svg>14 jours d’essai gratuit sur toutes les formules</span>
+    </div>
+    <div class="founders rv">
+      <div><b>Offre fondateurs · 10 places</b><p>Les 10 premiers hôtels ont <strong>1 mois offert</strong> et gardent leur prix à vie, contre un avis sur leur expérience.</p></div>
+      <a class="btn main" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo</a>
     </div>
     <div class="minip rv">
       <a href="tarifs.html"><small>Essentiel</small><b>59 €<span> / mois</span></b><p>Pour organiser votre équipe.</p></a>
       <a href="tarifs.html" class="hi"><small>Pro · Recommandé</small><b>99 €<span> / mois</span></b><p>Pour votre équipe et votre paie.</p></a>
       <a href="tarifs.html"><small>Complet</small><b>179 €<span> / mois</span></b><p>Pour piloter et vous positionner.</p></a>
     </div>
-    <div class="founders rv">
-      <div><b>Offre fondateurs · 10 places</b><p>Les 10 premiers établissements ont <strong>1 mois offert</strong> et gardent leur tarif à vie, en échange d'un avis sur leur expérience.</p></div>
-      <a class="btn main" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma place</a>
+  </div>
+</section>
+
+<section class="band lt" aria-labelledby="h-trust">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kicker"><i></i>Confiance</span>
+      <h2 id="h-trust">Vous gardez <span class="hl">la main.</span></h2>
     </div>
+    <ul class="trust3">
+      <li class="rv"><b>Rien sans votre accord</b><span>L’assistant montre chaque action avant de la faire. Vous confirmez, ou vous annulez.</span></li>
+      <li class="rv"><b>Données protégées</b><span>Chacun ne voit que ce que son rôle permet. <a href="confidentialite.html">RGPD</a></span></li>
+      <li class="rv"><b>Sans engagement</b><span>Abonnement mensuel, résiliable par simple e-mail. <a href="cgv.html">CGV</a></span></li>
+    </ul>
   </div>
 </section>
 
 <section class="band cta" aria-labelledby="h-cta">
   <div class="wrap">
-    <div class="rv"><h2 id="h-cta">Et si vous consacriez moins de temps à gérer, et davantage à accueillir&nbsp;?</h2><p>Une démo de 30 minutes suffit pour voir Kodaro tourner avec votre équipe, vos postes et vos règles.</p></div>
+    <div class="rv"><h2 id="h-cta">Moins de gestion. Plus d’hospitalité.</h2><p>30 minutes pour voir Kodaro tourner avec votre équipe.</p></div>
     <div class="acts rv">
-      <a class="btn dark" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo gratuite<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
-      <small>Sans engagement · Essai gratuit de 14 jours · 1 mois pour les 10 premiers hôtels</small>
+      <a class="btn dark" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+      <small>Sans engagement · 14 jours d’essai · 1 mois offert aux 10 premiers hôtels</small>
     </div>
   </div>
 </section>
@@ -381,18 +332,19 @@
 (function(){
 var $ = function(s){return document.querySelector(s)};
 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var R = function(a,b){return '<div class="row"><span>'+a+'</span><span>'+b+'</span></div>'};
 var SCRIPTS = {
-  res: {name:'Assistant équipe', sub:'Accès sécurisé · code personnel', role:'Employés', msgs:[
-    ['me','Mon code est •••••. Mon planning de la semaine&nbsp;?'],
-    ['bot','Bonjour Marie, voici tes créneaux&nbsp;:<div class="card"><div class="ch"><span>Planning</span><small>Données de démonstration</small></div><div class="rows"><div class="row"><span>Lun. 1er déc.</span><span>Réception · 8 h – 16 h</span></div><div class="row"><span>Mer. 3 déc.</span><span>Réception · 8 h – 16 h</span></div><div class="row"><span>Ven. 5 déc.</span><span>Bar · 14 h – 22 h</span></div></div></div>'],
-    ['me','Je serai absente mercredi, imprévu familial.'],
-    ['bot','<strong>Absence signalée.</strong><div class="card"><div class="rows"><div class="row"><span>Statut</span><span class="pill y">En attente du manager</span></div><div class="row"><span>Remplaçant proposé</span><span>Paul</span></div></div></div>Ton manager est prévenu.']
+  res: {name:'Assistant Kodaro', sub:'Il répond. Et il agit.', role:'Direction', msgs:[
+    ['me','Marie est malade demain. Trouve quelqu’un.'],
+    ['bot','Voici ce que je propose&nbsp;:<div class="card"><div class="ch"><span>À confirmer</span><small>Démo</small></div><div class="rows">'+R('Absence','Marie · mer. 8 h – 16 h')+R('Remplaçant','Paul · libre')+'</div><div class="k-ok"><i>Confirmer</i><i>Annuler</i></div></div>'],
+    ['me','Oui'],
+    ['bot','<strong>C’est fait.</strong> Planning à jour, Paul est prévenu.<div class="k-undo">↺ Annuler cette action</div>']
   ]},
-  eq: {name:'Espace manager', sub:'Accès sécurisé · code personnel', role:'Managers', msgs:[
-    ['me','Mon code est •••••. Le briefing du jour, s\'il te plaît.'],
-    ['bot','Bonjour Arthur, voici le point du jour&nbsp;:<div class="card"><div class="ch"><span>Briefing</span><small>Données de démonstration</small></div><div class="rows"><div class="row"><span>Absence</span><span>Marie · Paul remplace</span></div><div class="row"><span>Tâche en retard</span><span>Inventaire du bar</span></div><div class="row"><span>Incident</span><span class="pill y">Ascenseur 2e</span></div><div class="row"><span>Litige</span><span>Chambre 12</span></div></div></div>'],
-    ['me','Pourboires du service midi&nbsp;: 120&nbsp;€.'],
-    ['bot','Répartition au prorata des heures&nbsp;:<div class="card"><div class="rows"><div class="row"><span>Paul · 8 h</span><span>60,00 €</span></div><div class="row"><span>Léa · 5 h</span><span>37,50 €</span></div><div class="row"><span>Hugo · 3 h</span><span>22,50 €</span></div><div class="row total"><span>Total</span><span>120,00 €</span></div></div></div>Je l\'enregistre dès votre validation.']
+  eq: {name:'Assistant Kodaro', sub:'Il répond. Et il agit.', role:'Employés', msgs:[
+    ['me','Je commence à quelle heure demain&nbsp;?'],
+    ['bot','Demain, réception de <strong>8 h à 16 h</strong>.<div class="card"><div class="rows">'+R('Jeu. 4 déc.','Réception · 8 h – 16 h')+R('Sam. 6 déc.','Bar · 14 h – 22 h')+'</div></div>'],
+    ['me','Il me faut une attestation pour ma banque.'],
+    ['bot','<strong>Demande envoyée</strong> à la direction.<div class="card"><div class="rows">'+R('Document','Attestation employeur')+R('Statut','<span class="pill y">À valider</span>')+'</div></div>Le PDF arrive dans « Mes documents ».']
   ]}
 };
 var chat = $('#chat'), tabs = $('.tabs'), tres = $('#t-res'), teq = $('#t-eq'), screen = $('#screen'), prog = $('#prog');
@@ -460,16 +412,15 @@ play('res');
   <div class="wrap">
     <div class="brand">
       <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span>Kodaro</a>
-      <p>La plateforme de gestion interne des hôtels, assistée par l'intelligence artificielle. Conçue à Bordeaux, réservée aux professionnels.</p>
+      <p>L’appli de gestion d’équipe des hôtels, avec un assistant qui répond et agit. Conçue à Bordeaux, réservée aux professionnels.</p>
       <a class="mail" href="mailto:contact@kodaro.app">contact@kodaro.app</a>
     </div>
-    <nav class="col" aria-label="Produit"><b>Produit</b><a href="fonctionnalites.html">Fonctionnalités</a><a href="demo.html">Démonstration</a><a href="tarifs.html">Tarifs</a><a href="connexion.html">Espace client</a></nav>
-    <nav class="col" aria-label="Entreprise"><b>Entreprise</b><a href="entreprise.html">À propos</a><a href="services.html">Services</a><a href="faq.html">Questions fréquentes</a><a href="contact.html">Contact</a></nav>
+    <nav class="col" aria-label="Produit"><b>Produit</b><a href="fonctionnalites.html">Fonctionnalités</a><a href="tarifs.html">Tarifs</a><a href="contact.html">Démo et contact</a><a href="https://espace.kodaro.app">Espace client</a></nav>
     <nav class="col" aria-label="Informations légales"><b>Légal</b><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgv.html">CGV</a></nav>
-    <div class="sig"><b>L'intelligence qui simplifie la gestion. L'humain qui sublime l'hospitalité.</b><span>© <span data-year>2026</span> Kodaro</span></div>
+    <div class="sig"><b>L’intelligence qui simplifie la gestion. L’humain qui sublime l’hospitalité.</b><span>© <span data-year>2026</span> Kodaro</span></div>
   </div>
 </footer>
-<nav class="tabbar" aria-label="Navigation rapide"><a href="index.html" aria-current="page"><svg aria-hidden="true"><use href="#home"/></svg>Accueil</a><a href="fonctionnalites.html"><svg aria-hidden="true"><use href="#grid"/></svg>Fonctions</a><a href="demo.html"><svg aria-hidden="true"><use href="#playc"/></svg>Démo</a><a href="tarifs.html"><svg aria-hidden="true"><use href="#euro"/></svg>Tarifs</a><a class="cta-tab" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo"><span class="b"><svg aria-hidden="true" style="width:18px;height:18px"><use href="#cal"/></svg></span><span class="l">Réserver</span></a></nav>
-<script src="site.js?v=7" defer></script>
+<nav class="tabbar" aria-label="Navigation rapide"><a href="index.html" aria-current="page"><svg aria-hidden="true"><use href="#home"/></svg>Accueil</a><a href="fonctionnalites.html"><svg aria-hidden="true"><use href="#grid"/></svg>Fonctions</a><a href="tarifs.html"><svg aria-hidden="true"><use href="#euro"/></svg>Tarifs</a><a href="contact.html"><svg aria-hidden="true"><use href="#mail"/></svg>Contact</a><a class="cta-tab" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo"><span class="b"><svg aria-hidden="true" style="width:18px;height:18px"><use href="#cal"/></svg></span><span class="l">Réserver</span></a></nav>
+<script src="site.js?v=8" defer></script>
 </body>
 </html>

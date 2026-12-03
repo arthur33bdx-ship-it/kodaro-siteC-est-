@@ -347,7 +347,7 @@ var KODARO_WHATSAPP_MSG = 'Bonjour, l’offre fondateurs m’intéresse. Reste-t
   };
   var Q = {
     fonctions: 'Que fait Kodaro ?', tarifs: 'Les tarifs', essai: 'Essai gratuit et offre fondateurs', rapporte: 'Combien ça rapporte ?',
-    demo: 'Réserver une démo', humain: 'Parler à un humain', video: '▶ Voir la présentation', calcul: 'Faire mon calcul',
+    demo: 'Réserver ma démo', humain: 'Parler à un humain', video: '▶ Voir la présentation', calcul: 'Faire mon calcul',
     agenda: '📅 Choisir mon créneau', lead: 'Être rappelé', wa: 'WhatsApp'
   };
   var MOTS = [
@@ -378,8 +378,8 @@ var KODARO_WHATSAPP_MSG = 'Bonjour, l’offre fondateurs m’intéresse. Reste-t
       var b;
       if (k === 'agenda') { b = el('a', 'y', Q[k]); b.href = AGENDA; b.target = '_blank'; b.rel = 'noopener'; }
       else if (k === 'wa') { b = el('a', 'g', Q[k]); b.href = WA + '?text=' + encodeURIComponent('Bonjour Arthur, je viens du site Kodaro et j’ai une question.'); b.target = '_blank'; b.rel = 'noopener'; }
-      else if (k === 'video') { b = el('a', '', Q[k]); b.href = 'videos.html'; }
-      else if (k === 'calcul') { b = el('a', '', Q[k]); b.href = 'fonctionnalites.html#application'; }
+      else if (k === 'video') { b = el('a', '', Q[k]); b.href = 'index.html#video'; }
+      else if (k === 'calcul') { b = el('a', '', Q[k]); b.href = 'index.html#calcul'; }
       else { b = el('button', k === 'demo' ? 'y' : '', Q[k]); b.type = 'button'; b.addEventListener('click', function(){ dire(Q[k]); repondre(k); }); }
       z.appendChild(b);
     });
