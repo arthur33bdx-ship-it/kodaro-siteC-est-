@@ -273,6 +273,14 @@ D.accueil = function(box){
     ['Et pour Paul ?', 'Paul a son propre accueil : bar de 17 h à minuit, avec un mot du jour écrit pour lui. Chacun reçoit un message différent.']
   ]);
 };
+D.rh = function(box){
+  demoChat(box, 'Gérez les RH', [
+    ['Je suis malade jusqu’à vendredi', 'Arrêt déclaré : Léa · maladie · du lundi au vendredi.\nVotre direction est prévenue. Pensez à envoyer le volet employeur de votre avis d’arrêt (jamais le volet avec le motif médical).'],
+    ['J’embauche Hugo en CDD au bar à partir du 15', 'Dossier d’embauche créé pour Hugo · bar · CDD.\nÀ faire : DPAE avant sa prise de poste (je vous ouvre le site de l’URSSAF), mutuelle, visite médicale, registre du personnel.\nFormule Pro : son contrat CDD est prêt en PDF, avec le motif à choisir.'],
+    ['Marie démissionne, préavis de 15 jours', 'Fin de contrat préparée : dernier jour dans 15 jours.\nÀ remettre : certificat de travail (prêt en PDF), solde de tout compte, attestation France Travail.\nSon accès Kodaro sera fermé après son départ.'],
+    ['Quelles alertes RH cette semaine ?', 'Formule Complet :\n• Le CDD de Paul se termine dans 9 jours\n• La période d’essai de Hugo finit dans 5 jours\n• 1 arrêt pas encore transmis au comptable']
+  ]);
+};
 D.paierh = function(box){
   demoChat(box, 'Préparez la paie', [
     ['Combien d’heures sup ce mois-ci ?', '55,5 h sup en décembre : Marie 27 h, Arthur 25 h, Paul 3,5 h. Calcul selon la convention HCR (+10 %, +20 %, +50 %).'],

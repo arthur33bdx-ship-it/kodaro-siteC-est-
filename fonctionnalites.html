@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fonctionnalités – Kodaro</title>
-<meta name="description" content="Kodaro fonction par fonction : assistant IA, planning et heures sup, documents RH et paie, infos équipe, marché en direct, prix conseillés, comptes rendus, gains et application mobile. Une vidéo et une démo pour chacune.">
+<meta name="description" content="Kodaro fonction par fonction : assistant IA, planning et heures sup, RH, contrats et paie, infos équipe, marché en direct, prix conseillés, comptes rendus, gains et application mobile. Une vidéo et une démo pour chacune.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://kodaro.app/fonctionnalites.html">
 <meta name="theme-color" content="#0a0c14">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://kodaro.app/fonctionnalites.html">
 <meta property="og:title" content="Fonctionnalités – Kodaro">
-<meta property="og:description" content="Kodaro fonction par fonction : assistant IA, planning et heures sup, documents RH et paie, infos équipe, marché en direct, prix conseillés, comptes rendus, gains et application mobile. Une vidéo et une démo pour chacune.">
+<meta property="og:description" content="Kodaro fonction par fonction : assistant IA, planning et heures sup, RH, contrats et paie, infos équipe, marché en direct, prix conseillés, comptes rendus, gains et application mobile. Une vidéo et une démo pour chacune.">
 <meta property="og:image" content="https://kodaro.app/og-kodaro.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -55,7 +55,8 @@
 .fn-c .fn-cta a{font-weight:800;font-size:14.5px;padding:11px 16px;border-radius:var(--pill);text-decoration:none}
 .fn-c .fn-cta a.y{background:var(--lemon);color:var(--ink)}.fn-c .fn-cta a.o{border:1.5px solid rgba(255,255,255,.3);color:#fff}
 .fn-pres .frame{max-width:980px;margin:32px auto 0}
-@media(max-width:900px){.fn-g{grid-template-columns:minmax(0,1fr);grid-template-areas:'a' 'v' 'd' 'b' 'c'}}
+#rh .fn-g{grid-template-areas:'a d' 'b d' 'b c'}
+@media(max-width:900px){#rh .fn-g{grid-template-areas:'a' 'd' 'b' 'c'}.fn-g{grid-template-columns:minmax(0,1fr);grid-template-areas:'a' 'v' 'd' 'b' 'c'}}
 </style>
 </head>
 <body class="no-js">
@@ -107,7 +108,7 @@
       <img class="pv" src="kodaro-demo-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <button class="play" type="button" aria-label="Lire la présentation de Kodaro"><span><b><svg class="i" style="width:14px;height:14px" aria-hidden="true"><use href="#playi"/></svg></b>Voir la présentation</span></button>
     </div>
-    <nav class="fn-som rv" aria-label="Les fonctions"><a href="#assistant">L’assistant Kodaro</a><a href="#pointage">Planning, pointage &amp; heures sup</a><a href="#documents">Documents RH &amp; paie</a><a href="#infos">Infos équipe &amp; tâches</a><a href="#marche">Marché en direct</a><a href="#prixia">Kodaro IA</a><a href="#comptes">Comptes rendus</a><a href="#appli">L’application Kodaro</a><a href="#remplacement">Remplacement &amp; intérim</a><a href="#encaissements">Réservations &amp; encaissements</a><a href="#groupes">Groupes &amp; tarifs</a><a href="#accueil">Accueil du jour</a><a href="#paie">Paie &amp; heures sup</a></nav>
+    <nav class="fn-som rv" aria-label="Les fonctions"><a href="#assistant">L’assistant Kodaro</a><a href="#pointage">Planning, pointage &amp; heures sup</a><a href="#documents">Documents RH &amp; paie</a><a href="#infos">Infos équipe &amp; tâches</a><a href="#marche">Marché en direct</a><a href="#prixia">Kodaro IA</a><a href="#comptes">Comptes rendus</a><a href="#appli">L’application Kodaro</a><a href="#remplacement">Remplacement &amp; intérim</a><a href="#encaissements">Réservations &amp; encaissements</a><a href="#groupes">Groupes &amp; tarifs</a><a href="#accueil">Accueil du jour</a><a href="#paie">Paie &amp; heures sup</a><a href="#rh">RH &amp; contrats</a></nav>
   </div>
 </section>
 
@@ -480,6 +481,26 @@
   </div>
 </section>
 
+<section class="fn" id="rh" aria-labelledby="h-rh">
+  <div class="wrap fn-g">
+    <div class="fn-a rv">
+      <div class="fn-n"><b>14</b>RH : arrêts, embauches &amp; contrats · Nouveau · Essentiel · contrats dès Pro · alertes en Complet</div>
+      <h2 id="h-rh">Les RH de l’hôtel, <em>sans paperasse.</em></h2>
+      <p class="pres">Arrêts maladie, embauches, contrats et fins de contrat : Kodaro prépare tout, vous rappelle chaque formalité et vous envoie vers le bon site officiel.</p>
+    </div>
+    <div class="fn-d kd rv" data-demo="rh"><div class="pv-box"><p>Démo interactive</p></div></div>
+    <div class="fn-b rv">
+      <h3>Comment ça marche</h3>
+      <ol class="fn-ex"><li><span>1</span>Un employé est malade : il déclare son arrêt depuis son téléphone et joint le volet employeur. Vous êtes prévenu, et un toucher libère son planning et propose un remplaçant.</li><li><span>2</span>Une embauche : vous remplissez la fiche, Kodaro suit la checklist (DPAE, mutuelle, visite médicale, registre du personnel) et ouvre le site de l’URSSAF pour la DPAE.</li><li><span>3</span>Dès Pro : le contrat (CDI, CDD, extra, saisonnier, avenant) est généré en PDF à partir de la fiche, selon la convention HCR, prêt à signer.</li><li><span>4</span>Une fin de contrat : préavis, dernier jour, documents à remettre et certificat de travail en PDF. Le compte de l’employé est fermé après son départ.</li></ol>
+      <p class="kd-note" style="font-size:13px;color:var(--ink3)">Les déclarations officielles (DPAE, DSN) restent faites par vous ou votre expert-comptable. Les modèles de contrat sont à faire vérifier par un professionnel avant signature.</p>
+    </div>
+    <div class="fn-cc rv">
+      <div class="fn-c"><small>Ce que ça change pour vous</small><p>Plus de formalité oubliée ni de contrat rédigé à la main le soir : chaque embauche, arrêt ou départ est suivi du début à la fin, au même endroit que le planning et la paie.</p>
+        <div class="fn-cta"><a class="y" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo</a><a class="o" href="tarifs.html">Voir les tarifs</a></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="band cta" aria-labelledby="h-cta">
   <div class="wrap">
     <div class="rv"><h2 id="h-cta">Moins de temps à gérer, plus de temps pour vos clients.</h2><p>Essai gratuit de 14 jours. Offre fondateurs : 1 mois offert et votre prix bloqué à vie pour les 10 premiers hôtels.</p></div>
@@ -505,6 +526,6 @@
 </footer>
 <nav class="tabbar" aria-label="Navigation rapide"><a href="index.html"><svg aria-hidden="true"><use href="#home"/></svg>Accueil</a><a href="fonctionnalites.html" aria-current="page"><svg aria-hidden="true"><use href="#grid"/></svg>Fonctions</a><a href="tarifs.html"><svg aria-hidden="true"><use href="#euro"/></svg>Tarifs</a><a href="contact.html"><svg aria-hidden="true"><use href="#mail"/></svg>Contact</a><a class="cta-tab" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo"><span class="b"><svg aria-hidden="true" style="width:18px;height:18px"><use href="#cal"/></svg></span><span class="l">Réserver</span></a></nav>
 <script src="site.js?v=8" defer></script>
-<script src="app-demos.js?v=4" defer></script>
+<script src="app-demos.js?v=5" defer></script>
 </body>
 </html>
