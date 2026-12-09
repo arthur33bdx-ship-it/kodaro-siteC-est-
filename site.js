@@ -311,7 +311,7 @@ var KODARO_AGENDA = 'https://cal.com/kodaro/demo';
     accueil: ['Bonjour 👋 Je suis l’assistant Kodaro.\nKodaro gère tout ce qui fait tourner votre hôtel en coulisses : planning, heures, tâches, paie, chiffre d’affaires et prix, avec une IA intégrée.\nQue voulez-vous savoir ?', ['fonctions','tarifs','essai','rapporte','demo','humain']],
     fonctions: ['Kodaro réunit 13 fonctions dans une seule application :\n• L’assistant IA qui répond et remplit l’appli pour vous\n• Planning, absences et pointage\n• Remplacement express, et intérim en formule Complet\n• Tâches, consignes et incidents\n• Documents RH, attestations et bulletins\n• Heures sup et paie, primes, avances et notes de frais\n• Litiges clients\n• Réservations au comptoir et encaissements, arrivée garantie par carte\n• Groupes de touristes et tarifs de groupe\n• Accueil du jour : météo, actualités, mot du jour\n• Comptes rendus en PDF\n• Chiffre d’affaires, marché en direct et prix conseillés par l’IA\n• Une vraie appli sur le téléphone de chacun, avec formation intégrée', ['video','tarifs','demo']],
     tarifs: ['Trois formules, par établissement et par mois, sans engagement :\n• Essentiel : 59 € (assistant, planning, tâches, incidents, documents RH, encaissements, accueil du jour, comptes rendus)\n• Pro : 99 € (+ remplacement express, heures sup, paie, litiges, groupes et tarifs de groupe)\n• Complet : 179 € (+ chiffre d’affaires, marché en direct, prix conseillés par l’IA, intérim, événements de la région)\nTVA non applicable.', ['essai','rapporte','demo']],
-    essai: ['Vous pouvez essayer Kodaro gratuitement pendant 14 jours, sur toutes les formules.\n⭐ Offre fondateurs : les 10 premiers hôtels ont 1 mois offert et gardent leur prix à vie, en échange d’un avis. Il reste encore des places.', ['demo','lead','humain']],
+    essai: ['Vous pouvez essayer Kodaro gratuitement pendant 1 mois, sur toutes les formules : l’abonnement démarre seulement à la fin de l’essai, et vous pouvez l’arrêter avant sans rien payer.\n⭐ Offre fondateurs : les 10 premiers hôtels ont 1 mois offert et gardent leur prix à vie, en échange d’un avis. Il reste encore des places.', ['demo','lead','humain']],
     rapporte: ['D’après notre calculateur, un hôtel de 30 chambres avec 12 employés récupère environ 24 heures par mois : plannings, remplacements, paie, rapports.\nÀ 28 € de l’heure, c’est environ 670 € de valeur par mois, près de 7 fois le prix de la formule Pro. Faites votre propre calcul en un instant :', ['calcul','demo','tarifs']],
     demo: ['Une démo de 30 minutes suffit pour voir Kodaro avec votre équipe, vos postes et vos règles. Choisissez votre créneau, c’est immédiat :', ['agenda','lead']],
     securite: ['Chaque hôtel a ses données séparées et protégées. Chaque personne se connecte avec son propre compte, et voit seulement ce que son rôle permet : le directeur tout l’hôtel, l’employé ses propres données. Détails dans notre politique de confidentialité.', ['demo','humain']],
@@ -414,5 +414,21 @@ var KODARO_AGENDA = 'https://cal.com/kodaro/demo';
   }
   bulle.addEventListener('click', ouvrir);
   Array.prototype.forEach.call(document.querySelectorAll('[data-assistant]'), function(el){ el.addEventListener('click', function(e){ e.preventDefault(); ouvrir(); }); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && panneau && panneau.style.display !== 'none') fermer(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && panneau && panneau.style.display !== 'none') fermer(); });})();
+
+/* =====================================================================
+   ABONNEMENTS STRIPE : les boutons des formules ouvrent le paiement
+   ===================================================================== */
+var KODARO_STRIPE = {
+  Essentiel: 'https://buy.stripe.com/eVqcN69TLapNbtY4OG9k400',
+  Pro: 'https://buy.stripe.com/14AeVed5X0Pd8hM6WO9k401',
+  Complet: 'https://buy.stripe.com/8x2eVe3vnfK7fKebd49k402'
+};
+(function(){
+  document.querySelectorAll('a[href*="formule="]').forEach(function(a){
+    var m = a.getAttribute('href').match(/formule=(Essentiel|Pro|Complet)/);
+    if (!m) return;
+    a.href = KODARO_STRIPE[m[1]];
+    a.textContent = 'S’abonner à ' + m[1] + ' – 1 mois offert';
+  });
 })();
