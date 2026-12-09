@@ -248,7 +248,7 @@ var KODARO_PLACES_TOTAL = 10;
 var KODARO_AGENDA = 'https://cal.com/kodaro/demo';
 (function(){
   var EN = (document.documentElement.lang || '').slice(0,2) === 'en';
-  document.querySelectorAll('a[href*="sujet=R%C3%A9server+une+d%C3%A9mo"], a[href*="sujet=Book+a+demo"]').forEach(function(a){
+  document.querySelectorAll('a[href*="sujet=R%C3%A9server+une+d%C3%A9mo"]:not([href*="formule="]), a[href*="sujet=Book+a+demo"]:not([href*="formule="])').forEach(function(a){
     a.href = KODARO_AGENDA; a.target = '_blank'; a.rel = 'noopener';
   });
   var side = document.querySelector('.formpage .side'), next = side && side.querySelector('.next');
