@@ -381,7 +381,7 @@ var KODARO_AGENDA = 'https://cal.com/kodaro/demo';
       e.preventDefault();
       var d = new FormData(f), btn = f.querySelector('button');
       btn.disabled = true; btn.textContent = 'Envoi…';
-      fetch('https://formsubmit.co/ajax/contact@kodaro.app', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      fetch('https://formsubmit.co/ajax/contact.kodaro@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ _subject: 'Nouveau contact via l’assistant du site', Nom: d.get('nom'), Etablissement: d.get('hotel'), Contact: d.get('contact'), Page: location.pathname, _template: 'table' })
       }).then(function(r){ if (!r.ok) throw 0;
         f.remove(); var ok = el('div', 'kb-m b'); ok.textContent = 'Merci ' + d.get('nom') + ' ! C’est envoyé. Arthur vous recontacte très vite. Vous pouvez aussi réserver votre démo tout de suite :'; fil.appendChild(ok); boutons(['agenda']);
