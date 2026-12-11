@@ -201,6 +201,25 @@ if ('IntersectionObserver' in window && !reduce) {
 })();
 
 /* =====================================================================
+   LIEN FAQ : ajouté au menu et au pied de page de toutes les pages
+   ===================================================================== */
+(function(){
+  if ((document.documentElement.lang || 'fr').slice(0,2) === 'en') return;
+  var ici = /faq\.html$/.test(location.pathname);
+  function lien(txt){ var a = document.createElement('a'); a.href = 'faq.html'; a.textContent = txt; if (ici) a.setAttribute('aria-current', 'page'); return a; }
+  var menu = document.getElementById('menu');
+  if (menu && !menu.querySelector('a[href="faq.html"]')) {
+    var t = menu.querySelector('a[href="tarifs.html"]');
+    if (t) t.parentNode.insertBefore(lien('FAQ'), t.nextSibling); else menu.appendChild(lien('FAQ'));
+  }
+  var col = document.querySelector('footer nav.col[aria-label="Produit"]');
+  if (col && !col.querySelector('a[href="faq.html"]')) {
+    var t2 = col.querySelector('a[href="tarifs.html"]');
+    if (t2) t2.parentNode.insertBefore(lien('Questions fréquentes'), t2.nextSibling); else col.appendChild(lien('Questions fréquentes'));
+  }
+})();
+
+/* =====================================================================
    OFFRE FONDATEURS : nombre de places restantes
    >>> Pour mettre à jour le compteur, change seulement ce chiffre : <<<
    ===================================================================== */
