@@ -228,7 +228,7 @@ var KODARO_PLACES_TOTAL = 10;
 
 (function(){
   var left = Math.max(0, Math.min(KODARO_PLACES_TOTAL, KODARO_PLACES_RESTANTES)), total = KODARO_PLACES_TOTAL;
-  var zones = document.querySelectorAll('.founders > div:first-child, .promo');
+  var zones = Array.prototype.filter.call(document.querySelectorAll('.founders > div:first-child, .promo'), function(z){ return !z.closest('#restaurants'); });
   if (!zones.length) return;
   var css = document.createElement('style');
   css.textContent =
