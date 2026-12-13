@@ -25,8 +25,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="style.css?v=9">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kodaro.app/#org", "name": "Kodaro", "url": "https://kodaro.app/", "email": "contact.kodaro@gmail.com", "logo": "https://kodaro.app/favicon.svg", "address": {"@type": "PostalAddress", "addressLocality": "Bordeaux", "addressCountry": "FR"}}, {"@type": "WebSite", "name": "Kodaro", "url": "https://kodaro.app/", "inLanguage": "fr-FR", "publisher": {"@id": "https://kodaro.app/#org"}}, {"@type": "SoftwareApplication", "name": "Kodaro", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://kodaro.app/", "description": "Application de gestion d’équipe pour hôtels, avec un assistant IA qui répond et agit.", "offers": [{"@type": "Offer", "name": "Essentiel", "price": "59", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Pro", "price": "99", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Complet", "price": "179", "priceCurrency": "EUR"}]}]}</script>
 <link rel="preload" as="image" href="kodaro-hotel-lobby.webp" type="image/webp">
 </head>
@@ -105,6 +105,26 @@
 .trust3{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
 .trust3 li{display:grid;gap:6px;padding:22px 24px;border-radius:var(--r2);background:var(--white);border:1px solid var(--ll)}
 .trust3 b{font-size:18px}.trust3 span{color:var(--ink2);font-size:15px}
+/* Badge offre fondateurs du hero */
+a.kicker.offer{text-decoration:none;color:var(--t1);border-color:rgba(243,230,0,.45);background:rgba(243,230,0,.08);transition:border-color .3s,background .3s}
+a.kicker.offer i{background:var(--lemon);box-shadow:0 0 0 4px rgba(243,230,0,.22);animation:pulseY 2s infinite}
+a.kicker.offer:hover{border-color:var(--lemon);background:rgba(243,230,0,.14)}
+a.kicker.offer b{color:var(--lemon);font-weight:800}
+@keyframes pulseY{0%,100%{box-shadow:0 0 0 0 rgba(243,230,0,.5)}50%{box-shadow:0 0 0 6px rgba(243,230,0,0)}}
+.hero .sub-k{display:block;margin-top:14px;font-size:14px;font-weight:700;color:var(--t3);letter-spacing:.01em}
+/* Avantages fondateurs */
+.perks{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin-top:14px;padding:0}
+.perks li{display:flex;gap:9px;align-items:flex-start;font-size:15px;font-weight:700;color:var(--t1)}
+.perks li svg{flex:none;width:17px;height:17px;margin-top:3px;color:var(--lemon)}
+/* Mot du fondateur */
+.fdr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding:clamp(26px,4vw,56px);border-radius:var(--r1);background:radial-gradient(600px 300px at 100% 0%,rgba(157,116,255,.14),transparent 65%),radial-gradient(500px 260px at 0% 100%,rgba(243,230,0,.08),transparent 65%),var(--s1);border:1px solid var(--ld2)}
+.fdr-av{position:relative;width:clamp(84px,9vw,120px);aspect-ratio:1;border-radius:28px;display:grid;place-items:center;background:linear-gradient(140deg,#f3e600,#ffbf3c 60%,#ff8a5c);color:var(--ink);font:400 clamp(48px,5vw,68px)/1 var(--serif);font-style:italic;box-shadow:0 30px 60px -30px rgba(243,230,0,.6)}
+.fdr-av::after{content:"";position:absolute;right:-6px;bottom:-6px;width:26px;height:26px;border-radius:9px;background:var(--cream);border:4px solid var(--s1)}
+.fdr blockquote{margin:18px 0 0;font-size:clamp(21px,2.2vw,30px);font-weight:700;letter-spacing:-.025em;line-height:1.35;color:var(--t1);text-wrap:pretty}
+.fdr blockquote em{font-family:var(--serif);font-weight:400;font-size:1.1em;color:var(--lemon)}
+.fdr cite{display:block;margin-top:18px;font-style:normal;font-weight:700;color:var(--t3);font-size:15px}
+.fdr cite b{color:var(--t1)}
+.fdr .ctas{margin-top:26px}
 @media(max-width:900px){.fl{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
  .fl-i summary{gap:13px;padding:15px 14px}
@@ -112,6 +132,9 @@
  .fl-b{padding:0 16px 18px 16px}
  .fl-top{margin-top:28px}
  .trust3{grid-template-columns:minmax(0,1fr)}
+ .perks{grid-template-columns:minmax(0,1fr)}
+ .fdr{grid-template-columns:minmax(0,1fr)}
+ a.kicker.offer{font-size:11px;letter-spacing:.04em}
 }
 @media(min-width:1000px){.hero h1{font-size:clamp(44px,4.3vw,64px)}}
 @media(prefers-reduced-motion:reduce){.fl-i,.fl-ch,.fl-go{transition:none}.fl-b{animation:none}}
@@ -122,14 +145,14 @@
   <div class="hero-bg" aria-hidden="true"><img src="kodaro-hotel-lobby.webp" alt="" width="1664" height="932" fetchpriority="high" decoding="async"></div>
   <div class="wrap">
     <div class="rv">
-      <span class="kicker"><i></i>L’appli de gestion d’équipe des hôtels</span>
+      <a class="kicker offer" href="#offre"><i></i><span><b>Offre fondateurs</b> · 1 mois offert aux 10 premiers hôtels</span></a>
       <h1 id="h-hero">Votre équipe s’occupe des clients. <span class="hl">Kodaro s’occupe du reste.</span></h1>
-      <p class="lead">Planning, absences, tâches, paie, prix : vous le dites à l’assistant, il le fait.</p>
+      <p class="lead">Planning, remplacements, tâches, paie et prix : vous le dites en une phrase, l’assistant Kodaro le fait. Et chaque employé a tout sur son téléphone.</p>
       <div class="ctas">
-        <a class="btn main" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+        <a class="btn main" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo de 30 min<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
         <a class="btn ghost" href="#video"><svg class="i" aria-hidden="true"><use href="#playi"/></svg>Voir Kodaro en vidéo</a>
       </div>
-      <ul class="proof"><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Rien à installer</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>14 jours d’essai</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Sans engagement</li></ul>
+      <ul class="proof"><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Rien à installer</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Mise en place faite avec vous</li><li><svg class="i" aria-hidden="true"><use href="#ck"/></svg>Sans engagement</li></ul>
     </div>
     <div class="rv">
       <div class="toast-zone" data-toasts aria-hidden="true">
@@ -333,12 +356,14 @@
   <div class="wrap">
     <div class="head center rv">
       <span class="kicker"><i></i>Tarifs</span>
-      <h2 id="h-price">Un prix clair, par hôtel.</h2>
+      <h2 id="h-price">Un prix clair, <span class="hl">par hôtel.</span></h2>
       <span class="tag"><svg class="i" aria-hidden="true"><use href="#ck"/></svg>14 jours d’essai gratuit sur toutes les formules</span>
     </div>
-    <div class="founders rv">
-      <div><b>Offre fondateurs · 10 places</b><p>Les 10 premiers hôtels ont <strong>1 mois offert</strong> et gardent leur prix à vie tant qu’ils restent abonnés, en échange d’un avis sincère sur leur expérience.</p></div>
-      <a class="btn main" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo</a>
+    <div class="founders rv" id="offre">
+      <div><b>Offre fondateurs · réservée aux 10 premiers hôtels</b><p>Devenez l’un des hôtels qui façonnent Kodaro. En échange d’un avis sincère sur votre expérience, vous obtenez :</p>
+        <ul class="perks"><li><svg aria-hidden="true"><use href="#ck"/></svg>1 mois offert pour tester avec votre équipe</li><li><svg aria-hidden="true"><use href="#ck"/></svg>Votre prix bloqué à vie, tant que vous restez abonné</li><li><svg aria-hidden="true"><use href="#ck"/></svg>La mise en place faite avec vous, par le fondateur</li><li><svg aria-hidden="true"><use href="#ck"/></svg>Vos idées prises en compte dans les prochaines versions</li></ul>
+      </div>
+      <a class="btn main" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma place<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
     </div>
     <div class="minip rv">
       <a href="tarifs.html"><small>Essentiel</small><b>59 €<span> / mois</span></b><p>Pour organiser votre équipe.</p></a>
@@ -362,7 +387,24 @@
   </div>
 </section>
 
-<section class="band" id="restaurants" aria-label="Kodaro pour les restaurants">
+<section class="band" id="fondateur" aria-labelledby="h-fdr">
+  <div class="wrap">
+    <div class="fdr rv">
+      <div class="fdr-av" aria-hidden="true">A</div>
+      <div>
+        <span class="kicker"><i></i><span id="h-fdr">Le mot du fondateur</span></span>
+        <blockquote>« Dans un hôtel, le temps devrait aller <em>aux clients</em>, pas aux plannings et aux tableurs. J’ai créé Kodaro pour ça. Je m’occupe moi-même de chaque hôtel fondateur : je configure Kodaro avec vous, j’accompagne votre équipe, et je vous réponds sous 24 h. »</blockquote>
+        <cite><b>Arthur Albareil</b>, fondateur de Kodaro · Bordeaux</cite>
+        <div class="ctas">
+          <a class="btn main" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo avec Arthur<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+          <a class="btn ghost" href="contact.html" data-assistant>Poser une question</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="restaurants" aria-label="Kodaro pour les restaurants" style="padding-top:0">
   <div class="wrap">
     <div class="founders rv">
       <div><b>Restaurants · bientôt disponible</b><p>Kodaro arrive aussi dans les restaurants : planning, tâches, RH et chiffre d’affaires pour vos équipes de salle et de cuisine. Laissez votre contact pour être prévenu en premier.</p></div>
@@ -373,7 +415,7 @@
 
 <section class="band cta" aria-labelledby="h-cta">
   <div class="wrap">
-    <div class="rv"><h2 id="h-cta">Moins de gestion. Plus d’hospitalité.</h2><p>30 minutes pour voir Kodaro tourner avec votre équipe.</p></div>
+    <div class="rv"><h2 id="h-cta">Moins de gestion. Plus d’hospitalité.</h2><p>30 minutes pour voir Kodaro tourner avec votre équipe, vos postes et vos règles.</p></div>
     <div class="acts rv">
       <a class="btn dark" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo">Réserver ma démo<svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
       <small>Sans engagement · 14 jours d’essai · 1 mois offert aux 10 premiers hôtels</small>
@@ -474,6 +516,6 @@ play('res');
   </div>
 </footer>
 <nav class="tabbar" aria-label="Navigation rapide"><a href="index.html" aria-current="page"><svg aria-hidden="true"><use href="#home"/></svg>Accueil</a><a href="fonctionnalites.html"><svg aria-hidden="true"><use href="#grid"/></svg>Fonctions</a><a href="tarifs.html"><svg aria-hidden="true"><use href="#euro"/></svg>Tarifs</a><a href="contact.html"><svg aria-hidden="true"><use href="#mail"/></svg>Contact</a><a class="cta-tab" href="contact.html?sujet=R%C3%A9server+une+d%C3%A9mo"><span class="b"><svg aria-hidden="true" style="width:18px;height:18px"><use href="#cal"/></svg></span><span class="l">Réserver</span></a></nav>
-<script src="site.js?v=8" defer></script>
+<script src="site.js?v=9" defer></script>
 </body>
 </html>
