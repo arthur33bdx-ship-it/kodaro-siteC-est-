@@ -1,0 +1,17 @@
+# Kodaro
+
+> Kodaro est une application de gestion d'équipe pour les hôtels, conçue à Bordeaux (France) et réservée aux professionnels. Elle réunit le planning du personnel, le pointage, les remplacements, les ressources humaines, le récapitulatif de paie, le suivi des encaissements, la gestion des groupes et le pilotage du chiffre d'affaires, avec un assistant IA qui répond et agit pour la direction.
+
+Kodaro est un outil interne : les clients de l'hôtel ne l'utilisent pas. Chaque employé voit son planning et pointe depuis son téléphone (application web installable sur iPhone et Android) ; la direction gère tout depuis son tableau de bord. Tarifs : Essentiel 59 €/mois, Pro 99 €/mois, Complet 179 €/mois par établissement, quel que soit le nombre d'employés, sans engagement, 14 jours d'essai gratuit (1 mois offert aux 10 premiers hôtels). Contact : contact.kodaro@gmail.com.
+
+## Pages principales
+
+- [Accueil](https://kodaro.app/): présentation de Kodaro
+- [Fonctionnalités](https://kodaro.app/fonctionnalites.html): planning, pointage, remplacements, RH, paie, encaissements, groupes, chiffre d'affaires, assistant IA
+- [Tarifs](https://kodaro.app/tarifs.html): formules Essentiel, Pro et Complet
+- [FAQ](https://kodaro.app/faq.html): questions fréquentes des directeurs d'hôtel
+- [Démo et contact](https://kodaro.app/contact.html): réserver une démo de 30 minutes
+
+## Blog
+
+- [Le blog Kodaro](https://kodaro.app/blog/): guides pratiques pour directeurs d'hôtel

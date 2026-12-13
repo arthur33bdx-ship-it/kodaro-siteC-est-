@@ -1,0 +1,22 @@
+/* Blog Kodaro — mise en page des articles */
+.post{max-width:760px;margin:0 auto}
+.post .meta{color:var(--ink3,#667);font-size:14px;font-weight:600;margin:8px 0 28px}
+.post h1{font-size:clamp(32px,4.6vw,54px);line-height:1.1;margin:10px 0 14px}
+.post .chapo{font-size:clamp(18px,2vw,21px);line-height:1.55;font-weight:600}
+.post h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:44px 0 14px}
+.post h3{font-size:20px;margin:28px 0 10px}
+.post p,.post li{font-size:17px;line-height:1.75}
+.post ul,.post ol{padding-left:22px;margin:0 0 18px}
+.post li{margin:6px 0}
+.post a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.post .encart{border-radius:18px;padding:22px 24px;margin:34px 0;background:rgba(240,220,60,.14);border:1px solid rgba(200,180,40,.35)}
+.post .encart b{display:block;font-size:18px;margin-bottom:6px}
+.post .encart .btn{margin-top:14px;text-decoration:none}
+.post table{width:100%;border-collapse:collapse;margin:18px 0 24px;font-size:15px}
+.post th,.post td{border-bottom:1px solid rgba(120,120,140,.25);padding:10px 8px;text-align:left;vertical-align:top}
+.cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-top:34px}
+.card-post{display:block;border-radius:20px;padding:24px;border:1px solid rgba(120,120,140,.25);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.card-post:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.card-post small{color:var(--ink3,#667);font-weight:700}
+.card-post h2{font-size:21px;line-height:1.25;margin:8px 0 10px}
+.card-post p{font-size:15px;line-height:1.6;margin:0}

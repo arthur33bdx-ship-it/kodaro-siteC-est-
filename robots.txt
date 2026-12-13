@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /merci.html
+Disallow: /blog/_modele-article.html
 Sitemap: https://kodaro.app/sitemap.xml
