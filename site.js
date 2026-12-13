@@ -220,6 +220,21 @@ if ('IntersectionObserver' in window && !reduce) {
 })();
 
 /* =====================================================================
+   LIEN BLOG : ajouté au menu et au pied de page de toutes les pages
+   ===================================================================== */
+(function(){
+  if ((document.documentElement.lang || 'fr').slice(0,2) === 'en') return;
+  function lien(){ var a = document.createElement('a'); a.href = '/blog/'; a.textContent = 'Blog'; return a; }
+  function poser(z){
+    if (!z || z.querySelector('a[href="/blog/"], a[href="blog/"], a[href="/blog/index.html"]')) return;
+    var t = z.querySelector('a[href="tarifs.html"], a[href="/tarifs.html"]');
+    if (t) t.parentNode.insertBefore(lien(), t.nextSibling); else z.appendChild(lien());
+  }
+  poser(document.getElementById('menu'));
+  poser(document.querySelector('footer nav.col[aria-label="Produit"]'));
+})();
+
+/* =====================================================================
    OFFRE FONDATEURS : nombre de places restantes
    >>> Pour mettre à jour le compteur, change seulement ce chiffre : <<<
    ===================================================================== */
