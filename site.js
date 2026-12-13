@@ -1,4 +1,4 @@
-/* Kodaro — scripts communs (v3 + couche premium v4) */
+/* Kodaro — scripts communs (v3 + couche premium v4 + personnalité) */
 (function(){
 'use strict';
 document.body.classList.remove('no-js');
@@ -313,12 +313,12 @@ var KODARO_AGENDA = 'https://cal.com/kodaro/demo';
   var AGENDA = (typeof KODARO_AGENDA !== 'undefined') ? KODARO_AGENDA : 'https://cal.com/kodaro/demo';
   var css = document.createElement('style');
   css.textContent =
-    '.kb-b{position:fixed;right:18px;bottom:22px;z-index:45;display:flex;align-items:center;gap:10px;height:56px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#f3e600;color:#10121a;font:800 15px/1 var(--font,system-ui);cursor:pointer;box-shadow:0 14px 34px -10px rgba(243,230,0,.75);transition:transform .25s}' +
-    '.kb-b:hover{transform:translateY(-3px)}.kb-b svg{width:28px;height:28px;flex:none}' +
-    '.kb-b i{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:#25d366;border:2px solid #fff}' +
+    '.kb-b{position:fixed;right:18px;bottom:22px;z-index:45;display:flex;align-items:center;gap:10px;height:62px;padding:0 20px 0 10px;border:1.5px solid rgba(243,230,0,.55);border-radius:999px;background:#10121a;color:#fff;font:800 15px/1 var(--font,system-ui);cursor:pointer;box-shadow:0 16px 38px -12px rgba(0,0,0,.75),0 0 0 6px rgba(243,230,0,.08);transition:transform .25s}' +
+    '.kb-b:hover{transform:translateY(-3px)}.kb-k{display:block;width:44px;height:44px;flex:none}' +
+    '.kb-b i{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:#25d366;border:2px solid #10121a}' +
     '.kb-p{position:fixed;right:18px;bottom:22px;z-index:60;width:390px;height:min(620px,calc(100vh - 44px));display:flex;flex-direction:column;background:#f8f6f0;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(16,18,26,.55);font-family:var(--font,system-ui);color:#10121a;animation:kbIn .3s cubic-bezier(.2,.7,.2,1)}' +
     '.kb-h{display:flex;align-items:center;gap:12px;padding:16px;background:#10121a;color:#fff}' +
-    '.kb-h .av{width:42px;height:42px;border-radius:14px;background:#f3e600;color:#10121a;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}' +
+    '.kb-h .av{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.07);color:#f3e600;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none;padding:4px}' +
     '.kb-h b{display:block;font-size:16px}.kb-h small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#b9bcc8}.kb-h small:before{content:"";width:7px;height:7px;border-radius:50%;background:#25d366}' +
     '.kb-h button{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer}' +
     '.kb-f{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}' +
@@ -337,12 +337,12 @@ var KODARO_AGENDA = 'https://cal.com/kodaro/demo';
     '.kb-l button{height:46px;border-radius:999px;border:0;background:#10121a;color:#fff;font:800 15px var(--font,system-ui);cursor:pointer}' +
     '.kb-d{display:inline-flex;gap:4px}.kb-d span{width:7px;height:7px;border-radius:50%;background:#7a7f8e;animation:kbDot 1s infinite}.kb-d span:nth-child(2){animation-delay:.15s}.kb-d span:nth-child(3){animation-delay:.3s}' +
     '@keyframes kbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes kbDot{0%,100%{opacity:.3}50%{opacity:1}}' +
-    '@media(max-width:700px){.kb-b{bottom:calc(86px + env(safe-area-inset-bottom));right:14px;width:54px;height:54px;padding:0;justify-content:center}.kb-b span{display:none}' +
+    '@media(max-width:700px){.kb-b{bottom:calc(86px + env(safe-area-inset-bottom));right:14px;width:62px;height:62px;padding:0;justify-content:center}.kb-b>span:not(.kb-k){display:none}' +
     '.kb-p{inset:0;width:auto;height:auto;border-radius:0;padding-top:env(safe-area-inset-top)}.kb-t{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}';
   document.head.appendChild(css);
 
   var R = {
-    accueil: ['Bonjour 👋 Je suis l’assistant Kodaro.\nKodaro gère tout ce qui fait tourner votre hôtel en coulisses : planning, heures, tâches, paie, chiffre d’affaires et prix, avec une IA intégrée.\nQue voulez-vous savoir ?', ['fonctions','tarifs','essai','rapporte','demo','humain']],
+    accueil: ['Bonjour 👋 Moi c’est Kodi, l’assistant Kodaro.\nKodaro gère tout ce qui fait tourner votre hôtel en coulisses : planning, heures, tâches, paie, chiffre d’affaires et prix, avec une IA intégrée.\nQue voulez-vous savoir ?', ['fonctions','tarifs','essai','rapporte','demo','humain']],
     fonctions: ['Kodaro réunit 14 fonctions dans une seule application :\n• L’assistant IA qui répond et remplit l’appli pour vous\n• Planning, absences et pointage\n• Remplacement express, et intérim en formule Complet\n• Tâches, consignes et incidents\n• Documents RH, attestations et bulletins\n• Heures sup et paie, primes, avances et notes de frais\n• RH : arrêts maladie, embauches et DPAE, contrats et fins de contrat\n• Litiges clients\n• Réservations au comptoir et encaissements, arrivée garantie par carte\n• Groupes de touristes et tarifs de groupe\n• Accueil du jour : météo, actualités, mot du jour\n• Comptes rendus en PDF\n• Chiffre d’affaires, marché en direct et prix conseillés par l’IA\n• Une vraie appli sur le téléphone de chacun, avec formation intégrée', ['video','tarifs','demo']],
     tarifs: ['Trois formules, par établissement et par mois, sans engagement :\n• Essentiel : 59 € (assistant, planning, tâches, incidents, documents RH, arrêts maladie et embauches, encaissements, accueil du jour, comptes rendus)\n• Pro : 99 € (+ remplacement express, heures sup, paie, contrats et fins de contrat, litiges, groupes et tarifs de groupe)\n• Complet : 179 € (+ chiffre d’affaires, marché en direct, prix conseillés par l’IA, intérim, alertes RH, événements de la région)\nTVA non applicable.', ['essai','rapporte','demo']],
     essai: ['Vous pouvez essayer Kodaro gratuitement pendant 1 mois, sur toutes les formules : l’abonnement démarre seulement à la fin de l’essai, et vous pouvez l’arrêter avant sans rien payer.\n⭐ Offre fondateurs : les 10 premiers hôtels ont 1 mois offert et gardent leur prix à vie, en échange d’un avis. Il reste encore des places.', ['demo','lead','humain']],
@@ -382,8 +382,8 @@ var KODARO_AGENDA = 'https://cal.com/kodaro/demo';
   ];
 
   var bulle = document.createElement('button');
-  bulle.type = 'button'; bulle.className = 'kb-b'; bulle.setAttribute('aria-label', 'Discuter avec l’assistant Kodaro');
-  bulle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span>Assistant</span><i></i>';
+  bulle.type = 'button'; bulle.className = 'kb-b'; bulle.setAttribute('aria-label', 'Discuter avec Kodi, l’assistant Kodaro');
+  bulle.innerHTML = '<span class="kb-k" aria-hidden="true"></span><span>Une question ?</span><i></i>';
   document.body.appendChild(bulle);
 
   var panneau = null, fil = null, debut = false;
@@ -432,8 +432,8 @@ var KODARO_AGENDA = 'https://cal.com/kodaro/demo';
   }
   function ouvrir(){
     if (!panneau) {
-      panneau = el('div', 'kb-p'); panneau.setAttribute('role', 'dialog'); panneau.setAttribute('aria-label', 'Assistant Kodaro');
-      panneau.innerHTML = '<div class="kb-h"><div class="av">K</div><div><b>Assistant Kodaro</b><small>En ligne · répond tout de suite</small></div><button type="button" aria-label="Fermer">×</button></div><div class="kb-f" aria-live="polite"></div><form class="kb-t"><input placeholder="Posez votre question…" aria-label="Votre question" autocomplete="off"><button type="submit" aria-label="Envoyer">↑</button></form>';
+      panneau = el('div', 'kb-p'); panneau.setAttribute('role', 'dialog'); panneau.setAttribute('aria-label', 'Kodi, l’assistant Kodaro');
+      panneau.innerHTML = '<div class="kb-h"><div class="av" aria-hidden="true">' + (window.KODI_SVG || 'K') + '</div><div><b>Kodi · Assistant Kodaro</b><small>En ligne · répond tout de suite</small></div><button type="button" aria-label="Fermer">×</button></div><div class="kb-f" aria-live="polite"></div><form class="kb-t"><input placeholder="Posez votre question…" aria-label="Votre question" autocomplete="off"><button type="submit" aria-label="Envoyer">↑</button></form>';
       document.body.appendChild(panneau);
       fil = panneau.querySelector('.kb-f');
       panneau.querySelector('.kb-h button').addEventListener('click', fermer);
@@ -545,4 +545,109 @@ var KODARO_STRIPE = {
     if (!moving) { moving = true; requestAnimationFrame(loop); }
   }, {passive:true});
   document.documentElement.addEventListener('mouseleave', function(){ cur.classList.add('hid'); });
+})();
+
+/* =====================================================================
+   PERSONNALITÉ KODARO : le logo se construit à l'ouverture,
+   et Kodi, la mascotte (les deux carrés du logo), anime la bulle
+   ===================================================================== */
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var css = document.createElement('style');
+  css.textContent =
+    '.logo .lt-w{display:inline-flex;overflow:hidden}.logo .lt-w span{display:inline-block}' +
+    '.logo.k-build .mark::before{animation:kmA .8s cubic-bezier(.16,1,.3,1) both}' +
+    '.logo.k-build .mark::after{animation:kmB .8s cubic-bezier(.16,1,.3,1) .12s both}' +
+    '.logo.k-build .lt-w span{animation:klt .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.35s + var(--i) * 45ms)}' +
+    '@keyframes kmA{from{transform:translate(-16px,-16px) rotate(-90deg);opacity:0}}' +
+    '@keyframes kmB{from{transform:translate(16px,16px) rotate(90deg);opacity:0}}' +
+    '@keyframes klt{from{transform:translateY(110%);opacity:0}}' +
+    '.kodi{width:100%;height:100%;overflow:visible}' +
+    '.kodi .ey{transition:transform .25s ease-out}' +
+    '.kodi .bl{transform-origin:15px 13px;animation:kBlink 4.5s infinite}' +
+    '@keyframes kBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}' +
+    '.kodi .bd{transform-origin:20px 30px;transition:transform .3s}' +
+    '.hop .kodi .bd{animation:kHop .6s cubic-bezier(.3,1.6,.5,1)}' +
+    '@keyframes kHop{30%{transform:translateY(-5px) scale(1.05,.95)}60%{transform:translateY(0) scale(.96,1.04)}}' +
+    '.kb-tip{position:fixed;right:18px;bottom:88px;z-index:46;max-width:230px;padding:12px 14px;border-radius:18px 18px 6px 18px;background:#fff;color:#10121a;font:700 14px/1.4 var(--font,system-ui);box-shadow:0 20px 50px -16px rgba(0,0,0,.6);cursor:pointer;animation:kTip .5s cubic-bezier(.16,1,.3,1) both}' +
+    '.kb-tip b{display:block;font-size:15px}' +
+    '@keyframes kTip{from{opacity:0;transform:translateY(10px) scale(.9)}}' +
+    '@media(max-width:700px){.kb-tip{right:14px;bottom:calc(150px + env(safe-area-inset-bottom))}}' +
+    '@media(prefers-reduced-motion:reduce){.kodi .bl,.hop .kodi .bd{animation:none}}';
+  document.head.appendChild(css);
+
+  /* 1. Le logo se construit à la première page vue de la visite */
+  var lg = document.querySelector('.top .logo');
+  if (lg) {
+    var tn = null;
+    for (var n = lg.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.textContent.trim()) tn = n;
+    if (tn) {
+      var w = document.createElement('span'); w.className = 'lt-w'; w.setAttribute('aria-hidden', 'true');
+      tn.textContent.trim().split('').forEach(function(c, i){ var s = document.createElement('span'); s.textContent = c; s.style.setProperty('--i', i); w.appendChild(s); });
+      var sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = tn.textContent.trim();
+      lg.replaceChild(w, tn); lg.appendChild(sr);
+      var first = true;
+      try { first = !sessionStorage.getItem('kIntro'); sessionStorage.setItem('kIntro', '1'); } catch (e) {}
+      if (first && !reduce) lg.classList.add('k-build');
+    }
+  }
+
+  /* 2. Kodi, la mascotte */
+  var KODI = '<svg class="kodi" viewBox="0 0 40 40" aria-hidden="true"><g class="bd">' +
+    '<rect x="14" y="14" width="22" height="22" rx="5" fill="#f3e600"/>' +
+    '<rect x="4" y="4" width="22" height="22" rx="5" fill="#f3ebd3"/>' +
+    '<g class="ey"><g class="bl"><ellipse cx="11" cy="13" rx="2.1" ry="2.8" fill="#10121a"/><ellipse cx="19" cy="13" rx="2.1" ry="2.8" fill="#10121a"/></g></g>' +
+    '<path d="M11 19.5q4 3.2 8 0" stroke="#10121a" stroke-width="1.9" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="8" cy="18" rx="1.8" ry="1.1" fill="#ff9f7c" opacity=".7"/><ellipse cx="22" cy="18" rx="1.8" ry="1.1" fill="#ff9f7c" opacity=".7"/>' +
+    '</g></svg>';
+  window.KODI_SVG = KODI;
+
+  function setup(){
+    var b = document.querySelector('.kb-b');
+    if (!b) return false;
+    var holder = b.querySelector('.kb-k');
+    if (!holder) { holder = document.createElement('span'); holder.className = 'kb-k'; var ico = b.querySelector('svg'); if (ico) b.replaceChild(holder, ico); else b.insertBefore(holder, b.firstChild); }
+    holder.innerHTML = KODI;
+    var eyes = b.querySelector('.ey');
+
+    /* Les yeux suivent la souris ou le doigt */
+    var raf = 0;
+    document.addEventListener('pointermove', function(e){
+      if (raf || !eyes) return;
+      raf = requestAnimationFrame(function(){
+        raf = 0; var r = b.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.max(1, Math.hypot(dx, dy));
+        eyes.style.transform = 'translate(' + (dx / d * 1.6).toFixed(2) + 'px,' + (dy / d * 1.4).toFixed(2) + 'px)';
+      });
+    }, {passive:true});
+
+    /* Petit saut quand on fait défiler la page */
+    if (!reduce) {
+      var last = 0, t = null;
+      window.addEventListener('scroll', function(){
+        clearTimeout(t);
+        t = setTimeout(function(){
+          var y = window.scrollY;
+          if (Math.abs(y - last) > 500) { b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); last = y; }
+        }, 160);
+      }, {passive:true});
+    }
+
+    /* Kodi dit bonjour une fois par visite */
+    var seen = false;
+    try { seen = !!sessionStorage.getItem('kHello'); } catch (e) {}
+    if (!seen && (document.documentElement.lang || 'fr').slice(0,2) !== 'en') setTimeout(function(){
+      if (b.style.display === 'none') return;
+      try { sessionStorage.setItem('kHello', '1'); } catch (e) {}
+      var tip = document.createElement('div'); tip.className = 'kb-tip'; tip.setAttribute('role', 'status');
+      tip.innerHTML = '<b>Salut, moi c’est Kodi 👋</b>Une question sur Kodaro ? Je vous réponds tout de suite.';
+      tip.addEventListener('click', function(){ tip.remove(); b.click(); });
+      document.body.appendChild(tip);
+      b.classList.add('hop');
+      setTimeout(function(){ if (tip.parentNode) tip.remove(); }, 7000);
+      b.addEventListener('click', function(){ if (tip.parentNode) tip.remove(); });
+    }, 6000);
+    return true;
+  }
+  if (!setup()) document.addEventListener('DOMContentLoaded', setup);
 })();
