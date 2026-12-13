@@ -1,4 +1,4 @@
-/* Kodaro — scripts communs (v3) */
+/* Kodaro — scripts communs (v3 + couche premium v4) */
 (function(){
 'use strict';
 document.body.classList.remove('no-js');
@@ -467,4 +467,82 @@ var KODARO_STRIPE = {
     a.href = KODARO_STRIPE[m[1]];
     a.textContent = 'S’abonner à ' + m[1] + ' – 1 mois offert';
   });
+})();
+
+/* =====================================================================
+   COUCHE PREMIUM v4 : halo des cartes, boutons magnétiques, maquette
+   du hero en 3D, parallaxe douce et curseur (ordinateur uniquement)
+   ===================================================================== */
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var SEL = '.fl-i,.plan,.minip a,.ba li,.trust3 li,.space,.cd,.acc,.calc-in,.gain,.aud li';
+
+  /* Halo qui suit la souris ou le doigt sur les cartes */
+  var raf = 0, last = null;
+  function glow(e){
+    var c = e.target.closest && e.target.closest(SEL);
+    if (!c) return;
+    last = [c, e.clientX, e.clientY];
+    if (raf) return;
+    raf = requestAnimationFrame(function(){
+      raf = 0; var r = last[0].getBoundingClientRect();
+      last[0].style.setProperty('--mx', (last[1] - r.left) + 'px');
+      last[0].style.setProperty('--my', (last[2] - r.top) + 'px');
+    });
+  }
+  document.addEventListener('pointermove', glow, {passive:true});
+  document.addEventListener('pointerdown', glow, {passive:true});
+
+  if (reduce || !fine) return;
+
+  /* Boutons magnétiques */
+  Array.prototype.forEach.call(document.querySelectorAll('.btn.main,.btn.ghost,.btn.dark'), function(b){
+    b.addEventListener('pointermove', function(e){
+      var r = b.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / r.width, y = (e.clientY - r.top - r.height / 2) / r.height;
+      b.style.transform = 'translate(' + (x * 10).toFixed(1) + 'px,' + (y * 8 - 2).toFixed(1) + 'px)';
+    });
+    b.addEventListener('pointerleave', function(){ b.style.transform = ''; });
+  });
+
+  /* Maquette du hero : inclinaison qui suit la souris */
+  var hero = document.querySelector('.hero'), con = hero && hero.querySelector('.console');
+  if (con && window.innerWidth > 900) {
+    hero.addEventListener('pointermove', function(e){
+      var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      con.style.setProperty('--ry', (-9 + x * 10).toFixed(2) + 'deg');
+      con.style.setProperty('--rx', (5 - y * 8).toFixed(2) + 'deg');
+    });
+    hero.addEventListener('pointerleave', function(){ con.style.removeProperty('--ry'); con.style.removeProperty('--rx'); });
+  }
+
+  /* Parallaxe douce de la photo du hero */
+  var img = document.querySelector('.hero-bg img'), aur = document.querySelector('.aurora'), ticking = false;
+  if (img) window.addEventListener('scroll', function(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false; var y = window.scrollY;
+      if (y < window.innerHeight * 1.2) {
+        img.style.translate = '0 ' + (y * .22).toFixed(1) + 'px';
+        if (aur) aur.style.translate = '0 ' + (y * .12).toFixed(1) + 'px';
+      }
+    });
+  }, {passive:true});
+
+  /* Curseur : un anneau citron qui grossit sur les éléments cliquables */
+  var cur = document.createElement('div'); cur.className = 'k-cur hid'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<i></i>';
+  document.body.appendChild(cur);
+  var tx = 0, ty = 0, cx = 0, cy = 0, moving = false;
+  function loop(){
+    cx += (tx - cx) * .2; cy += (ty - cy) * .2;
+    cur.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+    if (Math.abs(tx - cx) > .1 || Math.abs(ty - cy) > .1) requestAnimationFrame(loop); else moving = false;
+  }
+  document.addEventListener('pointermove', function(e){
+    if (e.pointerType !== 'mouse') return;
+    tx = e.clientX; ty = e.clientY; cur.classList.remove('hid');
+    cur.classList.toggle('on', !!(e.target.closest && e.target.closest('a,button,summary,label,input,select,textarea,[role=tab]')));
+    if (!moving) { moving = true; requestAnimationFrame(loop); }
+  }, {passive:true});
+  document.documentElement.addEventListener('mouseleave', function(){ cur.classList.add('hid'); });
 })();
