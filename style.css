@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap");
 /* =====================================================================
    KODARO — DESIGN SYSTEM v3
    ---------------------------------------------------------------------
@@ -647,16 +647,16 @@ form.f .btn{width:100%;min-height:58px}
 /* =====================================================================
    KODARO — COUCHE PREMIUM v4 (décembre 2026)
    Ajoutée après le design system v3 : elle le prolonge sans le casser.
-   1. Typographie éditoriale (Instrument Serif pour les accents)
+   1. Typographie appli (Sora pour titres, prix et chiffres)
    2. Matière : grain, halos, grille du hero
    3. En-tête flottant, menu mobile plein écran, barre de progression
    4. Hero : maquette en perspective
    5. Cartes : halo au survol, bento des fonctions, bordures lumineuses
-   6. Chiffres et prix en serif
+   6. Chiffres et prix en Sora
    7. Pied de page signature, transitions de page, curseur
    ===================================================================== */
 :root{
-  --serif:"Instrument Serif","Iowan Old Style","Times New Roman",serif;
+  --serif:"Sora",Manrope,system-ui,-apple-system,sans-serif;
   --bg:#08090f; --s1:#0f121b; --s2:#161a26;
   --glass:rgba(14,16,25,.8);
   --edge:linear-gradient(140deg,rgba(243,230,0,.55),rgba(255,255,255,.08) 34%,rgba(255,255,255,.04) 62%,rgba(157,116,255,.45));
@@ -665,10 +665,12 @@ form.f .btn{width:100%;min-height:58px}
 ::selection{background:var(--lemon);color:var(--ink)}
 
 /* 1. TYPOGRAPHIE ------------------------------------------------------ */
-h1,h2{font-weight:800;letter-spacing:-.045em}
+h1,h2{font-family:var(--serif);font-weight:800;letter-spacing:-.05em}
+.logo{font-family:var(--serif)}
 h1{line-height:.98}
-.hl{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;font-size:1.08em;line-height:.9;padding:0 .08em 0 .02em;margin-right:-.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(100deg,#fff6c4 0%,#f3e600 38%,#ffbf3c 72%,#ff8a5c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lt .hl,.lt2 .hl{background:linear-gradient(100deg,#8a7300,#c9a700 40%,#e0862f 75%,#d9573a);-webkit-background-clip:text;background-clip:text}
+.hl{font-family:var(--serif);font-style:normal;font-weight:800;padding:0 .02em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(100deg,#f3e600 0%,#ffd43c 25%,#ff9f5a 50%,#ffd43c 75%,#f3e600 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kGrad 6s ease-in-out infinite alternate}
+@keyframes kGrad{to{background-position:100% 0}}
+.lt .hl,.lt2 .hl{background:linear-gradient(100deg,#a08600,#d29a00 30%,#e0702f 60%,#d29a00 85%,#a08600);background-size:200% 100%;-webkit-background-clip:text;background-clip:text}
 .cta h2{letter-spacing:-.05em}
 .kicker{padding:7px 14px 7px 12px;border-radius:var(--pill);border:1px solid var(--ld2);background:rgba(255,255,255,.03);color:var(--t2);font-size:12px;letter-spacing:.12em}
 .lt .kicker,.lt2 .kicker{border-color:var(--ll);background:rgba(16,18,26,.03)}
@@ -765,15 +767,19 @@ body .calc-out{position:relative;border-color:transparent}
 .founders{border-style:solid;border-color:rgba(243,230,0,.45);background:radial-gradient(500px 200px at 0% 0%,rgba(243,230,0,.12),transparent 70%),rgba(243,230,0,.035);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 .ba-w[data-s=avec] .ba li{box-shadow:0 0 0 1px rgba(243,230,0,.12),0 24px 60px -36px rgba(243,230,0,.45)}
 
-/* 6. CHIFFRES ET PRIX EN SERIF ---------------------------------------- */
-body .facts b>span{font-family:var(--serif);font-weight:400;font-style:italic;font-size:1.3em;letter-spacing:-.02em;color:var(--t1)}
+/* 6. CHIFFRES ET PRIX EN SORA ----------------------------------------- */
+body .facts b>span{font-family:var(--serif);font-weight:800;font-style:normal;font-size:1.15em;letter-spacing:-.05em;color:var(--t1)}
+.facts b{font-family:var(--serif)}
 .facts em{font-weight:800}
-body .amt,body .minip b,body .calc-out .big b{font-family:var(--serif);font-weight:400;letter-spacing:-.03em}
-.amt{font-size:68px}
-.minip b{font-size:50px}
+body .amt,body .minip b,body .calc-out .big b{font-family:var(--serif);font-weight:800;letter-spacing:-.05em}
+body .fdr-av{font-family:var(--serif);font-style:normal;font-weight:800}
+body .fdr blockquote em{font-family:inherit;font-style:normal;font-weight:800;font-size:1em}
+body .fdr blockquote{font-family:var(--serif);font-weight:600;letter-spacing:-.03em}
+.amt{font-size:60px}
+.minip b{font-size:44px}
 .amt small,.minip b span{font-family:var(--font)}
-body .calc-out .big b{font-size:clamp(64px,7vw,92px);line-height:.95}
-.gain .proof2 b{font-family:var(--serif);font-weight:400;font-size:32px}
+body .calc-out .big b{font-size:clamp(58px,6.4vw,84px);line-height:1}
+.gain .proof2 b{font-family:var(--serif);font-weight:800;font-size:28px}
 
 /* Section d'appel final */
 .cta{background:radial-gradient(600px 300px at 85% 120%,rgba(255,138,92,.45),transparent 70%),linear-gradient(120deg,#f3e600 0%,#ffd43c 55%,#ffbf3c 100%)}
@@ -781,7 +787,7 @@ body .calc-out .big b{font-size:clamp(64px,7vw,92px);line-height:.95}
 
 /* 7. PIED DE PAGE SIGNATURE ------------------------------------------- */
 footer{position:relative;overflow:hidden;padding-bottom:clamp(120px,17vw,260px)}
-footer::after{content:"Kodaro";position:absolute;left:50%;bottom:-.24em;transform:translateX(-50%);font:800 clamp(110px,23vw,360px)/1 var(--font);letter-spacing:-.07em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(243,230,0,.22);background:linear-gradient(180deg,rgba(243,230,0,.10),transparent 70%);-webkit-background-clip:text;background-clip:text;pointer-events:none}
+footer::after{content:"Kodaro";position:absolute;left:50%;bottom:-.24em;transform:translateX(-50%);font:800 clamp(100px,21vw,330px)/1 var(--serif);letter-spacing:-.08em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(243,230,0,.22);background:linear-gradient(180deg,rgba(243,230,0,.10),transparent 70%);-webkit-background-clip:text;background-clip:text;pointer-events:none}
 
 /* Barre d'onglets mobile : verre et indicateur */
 @media(max-width:700px){
@@ -791,8 +797,8 @@ footer::after{content:"Kodaro";position:absolute;left:50%;bottom:-.24em;transfor
   .hero h1{font-size:clamp(40px,11vw,54px)}
   .kicker{font-size:11px;letter-spacing:.08em}
   body .facts b{font-size:26px}
-  .amt{font-size:58px}
-  .minip b{font-size:44px}
+  .amt{font-size:52px}
+  .minip b{font-size:40px}
 }
 
 /* Apparitions plus douces sur ordinateur */
@@ -824,6 +830,7 @@ footer::after{content:"Kodaro";position:absolute;left:50%;bottom:-.24em;transfor
 @media(prefers-reduced-motion:reduce){
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   .rv{filter:none!important}
+  .hl{animation:none}
   .hero .console{transform:none!important}
   .k-cur{display:none}
 }
